@@ -10,13 +10,13 @@ import { DATA_COUNCIL_TOOL_IDS, familyForTool } from "@/lib/agents/data-council/
 describe("portfolio sub-agent registry (M1)", () => {
   it("registers the portfolio surfaces in precedence order", () => {
     expect(PORTFOLIO_TOOL_IDS).toEqual(["portfolio", "ffp", "coverage", "roi", "strategy"])
-    // audit > ffp > ta is the streaming precedence (roi + strategy are view-only).
+    // audit > ffp > ta > strategy is the streaming precedence (roi is view-only).
     expect(PORTFOLIO_SUB_AGENTS.map((s) => s.intent)).toEqual([
       "audit",
       "ffp",
       "ta",
       null,
-      null,
+      "strategy",
     ])
   })
 
@@ -24,6 +24,7 @@ describe("portfolio sub-agent registry (M1)", () => {
     expect(classifyPortfolioIntent("Are we about to buy duplicate data?")).toBe("audit")
     expect(classifyPortfolioIntent("Is our oncology data fit for purpose?")).toBe("ffp")
     expect(classifyPortfolioIntent("Where are our biggest data gaps?")).toBe("ta")
+    expect(classifyPortfolioIntent("open the data strategy board")).toBe("strategy")
     expect(classifyPortfolioIntent("hello there")).toBe("unknown")
   })
 
@@ -40,11 +41,16 @@ describe("portfolio sub-agent registry (M1)", () => {
     }
   })
 
-  it("the view-only sub-agents (roi, strategy) have no streaming intent and no patterns", () => {
-    for (const id of ["roi", "strategy"] as const) {
-      const sub = PORTFOLIO_SUB_AGENTS.find((s) => s.toolId === id)
-      expect(sub?.intent).toBeNull()
-      expect(sub?.patterns).toHaveLength(0)
-    }
+  it("the view-only sub-agent (roi) has no streaming intent and no patterns", () => {
+    const roi = PORTFOLIO_SUB_AGENTS.find((s) => s.toolId === "roi")
+    expect(roi?.intent).toBeNull()
+    expect(roi?.patterns).toHaveLength(0)
+  })
+
+  it("the strategy sub-agent is a streaming surface (intent + patterns)", () => {
+    const strategy = PORTFOLIO_SUB_AGENTS.find((s) => s.toolId === "strategy")
+    expect(strategy?.intent).toBe("strategy")
+    expect(strategy?.patterns.length).toBeGreaterThan(0)
+    expect(isPortfolioQuery("open the data strategy board")).toBe(true)
   })
 })

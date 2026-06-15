@@ -16,7 +16,7 @@
  */
 
 /** Streaming sub-intent within the portfolio family; `unknown` = no match. */
-export type PortfolioIntent = "audit" | "ffp" | "ta" | "unknown"
+export type PortfolioIntent = "audit" | "ffp" | "ta" | "strategy" | "unknown"
 
 /** Launcher tool id for a portfolio surface. */
 export type PortfolioToolId = "portfolio" | "ffp" | "coverage" | "roi" | "strategy"
@@ -92,9 +92,23 @@ const TA_PATTERNS: RegExp[] = [
 ]
 
 /**
+ * Data-strategy signals — the unified fusion board (demand x fitness x reuse x
+ * ROI per need). Distinct from TA (a ranked gap LIST): the cockpit/board that
+ * FUSES the four engines. Anchored to "strategy"/"cockpit"/"fuse" framing so it
+ * does not collide with the TA gap patterns above (TA wins on precedence anyway).
+ */
+const STRATEGY_PATTERNS: RegExp[] = [
+  /\bdata strategy\b/,
+  /\bstrategy (board|cockpit|view|overview)\b/,
+  /\b(unified|fused) (data|portfolio|strategy) (board|view|cockpit|overview)\b/,
+  /\bportfolio (cockpit|overview|dashboard)\b/,
+  /\bfuse(d|s)?\b.*\b(demand|fitness|reuse|roi|need)\b/,
+]
+
+/**
  * The registry. Array ORDER encodes classifier precedence:
- * audit > ffp > ta (> roi, strategy are view-only — no streaming intent,
- * empty patterns — reachable via the launcher card and the LLM router only).
+ * audit > ffp > ta > strategy (> roi is view-only — no streaming intent, empty
+ * patterns — reachable via the launcher card and the LLM router only).
  */
 export const PORTFOLIO_SUB_AGENTS: readonly PortfolioSubAgent[] = [
   {
@@ -143,8 +157,8 @@ export const PORTFOLIO_SUB_AGENTS: readonly PortfolioSubAgent[] = [
   },
   {
     toolId: "strategy",
-    intent: null, // view-only fusion surface — no streaming branch
-    patterns: [],
+    intent: "strategy",
+    patterns: STRATEGY_PATTERNS,
     title: "Data Strategy Cockpit",
     subtitle: "Fused demand · fitness · reuse · ROI",
     description:
