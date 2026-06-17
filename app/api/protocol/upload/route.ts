@@ -5,6 +5,7 @@ import path from "path";
 import os from "os";
 import crypto from "crypto";
 import { requireAuthenticated } from "@/lib/api/route-security";
+import { resolveWorkspaceIdFromAuthUser } from "@/lib/api/workspace-resolution";
 
 const ALLOWED_EXTENSIONS = new Set([".pdf", ".docx", ".doc", ".txt"]);
 
@@ -132,6 +133,27 @@ export async function POST(req: NextRequest) {
           threadId: `thread_${Date.now()}`
         });
 
+        const { buildCohortIntentPayload, upsertCohortIntentArtifact } = await import(
+            "@/lib/server/cohort-library-intent"
+        );
+        const workspaceId = resolveWorkspaceIdFromAuthUser(authResult.user || {});
+        const cohortIntentPayload = buildCohortIntentPayload({
+            protocolId,
+            protocolTitle: state.title || file.name,
+            description: state.description,
+            pico: state.pico || null,
+            tasks,
+            extractionMethod: method,
+            sourceFileName: file.name,
+            sourcePreview: text,
+        });
+        const cohortIntentArtifact = await upsertCohortIntentArtifact({
+            workspaceId,
+            protocolId,
+            title: cohortIntentPayload.title,
+            payload: cohortIntentPayload,
+        });
+
         return NextResponse.json({
             id: protocolId,
             title: state.title || file.name.replace('.docx', '').replace('.pdf', ''),
@@ -144,7 +166,14 @@ export async function POST(req: NextRequest) {
             refinementCount: state.refinementCount,
             extraction_method: method,
             raw_preview: text.substring(0, 500),
-            source_file_path: filePath
+            source_file_path: filePath,
+            cohortIntentArtifact,
+            cohort_intent: {
+                id: cohortIntentArtifact.id,
+                version: cohortIntentArtifact.version,
+                updatedAt: cohortIntentArtifact.updatedAt,
+                payload: cohortIntentPayload,
+            },
         });
 
 
