@@ -8,11 +8,15 @@ import { logger } from '../voltagent-config';
  * Provides persistent, semantic memory graph access for agent teams.
  * This connects to the Unified Brain MCP server which handles embeddings,
  * relational linking, and hybrid retrieval.
+ * 
+ * @deprecated This module is in compatibility mode. Route new memory operations through
+ * the typed memory gateway (packages/core/agents/src/memory/) instead.
  */
 
 import { resolveLocalUrl } from '../blackwell-optimize';
 
 const UNIFIED_BRAIN_BASE = resolveLocalUrl(process.env.UNIFIED_BRAIN_URL || 'http://localhost:3001/mcp');
+logger.warn('[DEPRECATION] unified-brain.ts is in compatibility mode. Route new code through the memory gateway.');
 logger.info(`[UNIFIED BRAIN] Using base URL: ${UNIFIED_BRAIN_BASE}`);
 
 async function callMcpTool(name: string, args: any) {
