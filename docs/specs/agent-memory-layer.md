@@ -1,8 +1,10 @@
 # Helix OS — Agent Memory Layer (Unified Brain Deprecation + Enterprise Redesign)
 
-Status: Draft for review
+Status: Approved for implementation
 Owner: Platform Agents + Data Platform
 Updated: 2026-06-21
+Migration mode: dual-write
+Canary agents: Evidence, Safety
 
 ## 1) Executive Summary
 

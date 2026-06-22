@@ -33,6 +33,7 @@ vi.mock('@/packages/core/agents/src/voltagent-config', async (importOriginal) =>
 });
 
 import { TeamGraphState, runTeamGraph } from "@/packages/core/agents/src/orchestration/team-graph";
+import { executeSemanticSearch } from "@/packages/core/agents/src/semantic/tools";
 
 
 vi.mock('@/packages/core/agents/src/semantic/audit-service', () => ({
@@ -62,4 +63,18 @@ describe('TeamGraph (Hardened v3)', () => {
         expect(result.results).toBeDefined();
         expect(result.summary).toBeDefined();
     }, 30000);
+
+    it('uses memory gateway searchMemory in semantic tool flow', async () => {
+        const memoryGateway = {
+            searchMemory: vi.fn().mockResolvedValue({ results: [] })
+        };
+
+        await executeSemanticSearch({
+            tenantId: 'tenant_test',
+            query: 'adr signal',
+            memoryGateway,
+        });
+
+        expect(memoryGateway.searchMemory).toHaveBeenCalled();
+    });
 });

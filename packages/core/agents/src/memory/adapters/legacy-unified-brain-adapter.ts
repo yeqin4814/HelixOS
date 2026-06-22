@@ -7,12 +7,12 @@ type LegacyClient = {
 export function createLegacyUnifiedBrainAdapter(client: LegacyClient): MemoryGateway {
   return {
     async upsertMemoryNode(input: UpsertMemoryInput) {
-      const response = await client.callLegacy('upsert_memory_node', input);
+      const response = await client.callLegacy('upsert_memory_node', { ...input });
       return { memoryId: response.id };
     },
 
     async searchMemory(input: SearchMemoryInput) {
-      const response = await client.callLegacy('search_memory_graph', input);
+      const response = await client.callLegacy('search_memory_graph', { ...input });
       return { results: response.results ?? [] };
     },
 
@@ -22,12 +22,11 @@ export function createLegacyUnifiedBrainAdapter(client: LegacyClient): MemoryGat
     },
 
     async recordDecision() {
-      // Legacy system does not support explicit decision recording
+      throw new Error('Legacy unified brain adapter does not support recordDecision.');
     },
 
     async getStats() {
-      // Legacy system does not expose stats
-      return { totalNodes: 0, totalEdges: 0 };
+      throw new Error('Legacy unified brain adapter does not support getStats.');
     },
   };
 }

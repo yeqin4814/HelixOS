@@ -115,4 +115,16 @@ describe('memory gateway mode routing', () => {
       })
     ).toThrow('gateway adapter is required');
   });
+
+  it('rejects reusing the legacy adapter as modern adapter in non-legacy modes', () => {
+    const legacy = createStubGateway('legacy');
+
+    expect(() =>
+      createMemoryGateway({
+        mode: 'dual-write',
+        legacy,
+        gateway: legacy,
+      })
+    ).toThrow(/must not reuse legacy adapter/i);
+  });
 });

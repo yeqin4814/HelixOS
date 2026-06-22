@@ -25,6 +25,11 @@ function requireGatewayAdapter(
 
 export function createMemoryGateway(options: CreateMemoryGatewayOptions): MemoryGateway {
   const { mode, legacy } = options;
+
+  if (mode !== 'legacy-only' && options.gateway === legacy) {
+    throw new Error('memory gateway adapter must not reuse legacy adapter in dual-write or gateway-first modes');
+  }
+
   const modern = requireGatewayAdapter(mode, options.gateway);
 
   const readTarget = mode === 'gateway-first' ? modern : legacy;

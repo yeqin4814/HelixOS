@@ -19,6 +19,8 @@
     "lint": "eslint",
     "test": "vitest",
     "test:coverage": "vitest run --coverage",
+    "verify:memory:active-agents": "npx tsx scripts/verify-memory-layer-active-agents.ts",
+    "verify:memory:layer": "POSTGRES_EPISODIC_URL=postgres://helix:password@127.0.0.1:15436/helix_episodic?sslmode=disable RUN_MEMORY_REMOTE_INTEGRATION=1 REMOTE_TEST_ENV=1 npx vitest run tests/integration/memory-runtime-remote.test.ts && npx vitest run tests/unit/vitest-tests/memory-gateway-contract.test.ts tests/unit/vitest-tests/memory-config-validation.test.ts tests/unit/vitest-tests/memory-dual-write.test.ts tests/unit/vitest-tests/team-graph.test.ts tests/unit/vitest-tests/memory-gateway-routing.test.ts tests/unit/vitest-tests/memory-observability.test.ts tests/unit/vitest-tests/neo4j-adapter.test.ts tests/unit/vitest-tests/qdrant-adapter.test.ts && npm run verify:memory:active-agents",
     "test:orchestrator-parity": "vitest run tests/unit/vitest-tests/platform-orchestrator-graph-parity.test.ts tests/unit/vitest-tests/platform-orchestrator-wave1-tdd.test.ts tests/unit/vitest-tests/platform-orchestrator-wave2-tdd.test.ts tests/unit/vitest-tests/platform-orchestrator-wave3-tdd.test.ts",
     "init:dev": "bash scripts/init-dev.sh",
     "verify:baseline": "bash scripts/verify-baseline.sh",

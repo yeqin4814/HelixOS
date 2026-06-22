@@ -6,7 +6,13 @@ import { logger } from '../voltagent-config';
 import * as pubmed from '../tools/pubmed';
 import * as medicalMcp from '../tools/medical-mcp';
 import * as om from '../tools/open-metadata';
-import * as brain from '../tools/unified-brain';
+import { createMemoryGateway } from '../memory/gateway';
+import { createLegacyUnifiedBrainAdapter } from '../memory/adapters/legacy-unified-brain-adapter';
+import { createPostgresEpisodicAdapter } from '../memory/adapters/postgres-episodic-adapter';
+import type { MemoryGateway } from '../memory/types';
+import { resolveLocalUrl } from '../blackwell-optimize';
+import { MemoryEventsRepository } from '@/packages/core/db/src/repositories/memory-events-repository';
+import { Pool } from 'pg';
 
 /**
  * Enterprise Agentic Semantic Layer (EASL) — Tools
@@ -21,6 +27,151 @@ const SessionIdSchema = z.object({ sessionId: z.string() });
 const HybridRetrievalSchema = z.object({ query: z.string(), filters: z.any().optional() });
 const TimeTravelSchema = z.object({ factId: z.string(), timestamp: z.date() });
 const AuditActionSchema = z.object({ agentId: z.string(), action: z.string(), evidence: z.string() });
+
+const MEMORY_GATEWAY_MODES = ['legacy-only', 'dual-write', 'gateway-first'] as const;
+
+function requireUnifiedBrainBaseUrl(): string {
+    const unifiedBrainUrl = process.env.UNIFIED_BRAIN_URL;
+    if (!unifiedBrainUrl) {
+        throw new Error('UNIFIED_BRAIN_URL must be set for semantic memory operations.');
+    }
+
+    return resolveLocalUrl(unifiedBrainUrl);
+}
+
+function resolveMemoryGatewayMode(): typeof MEMORY_GATEWAY_MODES[number] {
+    const configured = process.env.MEMORY_GATEWAY_MODE;
+    if (!configured) return 'legacy-only';
+
+    if ((MEMORY_GATEWAY_MODES as readonly string[]).includes(configured)) {
+        return configured as typeof MEMORY_GATEWAY_MODES[number];
+    }
+
+    throw new Error(`Invalid MEMORY_GATEWAY_MODE: ${configured}`);
+}
+
+function requireTenantId(tenantId?: string): string {
+    const resolved = tenantId?.trim();
+    if (!resolved) {
+        throw new Error('tenantId is required for semantic memory operations.');
+    }
+    return resolved;
+}
+
+let cachedSemanticGateway: MemoryGateway | null = null;
+let cachedMemoryEventsRepository: MemoryEventsRepository | null = null;
+let cachedMemoryPool: Pool | null = null;
+
+async function callLegacyMcp(method: string, payload: Record<string, unknown>): Promise<any> {
+    const unifiedBrainBase = requireUnifiedBrainBaseUrl();
+    const response = await fetch(unifiedBrainBase, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json, text/event-stream',
+        },
+        body: JSON.stringify({
+            jsonrpc: '2.0',
+            method: 'tools/call',
+            params: {
+                name: method,
+                arguments: payload,
+            },
+            id: Date.now(),
+        }),
+    });
+
+    if (!response.ok) {
+        throw new Error(`Unified Brain MCP Error (${response.status})`);
+    }
+
+    const text = await response.text();
+    const sseMatch = text.match(/data: ({.*})/);
+
+    if (sseMatch) {
+        const data = JSON.parse(sseMatch[1]);
+        const contentText = data?.result?.content?.[0]?.text;
+        if (!contentText) return data?.result ?? {};
+        try {
+            return JSON.parse(contentText);
+        } catch {
+            return { text: contentText };
+        }
+    }
+
+    try {
+        const json = JSON.parse(text);
+        const contentText = json?.result?.content?.[0]?.text;
+        if (contentText) {
+            try {
+                return JSON.parse(contentText);
+            } catch {
+                return { text: contentText };
+            }
+        }
+        return json?.result ?? {};
+    } catch {
+        return { text };
+    }
+}
+
+function getSemanticMemoryGateway(): MemoryGateway {
+    if (cachedSemanticGateway) return cachedSemanticGateway;
+
+    const mode = resolveMemoryGatewayMode();
+
+    const legacy = createLegacyUnifiedBrainAdapter({
+        callLegacy: (method, payload) => callLegacyMcp(method, payload),
+    });
+
+    if (mode === 'gateway-first') {
+        throw new Error('MEMORY_GATEWAY_MODE=gateway-first is not supported in semantic tools until read-capable modern adapters are enabled.');
+    }
+
+    const gatewayAdapter = mode === 'dual-write'
+        ? createPostgresEpisodicAdapter(getMemoryEventsRepository())
+        : legacy;
+
+    cachedSemanticGateway = createMemoryGateway({
+        mode,
+        legacy,
+        gateway: gatewayAdapter,
+    });
+
+    return cachedSemanticGateway;
+}
+
+function getMemoryEventsRepository(): MemoryEventsRepository {
+    if (cachedMemoryEventsRepository) return cachedMemoryEventsRepository;
+
+    const connectionString = process.env.POSTGRES_EPISODIC_URL;
+    if (!connectionString) {
+        throw new Error('POSTGRES_EPISODIC_URL must be set when MEMORY_GATEWAY_MODE=dual-write.');
+    }
+
+    if (!cachedMemoryPool) {
+        cachedMemoryPool = new Pool({ connectionString });
+    }
+
+    cachedMemoryEventsRepository = new MemoryEventsRepository(cachedMemoryPool);
+    return cachedMemoryEventsRepository;
+}
+
+export async function executeSemanticSearch(input: {
+    tenantId: string;
+    query: string;
+    topK?: number;
+    filters?: Record<string, unknown>;
+    memoryGateway?: Pick<MemoryGateway, 'searchMemory'>;
+}): Promise<{ results: Array<Record<string, unknown>> }> {
+    const memoryGateway = input.memoryGateway ?? getSemanticMemoryGateway();
+    return memoryGateway.searchMemory({
+        tenantId: requireTenantId(input.tenantId),
+        query: input.query,
+        topK: input.topK,
+        filters: input.filters,
+    });
+}
 
 // --- 1. Context Tools ---
 
@@ -380,8 +531,80 @@ export const searchMarketplaceAssets: any = om.searchMarketplaceAssets;
 
 // --- 11. Unified Brain (Persistent Memory Graph) ---
 
-export const upsertMemoryNode: any = brain.upsertMemoryNode;
-export const searchMemoryGraph: any = brain.searchMemoryGraph;
-export const createRelation: any = brain.createRelation;
-export const retrieveWithTraversal: any = brain.retrieveWithTraversal;
-export const getBrainStats: any = brain.getBrainStats;
+export const upsertMemoryNode: any = tool({
+    description: 'Creates or updates a node in persistent memory via the memory gateway.',
+    inputSchema: z.object({
+        tenantId: z.string(),
+        type: z.enum(['concept', 'file', 'symbol', 'note']),
+        label: z.string(),
+        content: z.string(),
+        metadata: z.record(z.string(), z.string()).optional(),
+    }),
+    execute: async ({ tenantId, type, label, content, metadata }: any) => {
+        const gateway = getSemanticMemoryGateway();
+        return gateway.upsertMemoryNode({
+            tenantId: requireTenantId(tenantId),
+            idempotencyKey: crypto.randomUUID(),
+            nodeType: type,
+            label,
+            content,
+            metadata,
+        });
+    },
+});
+
+export const searchMemoryGraph: any = tool({
+    description: 'Semantically search memory via gateway-backed retrieval.',
+    inputSchema: z.object({
+        tenantId: z.string(),
+        query: z.string(),
+        topK: z.number().optional().default(5),
+    }),
+    execute: async ({ tenantId, query, topK }: any) => executeSemanticSearch({
+        tenantId: requireTenantId(tenantId),
+        query,
+        topK,
+    }),
+});
+
+export const createRelation: any = tool({
+    description: 'Links two existing nodes with a relationship. Disabled until relation writes are exposed through memory gateway.',
+    inputSchema: z.object({
+        sourceId: z.string(),
+        targetId: z.string(),
+        relation: z.enum(['relates_to', 'depends_on', 'implements', 'references', 'similar_to', 'contains', 'contains_turn', 'performed_by']),
+        weight: z.number().min(0).max(1).optional().default(0.5),
+    }),
+    execute: async (_args: any) => {
+        return {
+            status: 'disabled',
+            reason: 'createRelation is temporarily disabled: relation writes must route through memory gateway boundary.',
+        };
+    },
+});
+
+export const retrieveWithTraversal: any = tool({
+    description: 'Retrieve related context by traversing memory graph via gateway.',
+    inputSchema: z.object({
+        tenantId: z.string(),
+        startNodeId: z.string(),
+        depth: z.number().optional().default(2),
+    }),
+    execute: async ({ tenantId, startNodeId, depth }: any) => {
+        const gateway = getSemanticMemoryGateway();
+        return gateway.traverseMemory({
+            tenantId: requireTenantId(tenantId),
+            startNodeId,
+            depth,
+        });
+    },
+});
+
+export const getBrainStats: any = tool({
+    description: 'Returns memory gateway stats for the provided tenant.',
+    inputSchema: z.object({ tenantId: z.string() }),
+    execute: async ({ tenantId }: any) => {
+        const gateway = getSemanticMemoryGateway();
+        return gateway.getStats({ tenantId: requireTenantId(tenantId) });
+    },
+});
