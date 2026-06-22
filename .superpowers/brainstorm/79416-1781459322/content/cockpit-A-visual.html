@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Data Strategy Cockpit — A (visual)</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#121723; --panel2:#0f1420; --border:#1f2733;
+    --txt:#e6ebf2; --mut:#8b97a8; --faint:#5b6779;
+    --crit:#f43f5e; --warn:#f59e0b; --ok:#10b981; --info:#6366f1; --cool:#38bdf8;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f8fb; --panel:#ffffff; --panel2:#f1f4f9; --border:#e3e8ef;
+      --txt:#0f172a; --mut:#5b6675; --faint:#94a2b5; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font:13px/1.45 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px;}
+
+  /* header */
+  .top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+  .top h1{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0}
+  .top p{margin:3px 0 0;color:var(--mut);font-size:12px}
+  .kpis{display:flex;gap:10px}
+  .kpi{background:var(--panel);border:1px solid var(--border);border-radius:10px;
+    padding:8px 12px;text-align:center;min-width:74px}
+  .kpi .n{font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .kpi .l{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+  .kpi.crit .n{color:var(--crit)} .kpi.warn .n{color:var(--warn)} .kpi.ok .n{color:var(--ok)}
+
+  /* filters as chips */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+    background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:14px}
+  .fg{display:flex;gap:5px;align-items:center}
+  .fg .lab{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-right:2px}
+  .chip{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid var(--border);
+    background:var(--panel);color:var(--mut);cursor:pointer}
+  .chip.on{background:var(--info);border-color:transparent;color:#fff}
+  .chip.t-crit.on{background:var(--crit)} .chip.t-warn.on{background:var(--warn);color:#1a1206}
+  .spacer{flex:1}
+  .seg{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .seg span{padding:4px 9px;font-size:11px;font-weight:600;color:var(--mut);cursor:pointer}
+  .seg span.on{background:var(--panel);color:var(--txt)}
+
+  /* main split */
+  .split{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}
+
+  /* need rows — visual */
+  .list{display:flex;flex-direction:column;gap:8px}
+  .row{display:grid;grid-template-columns:10px 1.5fr 64px 96px 70px 30px;gap:10px;align-items:center;
+    background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:11px 12px;cursor:pointer;
+    transition:border-color .15s, transform .15s}
+  .row:hover{border-color:#33405288;transform:translateY(-1px)}
+  .row.sel{border-color:var(--info);box-shadow:0 0 0 1px var(--info) inset}
+  .sev{width:10px;height:10px;border-radius:99px}
+  .sev.c{background:var(--crit);box-shadow:0 0 0 4px #f43f5e22}
+  .sev.w{background:var(--warn);box-shadow:0 0 0 4px #f59e0b22}
+  .sev.o{background:var(--ok);box-shadow:0 0 0 4px #10b98122}
+  .sev.m{background:var(--faint)}
+  .who .ta{font-weight:700}
+  .who .br{font-size:10.5px;color:var(--mut);margin-top:1px;display:flex;gap:6px;align-items:center}
+  .pill{font-size:8.5px;font-weight:800;letter-spacing:.06em;padding:1px 6px;border-radius:5px;text-transform:uppercase}
+  .pill.dup{background:#f43f5e22;color:var(--crit)}
+  .pill.claims{background:#38bdf822;color:var(--cool)} .pill.ehr{background:#6366f122;color:var(--info)}
+  .pill.rwe{background:#10b98122;color:var(--ok)} .pill.gen{background:#a855f722;color:#c084fc}
+  /* demand sparkline */
+  .spark{display:flex;align-items:flex-end;gap:2px;height:26px}
+  .spark i{width:5px;background:var(--info);border-radius:1px;opacity:.85}
+  /* coverage bar */
+  .cov{height:7px;border-radius:99px;background:#5b677922;overflow:hidden;position:relative}
+  .cov b{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+  .cov .lab{font-size:9px;color:var(--faint);margin-top:3px;text-align:right}
+  /* UNI gauge (mini ring) */
+  .uni{display:flex;flex-direction:column;align-items:center}
+  .ring{width:42px;height:42px;border-radius:99px;display:grid;place-items:center;font-size:12px;font-weight:800}
+  .uni .l{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+  .chev{color:var(--faint);text-align:center;font-size:16px}
+
+  /* inspector */
+  .insp{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:14px;position:sticky;top:14px}
+  .insp .ih{display:flex;align-items:center;justify-content:space-between}
+  .insp .ih .t{font-weight:800;font-size:15px}
+  .badge{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px}
+  .badge.crit{background:#f43f5e22;color:var(--crit)}
+  .gauges{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
+  .gauge{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+  .gauge .v{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .gauge .k{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+  .gauge.ffp .v{color:var(--crit)} .gauge.roi .v{color:var(--ok)} .gauge.reuse .v{color:var(--cool)}
+  .reusecard{background:var(--panel2);border:1px dashed var(--cool);border-radius:10px;padding:10px;margin-bottom:12px;
+    display:flex;align-items:center;gap:10px}
+  .reusecard .ic{width:30px;height:30px;border-radius:8px;background:#38bdf822;display:grid;place-items:center;color:var(--cool);font-weight:800}
+  .reusecard .meta{flex:1}
+  .reusecard .meta b{font-size:12px}
+  .reusecard .meta span{display:block;font-size:10.5px;color:var(--mut)}
+  .reusecard .save{font-size:13px;font-weight:800;color:var(--ok)}
+  /* actions as icon buttons */
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .act{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid var(--border);
+    background:var(--panel2);cursor:pointer;font-weight:700;font-size:12px}
+  .act .ai{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px}
+  .act.primary{border-color:var(--cool);background:#38bdf814}
+  .act.primary .ai{background:#38bdf822;color:var(--cool)}
+  .act.source .ai{background:#6366f122;color:var(--info)}
+  .act.ffp .ai{background:#f59e0b22;color:var(--warn)}
+  .act.defer .ai{background:#5b677922;color:var(--mut)}
+  .act.brief{grid-column:1/-1;justify-content:center;border-style:dashed}
+  .act.brief .ai{background:#10b98122;color:var(--ok)}
+  .note{font-size:10.5px;color:var(--faint);margin-top:10px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div><h1>Data Strategy Cockpit</h1>
+      <p>Demand-first · every unmet need fuses fitness, reuse &amp; ROI · act in one click</p></div>
+    <div class="kpis">
+      <div class="kpi"><div class="n">23</div><div class="l">Needs</div></div>
+      <div class="kpi crit"><div class="n">4</div><div class="l">Critical</div></div>
+      <div class="kpi warn"><div class="n">$1.2M</div><div class="l">Dup-risk</div></div>
+      <div class="kpi ok"><div class="n">61%</div><div class="l">Covered</div></div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="fg"><span class="lab">TA</span>
+      <span class="chip on">Oncology</span><span class="chip">Immunology</span><span class="chip">Cardio</span><span class="chip">Rare</span></div>
+    <div class="fg"><span class="lab">Brand</span><span class="chip">All</span></div>
+    <div class="fg"><span class="lab">Priority</span><span class="chip t-crit on">Critical</span><span class="chip t-warn">Watch</span></div>
+    <div class="fg"><span class="lab">Type</span>
+      <span class="chip">Claims</span><span class="chip">EHR</span><span class="chip">RWE</span><span class="chip">Genomic</span></div>
+    <div class="spacer"></div>
+    <div class="seg"><span class="on">Demand</span><span>Asset</span><span>Decision</span></div>
+  </div>
+
+  <div class="split">
+
+    <!-- LEFT: visual need rows -->
+    <div class="list">
+
+      <!-- selected -->
+      <div class="row sel">
+        <div class="sev c"></div>
+        <div class="who"><div class="ta">Oncology · Single-cell atlas</div>
+          <div class="br">BrandY · Ph III <span class="pill claims">claims</span><span class="pill gen">genomic</span><span class="pill dup">dup risk</span></div></div>
+        <div class="spark"><i style="height:30%"></i><i style="height:45%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:88%"></i><i style="height:100%"></i></div>
+        <div><div class="cov"><b style="width:35%;background:var(--crit)"></b></div><div class="lab">35% covered</div></div>
+        <div class="uni"><div class="ring" style="background:conic-gradient(var(--crit) 0 91%,#5b677922 91%);color:var(--crit)"><span style="background:var(--panel);width:30px;height:30px;border-radius:99px;display:grid;place-items:center">.91</span></div><div class="l">UNI</div></div>
+        <div class="chev">›</div>
+      </div>
+
+      <div class="row">
+        <div class="sev w"></div>
+        <div class="who"><div class="ta">Immunology · HCP segmentation</div>
+          <div class="br">BrandX <span class="pill ehr">EHR</span></div></div>
+        <div class="spark"><i style="height:55%"></i><i style="height:50%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:58%"></i><i style="height:54%"></i></div>
+        <div><div class="cov"><b style="width:55%;background:var(--warn)"></b></div><div class="lab">55% · temporal</div></div>
+        <div class="uni"><div class="ring" style="background:conic-gradient(var(--warn) 0 74%,#5b677922 74%);color:var(--warn)"><span style="background:var(--panel);width:30px;height:30px;border-radius:99px;display:grid;place-items:center">.74</span></div><div class="l">UNI</div></div>
+        <div class="chev">›</div>
+      </div>
+
+      <div class="row">
+        <div class="sev o"></div>
+        <div class="who"><div class="ta">Cardio · RWE safety signal</div>
+          <div class="br">BrandZ <span class="pill rwe">RWE</span></div></div>
+        <div class="spark"><i style="height:40%"></i><i style="height:38%"></i><i style="height:42%"></i><i style="height:45%"></i><i style="height:43%"></i><i style="height:46%"></i></div>
+        <div><div class="cov"><b style="width:75%;background:var(--ok)"></b></div><div class="lab">75% covered</div></div>
+        <div class="uni"><div class="ring" style="background:conic-gradient(var(--ok) 0 55%,#5b677922 55%);color:var(--ok)"><span style="background:var(--panel);width:30px;height:30px;border-radius:99px;display:grid;place-items:center">.55</span></div><div class="l">UNI</div></div>
+        <div class="chev">›</div>
+      </div>
+
+      <div class="row">
+        <div class="sev m"></div>
+        <div class="who"><div class="ta">Rare · Natural history</div>
+          <div class="br">BrandQ <span class="pill ehr">EHR</span></div></div>
+        <div class="spark"><i style="height:14%"></i><i style="height:12%"></i><i style="height:16%"></i><i style="height:11%"></i><i style="height:13%"></i><i style="height:10%"></i></div>
+        <div><div class="cov"><b style="width:10%;background:var(--faint)"></b></div><div class="lab">watchlist</div></div>
+        <div class="uni"><div class="ring" style="background:conic-gradient(var(--faint) 0 10%,#5b677922 10%);color:var(--faint)"><span style="background:var(--panel);width:30px;height:30px;border-radius:99px;display:grid;place-items:center">.10</span></div><div class="l">UNI</div></div>
+        <div class="chev">›</div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: visual inspector -->
+    <div class="insp">
+      <div class="ih"><div class="t">Oncology · Single-cell atlas</div><span class="badge crit">Critical gap</span></div>
+
+      <div class="gauges">
+        <div class="gauge ffp"><div class="v">0.35</div><div class="k">FFP fit</div></div>
+        <div class="gauge reuse"><div class="v">0.82</div><div class="k">Reuse overlap</div></div>
+        <div class="gauge roi"><div class="v">3.1×</div><div class="k">Proj. ROI</div></div>
+      </div>
+
+      <div class="reusecard">
+        <div class="ic">↻</div>
+        <div class="meta"><b>IQVIA — Market Access Analytics</b><span>cross-functional · util 0.18 · covers this need</span></div>
+        <div class="save">$250k</div>
+      </div>
+
+      <div class="acts">
+        <div class="act primary reuse"><span class="ai">↻</span> Reuse internal</div>
+        <div class="act source"><span class="ai">↗</span> Source externally</div>
+        <div class="act ffp"><span class="ai">⚗</span> Commission FFP</div>
+        <div class="act defer"><span class="ai">◔</span> Defer to watch</div>
+        <div class="act brief"><span class="ai">▤</span> Generate strategy brief</div>
+      </div>
+
+      <div class="note">Verdict (reuse-vs-buy) decided by the Auditor engine — actions only dispatch.</div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

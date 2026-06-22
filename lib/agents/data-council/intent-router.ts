@@ -9,10 +9,10 @@ import {
 } from "@/lib/agents/data-council/portfolio-sub-agents"
 
 /**
- * Data Council intent router (Stage B3).
+ * Data Strategy intent router (Stage B3).
  *
  * The launcher textarea is the entry point. This router classifies free-form
- * text into one of the Data Council launcher's tool ids so the UI can suggest
+ * text into one of the Data Strategy launcher's tool ids so the UI can suggest
  * the most relevant workspace, or route reasoning queries to the streaming
  * Partnership Agent.
  *
@@ -36,6 +36,7 @@ export const DATA_COUNCIL_TOOL_IDS = [
   "coverage",
   "roi",
   "strategy",
+  "heatmap",
   "agent",
 ] as const
 
@@ -110,7 +111,7 @@ function buildPrompt(query: string): string {
   // Portfolio sub-agent rules derive from the registry; alliance/agent rules are
   // fixed copy. New portfolio sub-agents add their rule via the registry only.
   const portfolioRules = PORTFOLIO_SUB_AGENTS.map((s) => `- ${s.routerRule}`).join("\n")
-  return `You are the Data Council intent router. Pick the single best tool for the user's query.
+  return `You are the Data Strategy intent router. Pick the single best tool for the user's query.
 
 Available tools:
 ${tools}
@@ -130,7 +131,7 @@ const FALLBACK: DataCouncilIntentRoute = {
   tool: "agent",
   family: "agent",
   confidence: 0.4,
-  rationale: "router unavailable; defaulting to streaming Partnership Agent",
+  rationale: "router unavailable; defaulting to streaming Data Strategy Agent",
 }
 
 export interface RouteDataCouncilIntentInput {

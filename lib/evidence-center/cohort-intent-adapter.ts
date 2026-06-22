@@ -7,6 +7,7 @@ import {
 
 export type ProtocolUploadArtifact = {
     description?: string;
+    full_source_preview?: string;
     raw_preview?: string;
     tasks?: CohortTask[];
     cohort_intent?: {
@@ -14,6 +15,9 @@ export type ProtocolUploadArtifact = {
             criteria?: IntentCriterion[];
             confidence?: {
                 overall?: number;
+            };
+            provenance?: {
+                sourcePreview?: string;
             };
         };
     };
@@ -43,6 +47,12 @@ export class CohortIntentAdapter {
     }
 
     private getSourceText() {
-        return this.artifact.raw_preview || this.artifact.description || "";
+        return (
+            this.artifact.full_source_preview ||
+            this.artifact.cohort_intent?.payload?.provenance?.sourcePreview ||
+            this.artifact.raw_preview ||
+            this.artifact.description ||
+            ""
+        );
     }
 }

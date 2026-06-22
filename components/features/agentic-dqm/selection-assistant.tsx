@@ -89,8 +89,17 @@ export function SelectionAssistant({ onAssessmentUpdate, className }: SelectionA
                         dimensionScores: {
                             timeliness: toScore(fitResult.dimensionScores?.timeliness || 85),
                             completeness: toScore(fitResult.dimensionScores?.completeness || 90),
-                            bias: toScore(fitResult.dimensionScores?.bias || 45),
-                            granularity: toScore(fitResult.dimensionScores?.granularity || 100)
+                        },
+                        fitProfile: {
+                            cdeCoverage: toScore(fitResult.fitProfile?.cdeCoverage ?? 80),
+                            longitudinalCoverage: toScore(fitResult.fitProfile?.longitudinalCoverage ?? 70),
+                            granularityMatch: toScore(fitResult.dimensionScores?.granularity ?? fitResult.fitProfile?.granularityMatch ?? 100),
+                            bias: toScore(fitResult.dimensionScores?.bias ?? fitResult.fitProfile?.bias ?? 45),
+                            regulatory: {
+                                frameId: 'internal-sop',
+                                minimumIntrinsicIndex: toScore(70),
+                                mandatoryRequirements: [],
+                            },
                         },
                         reasoning: fitResult.reasoning || [],
                         risks: fitResult.risks || []

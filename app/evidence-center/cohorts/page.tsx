@@ -59,6 +59,7 @@ interface ProtocolUploadResult {
   }
   tasks?: Array<{ title?: string; description?: string }>
   extraction_method?: string
+  full_source_preview?: string
   raw_preview?: string
   cohort_intent?: {
     id: string
@@ -74,6 +75,9 @@ interface ProtocolUploadResult {
         criteriaCoverage?: number
       }
       unresolvedIssues?: string[]
+      provenance?: {
+        sourcePreview?: string
+      }
     }
   }
 }
@@ -662,7 +666,12 @@ export default function CohortLibraryPage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             protocolId: payload.id,
-            fallbackText: payload.raw_preview || payload.description || "",
+            fallbackText:
+              payload.full_source_preview ||
+              payload.cohort_intent?.payload?.provenance?.sourcePreview ||
+              payload.raw_preview ||
+              payload.description ||
+              "",
           }),
         })
         const extracted = (await extractResp.json()) as ExtractedCriteriaResponse

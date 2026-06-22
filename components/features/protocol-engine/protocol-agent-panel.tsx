@@ -64,7 +64,7 @@ export function ProtocolAgentPanel({ initialQuery = "" }: { initialQuery?: strin
 
   return (
     <div className="flex flex-col gap-4" data-testid="protocol-agent-panel">
-      <div className="flex gap-2">
+      <div className="flex items-start gap-2">
         <label htmlFor="protocol-agent-query" className="sr-only">
           Protocol authoring intent
         </label>
@@ -84,7 +84,7 @@ export function ProtocolAgentPanel({ initialQuery = "" }: { initialQuery?: strin
         />
         <button
           type="button"
-          className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-slate-900"
+          className="inline-flex min-h-[44px] items-center rounded-md bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-slate-900"
           onClick={() => run(query)}
           disabled={running || !query.trim()}
         >
@@ -137,7 +137,7 @@ export function ProtocolAgentPanel({ initialQuery = "" }: { initialQuery?: strin
               {canTransition(lifecycle, "approved") && (
                 <button
                   type="button"
-                  className="rounded-md border border-emerald-300 px-2.5 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-50 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-emerald-500/40 dark:text-emerald-300 dark:hover:bg-emerald-500/10"
+                  className="inline-flex min-h-[44px] items-center rounded-md border border-emerald-300 px-2.5 py-2 text-xs font-medium text-emerald-700 hover:bg-emerald-50 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-emerald-500/40 dark:text-emerald-300 dark:hover:bg-emerald-500/10"
                   onClick={() => setLifecycle((s) => (s ? applyManualTransition(s, "approved") : s))}
                 >
                   Approve
@@ -146,7 +146,7 @@ export function ProtocolAgentPanel({ initialQuery = "" }: { initialQuery?: strin
               {canTransition(lifecycle, "archived") && (
                 <button
                   type="button"
-                  className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-slate-500/40 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="inline-flex min-h-[44px] items-center rounded-md border border-slate-300 px-2.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-slate-500/40 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800"
                   onClick={() => setLifecycle((s) => (s ? applyManualTransition(s, "archived") : s))}
                 >
                   Archive

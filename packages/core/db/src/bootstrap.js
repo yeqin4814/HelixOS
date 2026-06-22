@@ -391,6 +391,9 @@ export async function ensureFullSchema(db) {
                 renewal_date TEXT,
                 cost_center TEXT,
                 contract_ref TEXT,
+                schema_fingerprint TEXT,
+                utilization REAL DEFAULT 0,
+                cross_use_rights TEXT,
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL,
                 FOREIGN KEY (vendor_fqn) REFERENCES vendors(fqn)

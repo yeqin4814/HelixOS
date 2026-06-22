@@ -49,6 +49,8 @@ Status: ✅ **COMPLETE** (2026-05-08)
 - **Milestone 4:** ✅ 100% (IC-01 through IC-04 complete)
 - **Milestone 5:** 🟡 0% (Discovery kickoff)
 - **Milestone 7:** 🟡 0% (Foresight planning)
+- **Milestone 9:** 🟡 0% (Enterprise Context Layer hardening — Atlan parity; planned)
+- **Milestone 10:** 🟡 0% (Access Agent hardening — agentic parity; planned)
 - **Total Completion:** 67% (4 of 6 active milestones complete)
 
 ---
@@ -257,3 +259,88 @@ Execution checklist (must be satisfied before marking any M7 slice complete):
 
 Plans:
 - [ ] [M7-FORESIGHT-PROGRESSIVE-DISCLOSURE-PLAN.md](./milestones/M7-FORESIGHT-PROGRESSIVE-DISCLOSURE-PLAN.md) — screen-level progressive disclosure contract, stage flow, and acceptance criteria
+
+---
+
+## Milestone 9: Enterprise Context Layer Hardening (Atlan Parity)
+Goal: Close the capability gaps that separate Helix OS from the "Enterprise Context Layer" (ECL) category leader (Atlan), so Helix can compete on the ECL feature checklist while owning the regulated-life-sciences narrative. Each phase converts a known gap into a shipped, demonstrable claim.
+
+Source analysis: [docs/positioning/enterprise-context-layer.md](../docs/positioning/enterprise-context-layer.md) (§4 Gaps to close). Maturity baseline captured there; this milestone is the build-out.
+
+Framing discipline: adopt Atlan's vocabulary (context layer, context graph, context-at-inference, cold-start / accuracy / drift) but lead with governance + verdict-boundary decision history + Fit-for-Purpose — the primitives Atlan does not own.
+
+Dependency order: ECL-1 (MCP serving) is the highest-leverage gap — it directly contradicts Atlan's headline "serves agents via MCP" differentiator and unblocks ECL-2. ECL-2 depends on ECL-1's context contract; ECL-3 / ECL-4 / ECL-5 are independent and can run in parallel after ECL-1.
+
+| Phase | Description | Closes gap | Priority | Status |
+|-------|-------------|------------|----------|--------|
+| **ECL-1** | MCP / A2A context-serving endpoint over EASL `SemanticModel` + policy applicability (serve context at inference time, not just stream to UI) | Property D — "serves agents via MCP" | 🔴 Highest | 🟡 Planned |
+| **ECL-2** | Unified Context Graph — join `clinical-kg` + lineage + governance policy + immutable audit into one queryable graph view (context graph vs. knowledge graph) | Context Graph (fragmented today) | 🟠 High | 🟡 Planned |
+| **ECL-3** | Catalog federation — wire one real OpenMetadata sync (replace the mocked ingestion); message "federate, don't replace" | Catalog federation (mocked today) | 🟠 High | 🟡 Planned |
+| **ECL-4** | Scheduled agentic heartbeat — move governance/quality agents from on-demand to a heartbeat so context stays current (answers Atlan's context-drift story) | Context drift / always-current | 🟡 Medium | 🟡 Planned |
+| **ECL-5** | Data contracts lifecycle — drafting, approval workflow, version control, SLA enforcement on `app/contracts` (currently domain-manifest only) | Data contracts lifecycle | 🟡 Medium | 🟡 Planned |
+| **ECL-6** | Context Engineering Studio — first-class "version context like code" authoring/test/ship UX over semantic models | Context versioning studio | ⚪ Low | 🟡 Backlog |
+
+### Phase ECL-1: MCP / A2A Context Serving
+Goal: Expose Helix's governed context (EASL `SemanticModel` definitions + the deterministic policy-applicability verdict for a given asset/role) over a Model Context Protocol endpoint, so external agents reason from certified context at inference time. This is the single gap that most directly converts "future" (imports `@ai-sdk/mcp`, doesn't serve) into "live."
+
+Verdict-boundary guarantee: the endpoint returns *certified* semantic models + *deterministic* policy verdicts — never model-improvised context. Decision history (who certified, when) travels with the payload (Atlan property B, which Helix already implements honestly).
+
+Proposed slices (TDD):
+- [ ] ECL-1-01 — MCP server scaffold + context-resource schema (`SemanticModel` + endorsement status + policy applicability)
+- [ ] ECL-1-02 — read-only context-serving tool wired to EASL retrieval (no new scorer; reuse existing services)
+- [ ] ECL-1-03 — auth + tenant-scoping on the endpoint; eval set proving an external agent gets the *governed* answer
+
+### Phase ECL-2: Unified Context Graph
+Goal: Join the four ingredients Helix already has — `lib/domain/clinical-kg.ts` (entities), `app/lineage` (provenance), governance ontology (policy), and `lib/domain/models/audit-event.ts` (decision traces) — into one queryable graph, so a context query returns meaning + lineage + policy + history together. Reuse `clinical-kg`; do not build a new KG.
+
+### Phase ECL-3: Catalog Federation (OpenMetadata)
+Goal: Replace the mocked OpenMetadata ingestion with one real bidirectional sync keyed on `asset_fqn`, proving the "federate, don't replace" message against a live external catalog.
+
+### Phase ECL-4: Scheduled Agentic Heartbeat
+Goal: Move governance + quality agents from on-demand invocation to a scheduled heartbeat (per [docs/loop-engineering.md](../docs/loop-engineering.md)) so context never goes stale — Helix's answer to Atlan's context-drift production problem. Findings triaged into a queue rather than fired on user request only.
+
+### Phase ECL-5: Data Contracts Lifecycle
+Goal: Promote `app/contracts` from a domain-manifest stub to a real lifecycle — collaborative drafting, automated approval workflow, version control, and SLA enforcement — matching governance-buyer expectations called out in [docs/PRD.md](../docs/PRD.md).
+
+### Phase ECL-6: Context Engineering Studio (Backlog)
+Goal: A first-class "version context like code" authoring surface over semantic models (bootstrap → test via golden questions → ship). Lower priority — semantic models are already DB-versioned; this is the UX layer. Deferred until ECL-1…ECL-5 land.
+
+---
+
+## Milestone 10: Access Agent Hardening (Agentic Parity)
+Goal: Bring the **Access** platform agent up to the same agentic maturity as Quality and Data Council — a streaming launcher, a live SSE route, and real (non-stub) provisioning/review sub-agents — while preserving the deterministic verdict boundary it already has. Today Access has the cleanest deterministic core of the three (real risk-score gate + state machine + DB-backed `access_requests` + audit trail) but the thinnest agentic surface (no launcher, no streaming, Provisioner/Reviewer tools are mock).
+
+Source analysis: this session's three-agent competitive review (Access vs Quality vs Data Council). Reference baseline files: [packages/core/agents/src/access/access-orchestrator.ts](../packages/core/agents/src/access/access-orchestrator.ts), [packages/core/agents/src/orchestration/access-graph.ts](../packages/core/agents/src/orchestration/access-graph.ts), [packages/core/agents/src/gatekeeper.ts](../packages/core/agents/src/gatekeeper.ts), [packages/core/agents/src/access/sub-agents.ts](../packages/core/agents/src/access/sub-agents.ts), [app/api/v1/access/route.ts](../app/api/v1/access/route.ts), [app/access_request/page.tsx](../app/access_request/page.tsx).
+
+Verdict-boundary guarantee (must hold throughout): `gatekeeper.ts` risk scoring (≤40 approve / 41–70 review / >70 reject) and `AccessRequestEntity.applyDecision()` remain the sole grant/deny deciders. Sub-agents narrate + provision; they never improvise the verdict. Mirror the Quality / Data Council pattern exactly.
+
+Reference patterns to copy: the Data Council streaming spine (`lib/agents/data-council/stream-contract.ts`, `data-council-client.ts`, `app/api/data-council/agent/route.ts`, the launcher `app/data-council/page.tsx`) and the Quality SSE route (`app/api/quality/agent/route.ts`).
+
+| Phase | Description | Closes gap | Priority | Status |
+|-------|-------------|------------|----------|--------|
+| **ACC-1** | Access streaming spine — `processStream` adapter over the existing access orchestrator emitting the shared `DataCouncilStreamEvent`-style contract + an SSE route (`app/api/access/agent/route.ts`) | No streaming route | 🔴 Highest | 🟡 Planned |
+| **ACC-2** | Access launcher — intent textarea + `?tool=` previews (request queue / risk board / review cycle), mirroring the `/data-council` launcher; agent panel renders the streamed run | No launcher / static UI | 🟠 High | 🟡 Planned |
+| **ACC-3** | Real Provisioner — wire JIT grant provisioning to the live `access_requests` table + audit trail (replace mock `accessRequestTool` return values), gated on the deterministic approve verdict | Provisioner tool is mock | 🟠 High | 🟡 Planned |
+| **ACC-4** | Real Reviewer — periodic access-grant review cycle that flags stale/over-privileged grants; surfaces a review worklist (pairs with the ECL-4 heartbeat) | Reviewer has no tools | 🟡 Medium | 🟡 Planned |
+| **ACC-5** | Access milestone exit gate — UX audit (light+dark) + SOLID review (verdict-boundary integrity) + Ralph E2E on the new launcher, matching the Data Council bar | Parity verification | 🟡 Medium | 🟡 Planned |
+
+**Dependency order:** ACC-1 (streaming spine) unblocks ACC-2 (launcher) and is the highest-leverage gap. ACC-3 and ACC-4 are independent and can run in parallel after ACC-1. ACC-4 composes with **ECL-4** (scheduled heartbeat) — the Reviewer is the natural first heartbeat consumer. ACC-5 runs last.
+
+### Phase ACC-1: Access Streaming Spine
+Goal: Wrap the existing hardened `access-orchestrator` / `access-graph` in a streaming adapter that emits phase → complete events (intake → classifying → evaluating → synthesizing → complete) and expose it at `app/api/access/agent/route.ts`, so an Access run is visible the way Quality and Data Council runs are. No new decision logic — the Gatekeeper risk score still decides.
+
+Proposed slices (TDD): `processStream` adapter + family-neutral phase labels; SSE route + non-stream JSON fallback; tenant-scoping + audit-event emission on every streamed decision.
+
+### Phase ACC-2: Access Launcher
+Goal: Replace the static `app/access_request/page.tsx` audit table with an intent launcher (textarea + `+ Module` dropdown) whose `?tool=` previews surface the request queue, the risk board, and the review cycle, and whose agent chip opens the streamed Access agent. Copy the `/data-council` launcher shell.
+
+### Phase ACC-3: Real Provisioner
+Goal: Replace the Provisioner's mock `accessRequestTool` with real JIT provisioning against the `access_requests` table — on an approved verdict, transition the request, issue the grant, and write the audit event. Verdict boundary preserved: provisioning only fires when `gatekeeper` returned APPROVE.
+
+### Phase ACC-4: Real Reviewer
+Goal: Give the Reviewer sub-agent real tools — a periodic review of active grants that flags stale or over-privileged access and produces a review worklist. Designed to be driven by the **ECL-4** scheduled heartbeat (its first consumer), turning Access from request-time-only into continuous.
+
+### Phase ACC-5: Access Milestone Exit Gate
+Goal: Hold the new Access launcher to the same three-part exit gate Data Council passes — UX audit (theme-regression light+dark + guardrails), SOLID review (fresh `code-reviewer`, verdict-boundary integrity), and a Ralph E2E loop against a persistent dev server — plus the unit suite and `build:local:green`. See [docs/loop-engineering.md](../docs/loop-engineering.md) §5.
+
+

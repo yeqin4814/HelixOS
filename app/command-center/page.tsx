@@ -2,6 +2,7 @@
 
 import React from "react"
 import dynamic from "next/dynamic"
+import { useRouter, usePathname, useSearchParams } from "next/navigation"
 import {
     AlertTriangle,
     ArrowRight,
@@ -32,6 +33,9 @@ import { GOVERNANCE_PROGRESS_LABELS } from "@/lib/agents/governance/governance-v
 import { useGovernanceStream } from "@/lib/hooks/use-governance-stream"
 import { useCommandCenterPulse } from "@/lib/hooks/use-command-center-pulse"
 import { useIntentSuggestion } from "@/lib/hooks/use-intent-suggestion"
+import { buildSuggestionChipLabel } from "@/lib/launcher/suggestion-label"
+import { useRotatingPrompts } from "@/lib/launcher/use-rotating-prompts"
+import { buildCommandCenterPrompts } from "@/lib/launcher/prompt-builders"
 
 const RiskHeatmap = dynamic(() => import("@/components/features/risk-heatmap").then(mod => mod.RiskHeatmap), { ssr: false });
 
@@ -582,11 +586,12 @@ function GovernancePanel({
     )
 }
 
-export default function CommandCenterPage() {
+function CommandCenterLauncher() {
     const useV2Shell = process.env.NEXT_PUBLIC_COMMAND_CENTER_V2 === "1"
-    const [activeTool, setActiveTool] = React.useState<ToolId | null>(null)
+    const router = useRouter()
+    const pathname = usePathname()
+    const searchParams = useSearchParams()
     const [moduleMenuOpen, setModuleMenuOpen] = React.useState(false)
-    const [governanceActive, setGovernanceActive] = React.useState(false)
     const [conversation, setConversation] = React.useState<GovernanceTurn[]>([])
     const [conversationId, setConversationId] = React.useState<string | null>(null)
     const [pendingTurn, setPendingTurn] = React.useState<{ id: string; query: string } | null>(null)
@@ -598,19 +603,63 @@ export default function CommandCenterPage() {
     const intentRef = React.useRef<HTMLTextAreaElement | null>(null)
     const menuRef = React.useRef<HTMLDivElement | null>(null)
 
+    // RESTful URL-backed view state: ?tool=<id> opens a tool workspace, ?view=agent opens the Governance Agent.
+    const toolParam = searchParams.get("tool")
+    const activeTool: ToolId | null = TOOLS.some((t) => t.id === toolParam)
+        ? (toolParam as ToolId)
+        : null
+    const governanceActive = searchParams.get("view") === "agent"
+
+    const navigate = React.useCallback(
+        (next: { tool?: ToolId | null; agent?: boolean }) => {
+            const params = new URLSearchParams(searchParams.toString())
+            params.delete("tool")
+            params.delete("view")
+            if (next.tool) params.set("tool", next.tool)
+            if (next.agent) params.set("view", "agent")
+            const qs = params.toString()
+            router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
+        },
+        [router, pathname, searchParams]
+    )
+
     const selectedTool = TOOLS.find((tool) => tool.id === activeTool) ?? TOOLS[0]
     const launcherMode = activeTool === null
     const isWorkspaceActive = activeTool !== null
     const pulse = useCommandCenterPulse()
+    const prompts = React.useMemo(() => buildCommandCenterPrompts(), [])
+    const { visiblePrompt, activePrompt } = useRotatingPrompts(prompts)
     const intentSuggestion = useIntentSuggestion(intentValue)
-    const suggestedTool = React.useMemo(() => {
+    const suggestedAction = React.useMemo(() => {
         if (!intentSuggestion) return null
-        // 'governance' maps to the governance agent chip, not a tool workspace.
-        if (intentSuggestion.tool === 'governance') return null
         // Only surface confident suggestions.
         if (intentSuggestion.confidence < 0.6) return null
-        return TOOLS.find((t) => t.id === intentSuggestion.tool) ?? null
+        if (intentSuggestion.tool === 'governance') {
+            return {
+                kind: 'agent' as const,
+                title: 'Governance Agent',
+                icon: Sparkles,
+            }
+        }
+        const tool = TOOLS.find((t) => t.id === intentSuggestion.tool)
+        if (!tool) return null
+        return {
+            kind: 'tool' as const,
+            title: tool.title,
+            icon: tool.icon,
+            toolId: tool.id,
+        }
     }, [intentSuggestion])
+    const suggestedActionLabel = React.useMemo(
+        () =>
+            suggestedAction
+                ? buildSuggestionChipLabel(
+                      suggestedAction.title,
+                      intentSuggestion?.rationale,
+                  )
+                : null,
+        [suggestedAction, intentSuggestion],
+    )
 
     const startGovernanceRun = React.useCallback((query: string) => {
         const trimmed = query.trim()
@@ -625,13 +674,12 @@ export default function CommandCenterPage() {
             status: "running",
             activeStep: 0,
         }
-        setGovernanceActive(true)
-        setActiveTool(null)
+        navigate({ agent: true })
         setModuleMenuOpen(false)
         setConversation((prev) => [...prev, newTurn])
         setPendingTurn({ id: turnId, query: trimmed })
         setIntentValue("")
-    }, [])
+    }, [navigate])
 
     const handleSendFromInput = React.useCallback(() => {
         startGovernanceRun(intentValue)
@@ -773,12 +821,19 @@ export default function CommandCenterPage() {
                 {/* ChatGPT-style input card */}
                 <div className="w-full rounded-2xl border border-slate-200/80 bg-white dark:border-slate-700 dark:bg-slate-900">
                     {/* Textarea area */}
-                    <div className="px-4 pt-3">
+                        <div className="relative px-4 pt-3">
+                            {/* Animated ghost prompt — shown when textarea is empty */}
+                            {intentValue.length === 0 && (
+                                <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-3 text-[15px] leading-relaxed text-slate-400 dark:text-slate-500">
+                                    <span>{visiblePrompt}</span>
+                                    <span className="ml-[1px] inline-block h-[1.05em] w-[1px] translate-y-[2px] animate-pulse bg-slate-400 align-top dark:bg-slate-500" />
+                                </div>
+                            )}
                         <textarea
                             ref={intentRef}
                             id="command-center-intent"
                             spellCheck={false}
-                            placeholder="Ask anything — KPI synthesis, policy action, issue triage…"
+                                placeholder=""
                             rows={3}
                             value={intentValue}
                             onChange={(e) => setIntentValue(e.target.value)}
@@ -820,8 +875,7 @@ export default function CommandCenterPage() {
                                                 key={tool.id}
                                                 type="button"
                                                 onClick={() => {
-                                                    setActiveTool(tool.id)
-                                                    setGovernanceActive(false)
+                                                    navigate({ tool: tool.id })
                                                     setModuleMenuOpen(false)
                                                 }}
                                                 className={cn(
@@ -853,8 +907,7 @@ export default function CommandCenterPage() {
                             <button
                                 type="button"
                                 onClick={() => {
-                                    setGovernanceActive(true)
-                                    setActiveTool(null)
+                                    navigate({ agent: true })
                                     setModuleMenuOpen(false)
                                     resetConversation()
                                 }}
@@ -880,20 +933,23 @@ export default function CommandCenterPage() {
                                 <Paperclip className="h-3 w-3 shrink-0" aria-hidden="true" />
                                 Upload File
                             </button>
-                            {suggestedTool && (
+                            {suggestedAction && suggestedActionLabel && (
                                 <button
                                     type="button"
                                     onClick={() => {
-                                        setActiveTool(suggestedTool.id)
-                                        setGovernanceActive(false)
+                                        if (suggestedAction.kind === 'agent') {
+                                            navigate({ agent: true })
+                                        } else {
+                                            navigate({ tool: suggestedAction.toolId })
+                                        }
                                         setModuleMenuOpen(false)
                                     }}
                                     className="inline-flex h-7 items-center gap-1 rounded-full bg-emerald-50 px-2.5 text-[11px] font-medium text-emerald-700 hover:bg-emerald-100 transition-colors dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
-                                    aria-label={`Open suggested tool ${suggestedTool.title}`}
+                                    aria-label={`Open suggested action ${suggestedAction.title}`}
                                     title={intentSuggestion?.rationale ?? undefined}
                                 >
-                                    <suggestedTool.icon className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                    Try {suggestedTool.title}
+                                    <suggestedAction.icon className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                    {suggestedActionLabel}
                                 </button>
                             )}
                         </div>
@@ -950,7 +1006,7 @@ export default function CommandCenterPage() {
 
             <section
                 className={cn(
-                    "mx-auto grid w-full max-w-6xl gap-3 transition-all duration-500 motion-reduce:transition-none px-2",
+                    "grid w-full gap-3 transition-all duration-500 motion-reduce:transition-none px-4 sm:px-6",
                     isWorkspaceActive ? "max-h-[4000px] translate-y-0 opacity-100 pt-3 motion-reduce:transform-none" : "pointer-events-none max-h-0 -translate-y-3 overflow-hidden opacity-0 motion-reduce:transform-none"
                 )}
                 aria-label="Progressive tools panel"
@@ -964,6 +1020,14 @@ export default function CommandCenterPage() {
         <PersonaGuard requiredRole="admin">
             {useV2Shell ? <CommandCenterV2Shell>{content}</CommandCenterV2Shell> : content}
         </PersonaGuard>
+    )
+}
+
+export default function CommandCenterPage() {
+    return (
+        <React.Suspense fallback={null}>
+            <CommandCenterLauncher />
+        </React.Suspense>
     )
 }
 

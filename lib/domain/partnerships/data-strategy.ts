@@ -29,6 +29,10 @@ import {
   STRATEGY_NEED_BINDINGS,
   strategyNeedKey,
 } from "@/lib/domain/partnerships/data-strategy-bindings"
+import type {
+  StrategyDisposition,
+  StrategyDispositionAction,
+} from "@/lib/domain/partnerships/strategy-disposition"
 import type { FfpTherapeuticArea, FfpUseCase } from "@/lib/domain/partnerships/ffp-intake"
 import type { PortfolioTier, UnmetNeedBand } from "@/lib/domain/partnerships/unmet-need-index"
 
@@ -46,8 +50,8 @@ export interface StrategyNeed {
   audit: PortfolioAuditResult | null
   /** ROI attribution for this need's bound dataset; null when unbound. */
   roi: RoiSummary | null
-  /** Plan-ready seam for a human/agent disposition; always null in v1. */
-  decision: null
+  /** Recorded human/agent disposition; null until a decision is taken. */
+  decision: StrategyDisposition | null
 }
 
 /** Portfolio KPIs derived purely by counting/summing the need set. */
@@ -58,6 +62,8 @@ export interface StrategyKpis {
   duplicateSpendRisk: number
   /** Share of needs whose internal asset already clears the bar (OPTIMIZE). */
   coveredShare: number
+  /** Count of needs that carry a recorded disposition. */
+  decidedCount: number
 }
 
 export interface DataStrategyBoard {
@@ -76,6 +82,8 @@ export interface BuildDataStrategyBoardOptions {
   licenses: LicenseRecord[]
   now?: Date
   ffpResolver?: FfpResolver
+  /** Recorded dispositions keyed by `${ta}:${useCase}`; merged onto each need. */
+  dispositions?: Record<string, StrategyDisposition>
 }
 
 /** Derives portfolio KPIs by counting/summing — no new scoring. */
@@ -88,7 +96,32 @@ function computeKpis(needs: StrategyNeed[]): StrategyKpis {
   )
   const optimizeCount = needs.filter((n) => n.band === "OPTIMIZE").length
   const coveredShare = totalNeeds === 0 ? 0 : optimizeCount / totalNeeds
-  return { totalNeeds, criticalCount, duplicateSpendRisk, coveredShare }
+  const decidedCount = needs.filter((n) => n.decision !== null).length
+  return { totalNeeds, criticalCount, duplicateSpendRisk, coveredShare, decidedCount }
+}
+
+/**
+ * Recommends the disposition action for a need from its engine outputs only —
+ * a pure read of existing verdicts, no new scoring:
+ *   - an available reuse interception ⇒ reuse the licensed asset;
+ *   - otherwise the band drives the default course of action.
+ * The UI highlights this as the suggested choice; the human/agent still decides.
+ */
+export function recommendStrategyDisposition(
+  need: StrategyNeed
+): StrategyDispositionAction {
+  if (need.audit?.decision === "intercept") return "reuse-internal"
+  switch (need.band) {
+    case "OPTIMIZE":
+      return "reuse-internal"
+    case "TEMPORAL GAP":
+      return "commission-ffp"
+    case "WATCHLIST":
+      return "defer-watch"
+    case "CRITICAL GAP":
+    default:
+      return "source-externally"
+  }
 }
 
 /**
@@ -115,7 +148,7 @@ export function buildDataStrategyBoard(
       band: gap.band,
       audit: binding ? auditDataRequest(binding.request, opts.licenses) : null,
       roi: binding ? summarizeRoi(binding.roi) : null,
-      decision: null,
+      decision: opts.dispositions?.[strategyNeedKey(gap.ta, gap.useCase)] ?? null,
     }
   })
 

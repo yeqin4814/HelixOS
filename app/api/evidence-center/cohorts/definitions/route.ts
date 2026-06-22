@@ -9,6 +9,13 @@ import {
   listCohortDefinitions,
 } from "@/lib/server/cohort-library-intent"
 
+const USER_FACING_SLO_TIER = "critical"
+
+function withSloTier(response: NextResponse): NextResponse {
+  response.headers.set("X-SLO-Tier", USER_FACING_SLO_TIER)
+  return response
+}
+
 const createSchema = z.object({
   name: z.string().min(1),
   category: z.string().optional().default("General"),
@@ -31,21 +38,21 @@ const createSchema = z.object({
 
 export async function POST(request: Request) {
   const auth = await requireAuthenticated(request)
-  if ("response" in auth) return auth.response
+  if ("response" in auth) return withSloTier(auth.response)
 
   let body: unknown
   try {
     body = await request.json()
   } catch {
-    return NextResponse.json({ error: "Invalid request payload" }, { status: 400 })
+    return withSloTier(NextResponse.json({ error: "Invalid request payload" }, { status: 400 }))
   }
 
   const parsed = createSchema.safeParse(body)
   if (!parsed.success) {
-    return NextResponse.json(
+    return withSloTier(NextResponse.json(
       { error: "Invalid request payload", details: parsed.error.flatten() },
       { status: 400 }
-    )
+    ))
   }
 
   const workspaceId = resolveWorkspaceIdFromAuthUser(auth.user || {})
@@ -57,12 +64,12 @@ export async function POST(request: Request) {
     ...parsed.data,
   })
 
-  return NextResponse.json({ success: true, data: created }, { status: 201 })
+  return withSloTier(NextResponse.json({ success: true, data: created }, { status: 201 }))
 }
 
 export async function GET(request: Request) {
   const auth = await requireAuthenticated(request)
-  if ("response" in auth) return auth.response
+  if ("response" in auth) return withSloTier(auth.response)
 
   const workspaceId = resolveWorkspaceIdFromAuthUser(auth.user || {})
   const { searchParams } = new URL(request.url)
@@ -80,5 +87,5 @@ export async function GET(request: Request) {
 
   const definitions = await listCohortDefinitions({ workspaceId, limit })
 
-  return NextResponse.json({ success: true, data: definitions })
+  return withSloTier(NextResponse.json({ success: true, data: definitions }))
 }

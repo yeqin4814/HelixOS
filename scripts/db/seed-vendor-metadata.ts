@@ -1,4 +1,4 @@
-import { db } from "../lib/db"
+import { db } from "@/lib/db"
 import crypto from "crypto"
 
 async function seed() {
@@ -55,7 +55,12 @@ async function seed() {
         ])
 
         // 3. Insert specific license agreements for datasets
-        // We link to assets by their expected OpenMetadata FQNs
+        // We link to assets by their expected OpenMetadata FQNs.
+        // schemaFingerprint / utilization / crossUseRights feed the Portfolio
+        // Auditor (Data Council C1). The IQVIA EU claims license is intentionally
+        // BROAD (covers CV + CKD comorbidity) yet UNDER-UTILIZED with
+        // cross-functional rights — this is the reuse target for the "$250k saved"
+        // duplicate-spend interception walkthrough (C2).
         const licenses = [
             {
                 assetFqn: 'HelixMarketplace.Dataset_Trial_A',
@@ -63,7 +68,15 @@ async function seed() {
                 status: 'ACTIVE',
                 type: 'ENTERPRISE',
                 renewalDate: '2026-12-31',
-                costCenter: 'R&D-CLIN-US'
+                costCenter: 'R&D-CLIN-US',
+                schemaFingerprint: {
+                    patientCount: 8000,
+                    longitudinalDepthMonths: 24,
+                    conditionCodes: ['C50'],
+                    modalities: ['ehr', 'trial'],
+                },
+                utilization: 0.62,
+                crossUseRights: 'restricted',
             },
             {
                 assetFqn: 'HelixMarketplace.Market_Access_Analytics',
@@ -71,7 +84,15 @@ async function seed() {
                 status: 'ACTIVE',
                 type: 'PER_USER',
                 renewalDate: '2026-06-15',
-                costCenter: 'COMM-MKT-EU'
+                costCenter: 'COMM-MKT-EU',
+                schemaFingerprint: {
+                    patientCount: 2_000_000,
+                    longitudinalDepthMonths: 84,
+                    conditionCodes: ['I25', 'N18', 'I10', 'E11', 'J44'],
+                    modalities: ['claims', 'ehr'],
+                },
+                utilization: 0.18,
+                crossUseRights: 'cross-functional',
             },
             {
                 assetFqn: 'HelixMarketplace.Oncology_RWE_Cohort',
@@ -79,14 +100,22 @@ async function seed() {
                 status: 'ACTIVE',
                 type: 'ENTERPRISE',
                 renewalDate: '2027-01-01',
-                costCenter: 'R&D-ONCO-GLOBAL'
+                costCenter: 'R&D-ONCO-GLOBAL',
+                schemaFingerprint: {
+                    patientCount: 120_000,
+                    longitudinalDepthMonths: 72,
+                    conditionCodes: ['C50', 'C34', 'C18'],
+                    modalities: ['ehr', 'genomic'],
+                },
+                utilization: 0.81,
+                crossUseRights: 'cross-functional',
             }
         ]
 
         for (const lic of licenses) {
             await db.execute(`
-                INSERT INTO license_agreements (id, vendor_fqn, asset_fqn, license_status, license_type, renewal_date, cost_center, created_at, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO license_agreements (id, vendor_fqn, asset_fqn, license_status, license_type, renewal_date, cost_center, schema_fingerprint, utilization, cross_use_rights, created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             `, [
                 crypto.randomUUID(),
                 lic.vendorFqn,
@@ -95,6 +124,9 @@ async function seed() {
                 lic.type,
                 lic.renewalDate,
                 lic.costCenter,
+                JSON.stringify(lic.schemaFingerprint),
+                lic.utilization,
+                lic.crossUseRights,
                 now,
                 now
             ])

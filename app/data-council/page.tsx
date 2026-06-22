@@ -6,6 +6,7 @@ import {
     BarChart3,
     BrainCog,
     Gauge,
+    Grid3x3,
     LayoutDashboard,
     Loader2,
     MessageSquare,
@@ -24,6 +25,9 @@ import { cn } from "@/lib/utils"
 import { useDataCouncilStore } from "@/lib/stores/data-council-store"
 import { useDataCouncilStream } from "@/lib/hooks/use-data-council-stream"
 import { useDataCouncilIntent } from "@/lib/hooks/use-data-council-intent"
+import { buildSuggestionChipLabel } from "@/lib/launcher/suggestion-label"
+import { useRotatingPrompts } from "@/lib/launcher/use-rotating-prompts"
+import { buildDataCouncilPrompts } from "@/lib/launcher/prompt-builders"
 import {
     DataCouncilAgentPanel,
     type DataCouncilTurn,
@@ -54,7 +58,7 @@ type ToolCatalogEntry = {
 const ALLIANCE_TOOLS: ToolCatalogEntry[] = [
     {
         id: "board",
-        title: "Performance Board",
+        title: "Vendor Performance",
         subtitle: "Vendor leaderboard and advisory",
         icon: LayoutDashboard,
     },
@@ -66,13 +70,13 @@ const ALLIANCE_TOOLS: ToolCatalogEntry[] = [
     },
     {
         id: "value",
-        title: "Value Metrics",
+        title: "Vendor Metrics",
         subtitle: "ROI and value realization",
         icon: BarChart3,
     },
     {
         id: "advisory",
-        title: "Partnership Advisory",
+        title: "Partnership Readiness",
         subtitle: "Readiness radar and AI actions",
         icon: MessageSquare,
     },
@@ -90,6 +94,7 @@ const PORTFOLIO_TOOL_ICONS: Record<PortfolioToolId, React.ComponentType<{ classN
     coverage: Target,
     roi: TrendingUp,
     strategy: Gauge,
+    heatmap: Grid3x3,
 }
 
 const PORTFOLIO_TOOLS: ToolCatalogEntry[] = PORTFOLIO_SUB_AGENTS.map((agent) => ({
@@ -100,6 +105,51 @@ const PORTFOLIO_TOOLS: ToolCatalogEntry[] = PORTFOLIO_SUB_AGENTS.map((agent) => 
 }))
 
 const TOOLS: ToolCatalogEntry[] = [...ALLIANCE_TOOLS, ...PORTFOLIO_TOOLS]
+
+const TOOLS_BY_ID: Record<ToolId, ToolCatalogEntry> = Object.fromEntries(
+    TOOLS.map((t) => [t.id, t])
+) as Record<ToolId, ToolCatalogEntry>
+
+/**
+ * Module dropdown layout: two categories with an explicit, curated order.
+ * Only the surfaces listed here appear in the menu; other valid `?tool=` ids
+ * (e.g. ffp, roi) remain reachable via the LLM intent-router and direct URLs.
+ */
+const MENU_CATEGORIES: { label: string; toolIds: ToolId[] }[] = [
+    { label: "Data Strategy", toolIds: ["strategy", "heatmap", "portfolio", "coverage"] },
+    { label: "Partnership", toolIds: ["board", "funnel", "value", "advisory"] },
+]
+
+type SuggestedQuery = {
+    label: string
+    action: "run" | "navigate"
+    query?: string
+    navTarget?: { tool: ToolId; extra?: Record<string, string> }
+}
+
+const SUGGESTED_QUERIES: Partial<Record<ToolId | "default", SuggestedQuery[]>> = {
+    default: [],
+    coverage: [
+        { label: "Oncology use cases", action: "navigate", navTarget: { tool: "coverage", extra: { ta: "oncology" } } },
+        { label: "Immunology unmet needs", action: "navigate", navTarget: { tool: "coverage", extra: { ta: "immunology" } } },
+        { label: "Which use cases are critical gaps?", action: "run", query: "Which therapeutic area use cases have critical data gaps and what data types are missing?" },
+    ],
+    funnel: [
+        { label: "Which vendor is ready for partnership?", action: "run", query: "Which vendor has the highest partnership readiness score and is in the most advanced pipeline stage?" },
+        { label: "Show Contract & Enablement vendors", action: "run", query: "List all vendors in Contract or Enablement stage with their readiness scores and capabilities" },
+        { label: "Vendor performance board", action: "navigate", navTarget: { tool: "board" } },
+    ],
+    board: [
+        { label: "Who is at risk?", action: "run", query: "Which vendors have At-Risk status and what remediation actions are recommended?" },
+        { label: "Strategic Partner insights", action: "run", query: "Show all Strategic Partners with performance metrics and advisory insights" },
+        { label: "Partnership pipeline", action: "navigate", navTarget: { tool: "funnel" } },
+    ],
+    strategy: [
+        { label: "Show Oncology data gaps", action: "navigate", navTarget: { tool: "coverage", extra: { ta: "oncology" } } },
+        { label: "Reuse vs. source analysis", action: "run", query: "For each critical data gap, should we reuse existing assets or source externally?" },
+        { label: "Data gap coverage board", action: "navigate", navTarget: { tool: "coverage" } },
+    ],
+}
 
 function DataCouncilLauncher() {
     const router = useRouter()
@@ -120,7 +170,7 @@ function DataCouncilLauncher() {
 
     const vendors = useDataCouncilStore((s) => s.vendors)
 
-    // RESTful URL-backed view state: ?tool=<id> opens a tool workspace, ?view=agent opens the Partnership Agent.
+    // RESTful URL-backed view state: ?tool=<id> opens a tool workspace, ?view=agent opens the Data Strategy Agent.
     const toolParam = searchParams.get("tool")
     const activeTool: ToolId | null = TOOLS.some((t) => t.id === toolParam)
         ? (toolParam as ToolId)
@@ -128,12 +178,14 @@ function DataCouncilLauncher() {
     const agentActive = searchParams.get("view") === "agent"
 
     const navigate = React.useCallback(
-        (next: { tool?: ToolId | null; agent?: boolean }) => {
+        (next: { tool?: ToolId | null; agent?: boolean; extra?: Record<string, string> }) => {
             const params = new URLSearchParams(searchParams.toString())
             params.delete("tool")
             params.delete("view")
+            params.delete("ta")
             if (next.tool) params.set("tool", next.tool)
             if (next.agent) params.set("view", "agent")
+            if (next.extra) Object.entries(next.extra).forEach(([k, v]) => params.set(k, v))
             const qs = params.toString()
             router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
         },
@@ -146,14 +198,38 @@ function DataCouncilLauncher() {
 
     // Debounced intent suggestion drives the "Try {tool}" chip (a hint, not a
     // command — the user stays in control).
+    const prompts = React.useMemo(() => buildDataCouncilPrompts(), [])
+    const { visiblePrompt, activePrompt } = useRotatingPrompts(prompts)
     const intentSuggestion = useDataCouncilIntent(intentValue)
-    const suggestedTool = React.useMemo(() => {
+    const suggestedAction = React.useMemo(() => {
         if (!intentSuggestion) return null
-        // 'agent' maps to the Partnership Agent chip, not a tool workspace.
-        if (intentSuggestion.tool === "agent") return null
         if (intentSuggestion.confidence < 0.6) return null
-        return TOOLS.find((t) => t.id === intentSuggestion.tool) ?? null
+        if (intentSuggestion.tool === "agent") {
+            return {
+                kind: "agent" as const,
+                title: "Data Strategy Agent",
+                icon: Sparkles,
+            }
+        }
+        const tool = TOOLS.find((t) => t.id === intentSuggestion.tool)
+        if (!tool) return null
+        return {
+            kind: "tool" as const,
+            title: tool.title,
+            icon: tool.icon,
+            toolId: tool.id,
+        }
     }, [intentSuggestion])
+    const suggestedActionLabel = React.useMemo(
+        () =>
+            suggestedAction
+                ? buildSuggestionChipLabel(
+                      suggestedAction.title,
+                      intentSuggestion?.rationale,
+                  )
+                : null,
+        [suggestedAction, intentSuggestion],
+    )
 
     // Context stat pills derived from the shared store (no separate pulse hook).
     const stats = React.useMemo(() => {
@@ -208,6 +284,22 @@ function DataCouncilLauncher() {
     const handleSendFromInput = React.useCallback(() => {
         startRun(intentValue)
     }, [startRun, intentValue])
+
+    const handleSuggestedQuery = React.useCallback(
+        (q: SuggestedQuery) => {
+            if (q.action === "navigate" && q.navTarget) {
+                navigate({ tool: q.navTarget.tool, extra: q.navTarget.extra })
+            } else if (q.action === "run" && q.query) {
+                startRun(q.query)
+            }
+        },
+        [navigate, startRun]
+    )
+
+    const currentSuggestions = React.useMemo(
+        () => SUGGESTED_QUERIES[activeTool ?? "default"] ?? SUGGESTED_QUERIES.default ?? [],
+        [activeTool]
+    )
 
     const resetConversation = React.useCallback(() => {
         setConversation([])
@@ -301,25 +393,32 @@ function DataCouncilLauncher() {
                     "max-w-6xl",
                     launcherMode ? "min-h-[60vh] justify-center" : "min-h-0 justify-start pt-2"
                 )}
-                aria-label="Data Council launcher"
+                aria-label="Data Strategy launcher"
             >
                 {launcherMode && (
                     <h1 className="mb-5 text-center text-[22px] font-semibold tracking-tight text-slate-800 dark:text-slate-100">
-                        Data Council — which partnership should we work on?
+                        What data needs should we work on today?
                     </h1>
                 )}
 
                 {/* ChatGPT-style input card */}
                 <div className="w-full rounded-2xl border border-slate-200/80 bg-white dark:border-slate-700 dark:bg-slate-900">
-                    <div className="px-4 pt-3">
+                    <div className="relative px-4 pt-3">
+                        {/* Animated ghost prompt — shown when textarea is empty */}
+                        {intentValue.length === 0 && (
+                            <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-3 text-[15px] leading-relaxed text-slate-400 dark:text-slate-500">
+                                <span>{visiblePrompt}</span>
+                                <span className="ml-[1px] inline-block h-[1.05em] w-[1px] translate-y-[2px] animate-pulse bg-slate-400 align-top dark:bg-slate-500" />
+                            </div>
+                        )}
                         <label htmlFor="data-council-intent" className="sr-only">
-                            Data Council intent — score a partnership, draft outreach, or scan sentiment
+                            Data Strategy intent — score a partnership, draft outreach, or scan sentiment
                         </label>
                         <textarea
                             ref={intentRef}
                             id="data-council-intent"
                             spellCheck={false}
-                            placeholder="Ask anything — score a partnership, draft co-invest outreach, scan leadership sentiment…"
+                            placeholder=""
                             rows={3}
                             value={intentValue}
                             onChange={(e) => setIntentValue(e.target.value)}
@@ -332,6 +431,22 @@ function DataCouncilLauncher() {
                             className="w-full resize-none rounded-md border-0 bg-transparent text-[15px] leading-relaxed text-slate-800 outline-none placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-amber-500/60 dark:text-slate-100 dark:placeholder:text-slate-500"
                         />
                     </div>
+
+                    {/* Context-aware suggested query chips — visible when input is empty */}
+                    {!intentValue && currentSuggestions.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 px-4 pb-1.5 pt-1">
+                            {currentSuggestions.map((q) => (
+                                <button
+                                    key={q.label}
+                                    type="button"
+                                    onClick={() => handleSuggestedQuery(q)}
+                                    className="inline-flex h-7 items-center rounded-full border border-slate-200 bg-slate-50 px-3 text-[11px] font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400 dark:hover:bg-slate-800"
+                                >
+                                    {q.label}
+                                </button>
+                            ))}
+                        </div>
+                    )}
 
                     {/* Bottom bar: + menu left, action chips center, send right */}
                     <div className="flex items-center gap-2 px-3 pb-3 pt-1">
@@ -356,53 +471,69 @@ function DataCouncilLauncher() {
                             {moduleMenuOpen && (
                                 <div
                                     role="menu"
-                                    aria-label="Data Council modules"
+                                    aria-label="Data Strategy modules"
                                     className="absolute top-full left-0 mt-2 w-60 overflow-hidden rounded-2xl bg-white shadow-[0_4px_24px_rgba(15,23,42,0.08)] animate-in fade-in slide-in-from-top-2 duration-150 motion-reduce:animate-none z-50 dark:bg-slate-900 dark:border dark:border-slate-700 dark:shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
                                 >
-                                    {TOOLS.map((tool) => {
-                                        const isActive = tool.id === activeTool
-                                        return (
-                                            <button
-                                                key={tool.id}
-                                                type="button"
-                                                role="menuitem"
-                                                onClick={() => {
-                                                    navigate({ tool: tool.id })
-                                                    setModuleMenuOpen(false)
-                                                }}
-                                                className={cn(
-                                                    "flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800",
-                                                    isActive && "bg-amber-50 dark:bg-amber-500/10"
-                                                )}
-                                            >
-                                                <div
-                                                    className={cn(
-                                                        "flex h-6 w-6 shrink-0 items-center justify-center rounded-md",
-                                                        isActive
-                                                            ? "bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-300"
-                                                            : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
-                                                    )}
-                                                >
-                                                    <tool.icon className="h-3.5 w-3.5" aria-hidden="true" />
-                                                </div>
-                                                <div className="min-w-0">
-                                                    <p
+                                    {MENU_CATEGORIES.map((category, categoryIndex) => (
+                                        <div
+                                            key={category.label}
+                                            role="group"
+                                            aria-label={category.label}
+                                            className={cn(
+                                                categoryIndex > 0 &&
+                                                    "border-t border-slate-100 dark:border-slate-800"
+                                            )}
+                                        >
+                                            <p className="px-3 pt-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                                                {category.label}
+                                            </p>
+                                            {category.toolIds.map((toolId) => {
+                                                const tool = TOOLS_BY_ID[toolId]
+                                                const isActive = tool.id === activeTool
+                                                return (
+                                                    <button
+                                                        key={tool.id}
+                                                        type="button"
+                                                        role="menuitem"
+                                                        onClick={() => {
+                                                            navigate({ tool: tool.id })
+                                                            setModuleMenuOpen(false)
+                                                        }}
                                                         className={cn(
-                                                            "text-[12px] font-semibold leading-tight",
-                                                            isActive
-                                                                ? "text-amber-700 dark:text-amber-300"
-                                                                : "text-slate-700 dark:text-slate-200"
+                                                            "flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800",
+                                                            isActive && "bg-amber-50 dark:bg-amber-500/10"
                                                         )}
                                                     >
-                                                        {tool.title}
-                                                    </p>
-                                                    <p className="truncate text-[11px] text-slate-400 dark:text-slate-500">
-                                                        {tool.subtitle}
-                                                    </p>
-                                                </div>
-                                            </button>
-                                        )
-                                    })}
+                                                        <div
+                                                            className={cn(
+                                                                "flex h-6 w-6 shrink-0 items-center justify-center rounded-md",
+                                                                isActive
+                                                                    ? "bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-300"
+                                                                    : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                                                            )}
+                                                        >
+                                                            <tool.icon className="h-3.5 w-3.5" aria-hidden="true" />
+                                                        </div>
+                                                        <div className="min-w-0">
+                                                            <p
+                                                                className={cn(
+                                                                    "text-[12px] font-semibold leading-tight",
+                                                                    isActive
+                                                                        ? "text-amber-700 dark:text-amber-300"
+                                                                        : "text-slate-700 dark:text-slate-200"
+                                                                )}
+                                                            >
+                                                                {tool.title}
+                                                            </p>
+                                                            <p className="truncate text-[11px] text-slate-400 dark:text-slate-500">
+                                                                {tool.subtitle}
+                                                            </p>
+                                                        </div>
+                                                    </button>
+                                                )
+                                            })}
+                                        </div>
+                                    ))}
                                 </div>
                             )}
                         </div>
@@ -421,11 +552,11 @@ function DataCouncilLauncher() {
                                         ? "bg-amber-100 text-amber-700 dark:bg-amber-500/25 dark:text-amber-200"
                                         : "bg-amber-50 text-amber-600 hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25"
                                 )}
-                                aria-label="Partnership Agent"
+                                aria-label="Data Strategy Agent"
                                 aria-pressed={agentActive}
                             >
                                 <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                Partnership Agent
+                                Data Strategy Agent
                             </button>
                             <button
                                 type="button"
@@ -449,19 +580,23 @@ function DataCouncilLauncher() {
                                 <Paperclip className="h-3 w-3 shrink-0" aria-hidden="true" />
                                 Upload Source
                             </button>
-                            {suggestedTool && (
+                            {suggestedAction && suggestedActionLabel && (
                                 <button
                                     type="button"
                                     onClick={() => {
-                                        navigate({ tool: suggestedTool.id })
+                                        if (suggestedAction.kind === "agent") {
+                                            navigate({ agent: true })
+                                        } else {
+                                            navigate({ tool: suggestedAction.toolId })
+                                        }
                                         setModuleMenuOpen(false)
                                     }}
                                     className="inline-flex h-7 items-center gap-1 rounded-full bg-emerald-50 px-2.5 text-[11px] font-medium text-emerald-700 hover:bg-emerald-100 transition-colors dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
-                                    aria-label={`Open suggested tool ${suggestedTool.title}`}
+                                    aria-label={`Open suggested action ${suggestedAction.title}`}
                                     title={intentSuggestion?.rationale ?? undefined}
                                 >
-                                    <suggestedTool.icon className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                    Try {suggestedTool.title}
+                                    <suggestedAction.icon className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                    {suggestedActionLabel}
                                 </button>
                             )}
                         </div>
@@ -482,7 +617,7 @@ function DataCouncilLauncher() {
                     </div>
                 </div>
 
-                {/* Partnership Agent conversation surface */}
+                {/* Data Strategy Agent conversation surface */}
                 {agentActive && (
                     <div className="mt-3 w-full">
                         <DataCouncilAgentPanel

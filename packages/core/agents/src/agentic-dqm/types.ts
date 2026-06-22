@@ -1,16 +1,33 @@
 /**
- * Branded Types for Domain Concepts
+ * Quality value-object primitives now live in the quality domain kernel
+ * (reviewer finding M1 — domain owns them; this agents module re-exports them
+ * for its consumers, inverting the previous domain→agents dependency). Import
+ * sites across the app that use `@/packages/core/agents/src/agentic-dqm/types`
+ * continue to work unchanged via these re-exports.
  */
-export type Score = number & { readonly __brand: unique symbol };
-export type DatasetId = string & { readonly __brand: unique symbol };
+import {
+    toScore,
+    toDatasetId,
+    INTRINSIC_DIMENSIONS,
+} from '@/lib/domain/quality/kernel';
+import type {
+    Score,
+    DatasetId,
+    MeasurementState,
+    IntrinsicDimension,
+    FitProfile,
+    RegulatoryProfile,
+} from '@/lib/domain/quality/kernel';
 
-export function toScore(n: number): Score {
-    return Math.max(0, Math.min(100, n)) as Score;
-}
-
-export function toDatasetId(s: string): DatasetId {
-    return s as DatasetId;
-}
+export { toScore, toDatasetId, INTRINSIC_DIMENSIONS };
+export type {
+    Score,
+    DatasetId,
+    MeasurementState,
+    IntrinsicDimension,
+    FitProfile,
+    RegulatoryProfile,
+};
 
 export type DQMRequestType = 'INGESTION' | 'FIT_CHECK' | 'CHAT';
 
@@ -38,11 +55,33 @@ export interface AssessmentResult {
     fitScore: Score;
     verdict: 'FIT' | 'CONDITIONAL' | 'UNFIT';
     dimensionScores: {
+        // Tier 1 intrinsic dimensions only. `bias`/`granularity` were removed in
+        // Phase 0d — they are fit-for-purpose concepts and now live on `fitProfile`.
+        // `timeliness`/`completeness` are two of the nine intrinsic dimensions and
+        // remain required for back-compat with existing consumers.
         timeliness: Score;
         completeness: Score;
-        bias: Score;
-        granularity: Score;
+        accuracy?: Score;
+        validity?: Score;
+        uniqueness?: Score;
+        consistency?: Score;
+        traceability?: Score;
+        clarity?: Score;
+        availability?: Score;
     };
+    /**
+     * Phase 0a — per-dimension measurement provenance. An absent entry or
+     * `'unmeasured'` means "not yet measured" and must NOT be treated as a
+     * score of 0 by the Intrinsic Index (Phase 0e).
+     */
+    measurementStates?: Partial<Record<IntrinsicDimension, MeasurementState>>;
+    /**
+     * Phase 0b/0c — Tier 2 fit-for-purpose profile for the use case this
+     * assessment was computed against. Optional during migration; becomes the
+     * canonical home for `bias`/`granularity` once Phase 0d removes them from
+     * `dimensionScores`.
+     */
+    fitProfile?: FitProfile;
     reasoning: string[];
     risks: string[];
 }

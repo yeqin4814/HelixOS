@@ -1,4 +1,4 @@
-import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText, Search, History, Microscope, Binary, ShieldAlert, ScrollText, Dna, BookOpen, Target, TrendingUp, Library, Workflow } from "lucide-react"
+import { LayoutDashboard, Store, ShieldCheck, Activity, FlaskConical, BrainCircuit, Sparkles, Inbox, Link as LinkIcon, Network, ActivitySquare, Cpu, Home, Layers, ArrowRightLeft, Handshake, Database, Box, UserCircle, FileText, Microscope, Binary, ShieldAlert, ScrollText, Dna, BookOpen, Target, TrendingUp, Library, Workflow } from "lucide-react"
 import type { NavigationItem } from "./sidebar-logic"
 
 /**
@@ -71,8 +71,6 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         },
         items: [
             { name: "Canvas", href: "/protocol-engine", icon: BrainCircuit },
-            { name: "Discovery", href: "/protocol-engine/discovery", icon: Search },
-            { name: "History", href: "/protocol-engine/history", icon: History },
         ]
     },
     { 
@@ -127,8 +125,8 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
         section: "Workspace" 
     },
     { 
-        name: "Partnership", 
-        href: "/management/partnerships", 
+        name: "Data Strategy", 
+        href: "/data-council", 
         icon: Handshake, 
         visibleTo: ["admin"], 
         section: "Workspace" 

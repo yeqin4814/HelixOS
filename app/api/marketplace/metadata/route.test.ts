@@ -84,4 +84,45 @@ describe("GET /api/marketplace/metadata", () => {
         expect(fetchMock.mock.calls[1][0]).toBe("https://metadata.clinivisa.com/api/v1/dataProducts");
         expect(fetchMock.mock.calls[2][0]).toBe("https://metadata.clinivisa.com/api/v1/dataProducts");
     });
+
+    it("refreshes cached token and retries once when OpenMetadata returns 401 expired token", async () => {
+        fetchMock
+            // Initial login + first fetch (stale token -> 401)
+            .mockResolvedValueOnce(
+                new Response(JSON.stringify({ accessToken: "stale-token", refreshToken: "refresh-token", expiryDuration: 3600 }), {
+                    status: 200,
+                    headers: { "Content-Type": "application/json" },
+                })
+            )
+            .mockResolvedValueOnce(
+                new Response(JSON.stringify({ code: 401, message: "Expired token!" }), {
+                    status: 401,
+                    headers: { "Content-Type": "application/json" },
+                })
+            )
+            // Retry login + retry fetch
+            .mockResolvedValueOnce(
+                new Response(JSON.stringify({ accessToken: "fresh-token", refreshToken: "refresh-token", expiryDuration: 3600 }), {
+                    status: 200,
+                    headers: { "Content-Type": "application/json" },
+                })
+            )
+            .mockResolvedValueOnce(
+                new Response(JSON.stringify({ data: [{ id: "p1" }] }), {
+                    status: 200,
+                    headers: { "Content-Type": "application/json" },
+                })
+            );
+
+        const res = await GET(new Request("http://localhost/api/marketplace/metadata?path=dataProducts"));
+        const body = await res.json();
+
+        expect(res.status).toBe(200);
+        expect(body.data).toHaveLength(1);
+        expect(fetchMock).toHaveBeenCalledTimes(4);
+        expect(fetchMock.mock.calls[0][0]).toBe("https://metadata.clinivisa.com/api/v1/auth/login");
+        expect(fetchMock.mock.calls[1][0]).toBe("https://metadata.clinivisa.com/api/v1/dataProducts");
+        expect(fetchMock.mock.calls[2][0]).toBe("https://metadata.clinivisa.com/api/v1/auth/login");
+        expect(fetchMock.mock.calls[3][0]).toBe("https://metadata.clinivisa.com/api/v1/dataProducts");
+    });
 });

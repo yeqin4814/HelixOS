@@ -4,6 +4,7 @@ import { z } from "zod";
 import { requireAuthenticated } from "@/lib/api/route-security";
 import { getCohortIntentArtifact } from "@/lib/server/cohort-library-intent";
 import { resolveWorkspaceIdFromAuthUser } from "@/lib/api/workspace-resolution";
+import { extractCohortCriteria } from "@/lib/evidence-center/cohort-criteria-extractor";
 
 const extractSchema = z.object({
     protocolId: z.string().min(1),
@@ -36,23 +37,31 @@ export async function POST(request: Request) {
     });
 
     const criteria = artifact?.payload?.criteria || [];
-    const inclusion = criteria
-        .filter((entry) => entry.class === "inclusion")
-        .map((entry) => ({ text: entry.label, class: "inclusion" as const }));
-    const exclusion = criteria
-        .filter((entry) => entry.class === "exclusion")
-        .map((entry) => ({ text: entry.label, class: "exclusion" as const }));
+    const extracted = extractCohortCriteria({
+        intentCriteria: criteria,
+        fallbackText: parsed.data.fallbackText,
+        tasks: [],
+    });
 
-    const confidence = artifact?.payload?.confidence?.overall ?? (criteria.length > 0 ? 0.85 : 0.5);
+    const inclusion = extracted.inclusion.map((text) => ({ text, class: "inclusion" as const }));
+    const exclusion = extracted.exclusion.map((text) => ({ text, class: "exclusion" as const }));
+
+    const hasPersistedCriteria = criteria.length > 0;
+    const hasFallbackCriteria = inclusion.length + exclusion.length > 0;
+    const confidence = hasPersistedCriteria
+        ? artifact?.payload?.confidence?.overall ?? 0.85
+        : hasFallbackCriteria
+            ? 0.6
+            : 0.5;
 
     return NextResponse.json({
         success: true,
         protocolId: parsed.data.protocolId,
-        source: "persisted_markdown",
+        source: hasPersistedCriteria ? "persisted_markdown" : "client_fallback",
         inclusion,
         exclusion,
         confidence,
-        method: "hybrid",
+        method: extracted.method === "structured" ? "hybrid" : "heuristic",
         agentRecommendation: "Review extracted criteria and confirm before mapping.",
         sourceSections: {
             inclusion: inclusion.length > 0 ? "Eligibility > Inclusion" : null,

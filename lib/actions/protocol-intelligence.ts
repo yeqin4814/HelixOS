@@ -19,10 +19,15 @@ export async function orchestrateProtocol(protocolId: string, draft: string) {
             threadId: protocolId
         });
 
-        // The result contains the refined PICO, tasks, and audit logs
+        // Strip the raw LangGraph `state` — it holds LangChain message class
+        // instances (AIMessage[]) that cannot cross the Server→Client boundary
+        // (RSC only serializes plain objects). The client slice consumes only
+        // the plain fields below.
+        const { state: _state, ...serializable } = result;
+
         return {
             success: true,
-            data: result
+            data: serializable
         };
     } catch (error: any) {
         console.error("[INTELLIGATION ERROR]", error);

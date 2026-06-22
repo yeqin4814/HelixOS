@@ -129,6 +129,7 @@ export interface BriefingCard {
     body: string
     /** Structured data payload for rendering */
     data?: Record<string, any>
+    reasoning?: string
     timestamp: string
     actionLabel?: string
 }

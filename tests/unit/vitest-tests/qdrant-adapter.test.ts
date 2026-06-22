@@ -23,6 +23,7 @@ describe('qdrant semantic adapter', () => {
     expect(mockUpsert).toHaveBeenCalled();
     const [collectionName, points] = mockUpsert.mock.calls[0];
     expect(collectionName).toContain('tenant_a');
+    expect(points[0].id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
     expect(points[0].vector).toHaveLength(1536);
     expect(result.memoryId).toBe('k1');
   });

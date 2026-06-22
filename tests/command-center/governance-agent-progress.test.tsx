@@ -62,8 +62,40 @@ vi.mock("@/lib/hooks/use-governance-stream", () => ({
     useGovernanceStream: () => {},
 }))
 
+// Stateful next/navigation mock so the launcher's RESTful URL-backed view
+// state (?tool / ?view=agent) drives re-renders inside jsdom.
+let __search = new URLSearchParams()
+const __subs = new Set<() => void>()
+function __applyUrl(url: string) {
+    const qIndex = url.indexOf("?")
+    __search = new URLSearchParams(qIndex >= 0 ? url.slice(qIndex + 1) : "")
+    __subs.forEach((fn) => fn())
+}
+vi.mock("next/navigation", () => ({
+    useRouter: () => ({
+        push: (url: string) => __applyUrl(url),
+        replace: (url: string) => __applyUrl(url),
+        prefetch: () => {},
+        back: () => {},
+        forward: () => {},
+        refresh: () => {},
+    }),
+    usePathname: () => "/command-center",
+    useSearchParams: () => {
+        const [, force] = React.useReducer((x: number) => x + 1, 0)
+        React.useEffect(() => {
+            __subs.add(force)
+            return () => {
+                __subs.delete(force)
+            }
+        }, [force])
+        return __search
+    },
+}))
+
 describe("Command Center governance progress lifecycle", () => {
     beforeEach(() => {
+        __search = new URLSearchParams()
         vi.useFakeTimers()
         vi.stubGlobal(
             "fetch",

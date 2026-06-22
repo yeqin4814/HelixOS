@@ -10,10 +10,10 @@ export const JarvisCardSchema = z.object({
   agentId: z.enum(['quality', 'policy', 'kpi', 'brokerage', 'access', 'semantic', 'team']).describe('Which platform agent this card relates to'),
   title: z.string().max(60).describe('Concise title, max 60 chars'),
   body: z.string().max(280).describe('Single-sentence summary optimization for speed'),
-  actionLabel: z.string().max(30).optional().describe('CTA button label if action is needed'),
-  data: z.record(z.string(), z.any()).optional().describe('Structured data for specialized UI rendering'),
-  reasoning: z.string().optional().describe('LLM internal reasoning for this card'),
-  timestamp: z.string().optional().describe('ISO timestamp of the event'),
+  actionLabel: z.string().max(30).nullable().describe('CTA button label if action is needed; null when no action is needed'),
+  data: z.record(z.string(), z.any()).nullable().describe('Structured data for specialized UI rendering; null when absent'),
+  reasoning: z.string().nullable().describe('LLM internal reasoning for this card; null when omitted'),
+  timestamp: z.string().nullable().describe('ISO timestamp of the event; null when omitted'),
 })
 
 export const JarvisResponseSchema = z.object({

@@ -1,8 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Partnership Hub Strategic Loop', () => {
+/**
+ * Data Strategy launcher (formerly Partnership Hub).
+ *
+ * Stage B refactor: the route is now an intent launcher. The vendor dashboard
+ * is a `?tool=board` preview, no longer the default render. This test verifies
+ * the launcher front door + navigation into the board tool.
+ */
+test.describe('Data Strategy Launcher', () => {
 
-    test('Executive Summary -> Radar Analysis -> TA Gaps -> Ecosystem', async ({ page, context }) => {
+    test('Launcher front door -> Board tool -> Leaderboard + Advisory', async ({ page, context }) => {
         test.setTimeout(60000);
 
         // Enable console logging
@@ -10,8 +17,15 @@ test.describe('Partnership Hub Strategic Loop', () => {
 
         // 0. Set Management Role
         console.log("[TEST] Setting Management role...");
+        // Disable the LLM residency heartbeat (BackgroundWarmer). Its warm
+        // server actions take 48-59s and otherwise prevent `networkidle` from
+        // ever settling. addInitScript re-applies the flag on every reload,
+        // surviving the localStorage.clear() below.
+        await page.addInitScript(() => {
+            localStorage.setItem('HELIX_DISABLE_HEARTBEAT', 'true');
+        });
         await context.clearCookies();
-        await page.goto('/management/partnerships');
+        await page.goto('/data-council');
 
         await page.evaluate(() => {
             localStorage.clear();
@@ -23,17 +37,12 @@ test.describe('Partnership Hub Strategic Loop', () => {
         await page.reload();
         await page.waitForLoadState('networkidle');
 
-        // Debug: Print page title and first few headings
-        const title = await page.title();
-        const h1s = await page.locator('h1').allTextContents();
-        console.log(`[DEBUG] Page Title: ${title}`);
-        console.log(`[DEBUG] H1 Headings: ${h1s.join(', ')}`);
-
-        // 1. Verify Strategic Visibility
-        console.log("[TEST] Verifying Strategic Header...");
+        // 1. Verify launcher front door (intent textarea + context stat pills)
+        console.log("[TEST] Verifying launcher front door...");
         try {
-            await expect(page.locator('h1')).toContainText('Data Partnership Hub', { timeout: 15000 });
+            await expect(page.locator('h1')).toContainText('What data needs should we work on today?', { timeout: 15000 });
             await expect(page.getByText('Active Partners')).toBeVisible({ timeout: 15000 });
+            await expect(page.locator('#data-council-intent')).toBeVisible();
         } catch (e) {
             await page.screenshot({ path: 'tests/failure-partnership-hub.png' });
             const content = await page.content();
@@ -41,22 +50,24 @@ test.describe('Partnership Hub Strategic Loop', () => {
             throw e;
         }
 
-        // 2. Verify Vendor Performance Board
-        console.log("[TEST] Verifying Vendor List...");
-        await expect(page.getByText('Partnership Performance Board')).toBeVisible();
-        const vendorCards = page.locator('div.border').filter({ hasText: /Optimal|Growing|At-Risk/i });
+        // 2. Open the Board tool via URL-backed state (?tool=board)
+        console.log("[TEST] Opening Board tool...");
+        await page.goto('/data-council?tool=board');
+        await page.waitForLoadState('networkidle');
+
+        // 3. Verify the vendor leaderboard mounts
+        console.log("[TEST] Verifying Vendor Leaderboard...");
+        await expect(page.getByText('Data Provider Leaderboard')).toBeVisible({ timeout: 15000 });
+        const vendorCards = page.locator('div').filter({ hasText: /Optimal|Growing|At-Risk/i });
         const count = await vendorCards.count();
         console.log(`[TEST] Found ${count} vendor cards.`);
         expect(count).toBeGreaterThanOrEqual(3);
 
-        // 3. Verify Radar Visibility
-        console.log("[TEST] Verifying Radar Chart...");
+        // 4. Verify the advisory panel (radar + agentic actions)
+        console.log("[TEST] Verifying Advisory Panel...");
         await expect(page.getByText('Partnership Readiness', { exact: false })).toBeVisible();
+        await expect(page.getByText('Outreach & Engagement')).toBeVisible();
 
-        // 4. Verify TA Data Gaps
-        console.log("[TEST] Verifying TA Data Gaps Panel...");
-        await expect(page.getByText('TA Alignment Gaps')).toBeVisible();
-
-        console.log("[TEST] Partnership Hub Ralph Loop Verification Successful.");
+        console.log("[TEST] Data Strategy Launcher verification successful.");
     });
 });

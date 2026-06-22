@@ -40,7 +40,7 @@ async function decomposeNode(state: TeamGraphType) {
             id: z.string(),
             agentId: z.enum(['quality', 'policy', 'access', 'kpi', 'search', 'insights']),
             task: z.string(),
-            dependsOn: z.array(z.string()).optional()
+            dependsOn: z.array(z.string()).nullable()
         })),
         reasoning: z.string()
     }));

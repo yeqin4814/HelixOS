@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared-clinivisa
+    # Use host networking so tunnel can reach all local origins
+    # (helix app on :8085, paddleocr on :8091, etc.)
+    network_mode: host
+    restart: always
+    user: "1000:1000"
+    environment:
+      # CRITICAL: Use token mode, NOT credentials-file mode.
+      # This environment variable is read from .env or manually exported.
+      # NEVER commit the raw token to version control.
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN before starting cloudflared}
+    command: tunnel --no-autoupdate run
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

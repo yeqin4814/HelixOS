@@ -30,7 +30,7 @@ export function PartnershipAdvisoryPanel({
                             <div className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                             <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">User Sentiment</span>
                         </div>
-                        <p className="text-sm font-medium italic text-slate-300">"{selectedVendor.sentiment}"</p>
+                        <p className="text-sm font-medium text-slate-300">"{selectedVendor.sentiment}"</p>
                     </div>
                     <div className="w-full h-px bg-slate-800" />
                     <div>

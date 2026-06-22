@@ -13,9 +13,17 @@ test.describe('Partnership Hub Ralph Loop', () => {
     test('Management Persona -> Partnership Dashboard -> Agentic Outreach', async ({ page, context }) => {
         test.setTimeout(60000);
 
+        // 0. Disable the LLM residency heartbeat (BackgroundWarmer). Its warm
+        //    server actions take 48-59s and otherwise prevent `networkidle` from
+        //    ever settling. addInitScript re-applies the flag on every reload,
+        //    surviving the localStorage.clear() below.
+        await page.addInitScript(() => {
+            localStorage.setItem('HELIX_DISABLE_HEARTBEAT', 'true');
+        });
+
         // 1. Setup Management Persona
         await context.clearCookies();
-        await page.goto('/management/partnerships');
+        await page.goto('/data-council');
 
         await page.evaluate(() => {
             localStorage.setItem('helix_demo_role', 'management_user');
@@ -24,7 +32,11 @@ test.describe('Partnership Hub Ralph Loop', () => {
         await page.reload();
         await page.waitForLoadState('networkidle');
 
-        // 2. Wait for the vendor grid to hydrate
+        // 2. Open the Board tool (the dashboard is now a ?tool=board preview)
+        await page.goto('/data-council?tool=board');
+        await page.waitForLoadState('networkidle');
+
+        // 3. Wait for the vendor grid to hydrate, then select a vendor
         const vendorHeading = page.getByRole('heading', { name: 'EHR-Link Networks' });
         await expect(vendorHeading).toBeVisible({ timeout: 15000 });
         const vendorCard = page.locator('div').filter({ has: vendorHeading }).locator('..').first();

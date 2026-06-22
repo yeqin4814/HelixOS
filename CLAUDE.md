@@ -28,6 +28,10 @@ See [docs/harness/SKILL_CATALOG.md](./docs/harness/SKILL_CATALOG.md) for tiering
 
 For any loop with a self-correction or quality-gate step, the checker must run in a fresh subagent invocation or skill — never as a later prompt in the same conversation as the maker. See [docs/loop-engineering.md](./docs/loop-engineering.md) for the full discipline.
 
+## Milestone exit gate
+
+Before advancing past any completed milestone (or shippable phase), clear the three-part exit gate — **UX audit** (theme-regression + UX guardrails, both light and dark), **SOLID review** (fresh `code-reviewer` subagent, verdict-boundary integrity), and **Ralph loop** (Playwright E2E against a persistent dev server) — each run in a fresh invocation. Advance only when all three are green alongside the unit suite and `build:local:green`; record findings + open follow-ups in repo memory. See [docs/loop-engineering.md](./docs/loop-engineering.md) §5 Step 5.
+
 ## Environment setup
 
 - Copy `.env.example` to `.env.local`

@@ -2,11 +2,28 @@
 
 import { AssessmentResult } from "@/packages/core/agents/src/agentic-dqm/types";
 import { ScoreCircle } from "./score-circle";
-import { DimensionMetrics } from "./dimension-metrics";
+import { DimensionMetrics, type DimensionMetricsData } from "./dimension-metrics";
 import { InsightsPanel } from "./insights-panel";
 
 interface ConfidenceScorecardProps {
     assessment: AssessmentResult;
+}
+
+/**
+ * Maps an assessment onto the dimension panel's view model. `bias`/`granularity`
+ * are fit-for-purpose concepts read from `fitProfile` (their canonical home since
+ * Phase 0d). When no use-case fit profile is attached they are `null` ("not
+ * assessed") — never a fabricated 0 (M8 unmeasured≠zero invariant).
+ */
+function toDimensionMetrics(assessment: AssessmentResult): DimensionMetricsData {
+    const ds = assessment.dimensionScores;
+    const fit = assessment.fitProfile;
+    return {
+        timeliness: ds.timeliness,
+        completeness: ds.completeness,
+        bias: fit?.bias ?? null,
+        granularity: fit?.granularityMatch ?? null,
+    };
 }
 
 /**
@@ -26,7 +43,7 @@ export function ConfidenceScorecard({ assessment }: ConfidenceScorecardProps) {
 
                 {/* DimensionMetrics takes 3 columns on tablet/desktop to fulfill the 4-column requirement */}
                 <div className="md:col-span-3">
-                    <DimensionMetrics dimensionScores={assessment.dimensionScores} />
+                    <DimensionMetrics dimensionScores={toDimensionMetrics(assessment)} />
                 </div>
             </div>
 

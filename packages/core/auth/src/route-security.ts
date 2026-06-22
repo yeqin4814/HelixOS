@@ -5,6 +5,12 @@ import { AppRole, IAuthService, SessionUser } from "../../api/src/types";
 
 // Bypass auth for demo environments
 const DEV_BYPASS = process.env.NODE_ENV !== "production";
+const DEMO_UNLOCK_COOKIE = "helix_session_unlocked=true";
+
+function isPasswordUnlockedDemoRequest(request: Request): boolean {
+    const cookie = request.headers.get("cookie") || "";
+    return cookie.includes(DEMO_UNLOCK_COOKIE);
+}
 
 export async function getSessionUser(
     request: Request,
@@ -19,6 +25,12 @@ export async function requireAuthenticated(
     // 1. Check for demo bypass FIRST to avoid potential crashes in getSessionUser 
     // if auth secrets are missing in production demo environments.
     if (DEV_BYPASS || process.env.NEXT_PUBLIC_DEMO_MODE === "true") {
+        return {
+            user: { id: "demo-user", email: "demo@helix.os", role: "pv_admin" },
+        };
+    }
+
+    if (isPasswordUnlockedDemoRequest(request)) {
         return {
             user: { id: "demo-user", email: "demo@helix.os", role: "pv_admin" },
         };

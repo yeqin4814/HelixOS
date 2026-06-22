@@ -14,11 +14,23 @@ interface ProductItem {
   changeDescription?: { updatedAt?: string };
 }
 
+let hasLoggedMarketplaceFallback = false;
+
+function logMarketplaceFallbackOnce(message: string, details?: unknown) {
+  if (hasLoggedMarketplaceFallback) return;
+  hasLoggedMarketplaceFallback = true;
+  if (details !== undefined) {
+    console.warn(message, details);
+    return;
+  }
+  console.warn(message);
+}
+
 export async function fetchMarketplaceProducts(): Promise<DataProduct[]> {
   try {
     const response = await fetch('/api/marketplace/metadata?path=dataProducts');
     if (!response.ok) {
-      console.warn(`Marketplace product API unavailable (${response.status}), falling back to mock data.`);
+      logMarketplaceFallbackOnce(`Marketplace product API unavailable (${response.status}), falling back to mock data.`);
       return MOCK_PRODUCTS;
     }
 
@@ -41,7 +53,7 @@ export async function fetchMarketplaceProducts(): Promise<DataProduct[]> {
       };
     });
   } catch (error) {
-    console.warn('Silent fallback for marketplace products due to error:', error);
+    logMarketplaceFallbackOnce('Marketplace products fallback due to fetch error.', error);
     return MOCK_PRODUCTS;
   }
 }

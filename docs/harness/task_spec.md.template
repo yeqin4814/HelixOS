@@ -1,0 +1,240 @@
+# AutoResearch Task Specification Template
+
+**Project**: [Milestone Name]
+**Phase**: [Phase Number]
+**Task**: [Cohort Builder / Evidence Synthesis / Quality Iteration / etc.]
+**Created**: YYYY-MM-DD
+**Status**: Draft / In Progress / Complete
+
+---
+
+## 1. Goal
+
+**One-sentence objective** (must be measurable and falsifiable):
+
+> [Example: "Build a pediatric hypertension cohort from EHR data meeting inclusion/exclusion criteria with 90%+ data completeness and validated against gold-standard registry."]
+
+**Success looks like**: [Describe the tangible end state, not the process]
+
+---
+
+## 2. Success Criteria
+
+### Primary (Required for convergence)
+
+- [ ] **Criterion 1**: [Specific, measurable, with threshold]
+  - Evidence: [How it will be verified]
+  - Acceptance: [Pass/fail definition]
+
+- [ ] **Criterion 2**: [Specific, measurable, with threshold]
+  - Evidence: [How it will be verified]
+  - Acceptance: [Pass/fail definition]
+
+### Secondary (Nice-to-have)
+
+- [ ] **Criterion 3**: [Lower-priority validation]
+
+---
+
+## 3. Pharma Governance Boundary
+
+### Regulatory & Compliance Context
+
+- **Regulated domain**: EHR / Claims / Clinical Trial / Observational / Other: ____
+- **Data classification**: Public / Internal / Confidential / Restricted: ____
+- **Governance touch points**: 
+  - [ ] Data access approval required before iteration starts
+  - [ ] Cohort criteria review by clinical team or PMTX committee
+  - [ ] Signal review before publication or operational use
+  - [ ] Audit trail required for regulatory submissions
+
+### Decision Rights
+
+- **Autonomous agent can pivot on**: [e.g., "inclusion/exclusion criteria, data sources, statistical methods"]
+- **Requires human approval**: [e.g., "scope change, regulatory boundary change, cost > $X"]
+- **Escalation path (stall-2+)**: Policy Agent → [human role, e.g., CDO, PMTX lead] → Approval decision
+
+---
+
+## 4. Iteration Cap & Resource Budget
+
+### Time Budget
+
+- **Per-iteration session**: 90 minutes (hard cap; checkpoints at 45, 75 min)
+- **Total iterations allowed**: 8 (default cap; can extend with approval)
+- **Total time budget**: 12 hours
+
+### Cost Budget (if applicable)
+
+- **Per-iteration token budget**: [LLM tokens]
+- **External API budget**: [e.g., EHR query cost, licensing]
+- **Total cost cap**: $[X]; escalate if exceeded
+
+### Stopping Conditions (conjunctive — ANY trigger stops the loop)
+
+1. **Quality threshold**: All primary criteria met AND secondary criteria score ≥ [threshold]
+2. **No improvement**: No new insights or quality gain for 2 consecutive iterations
+3. **Iteration cap**: 8 iterations completed (or custom cap if approved)
+4. **Time elapsed**: 90 minutes per session or [total_hours] across all sessions
+5. **Human stop signal**: User explicitly stops via `/jarvis/inbox` approval
+
+---
+
+## 5. Stall Detection & Governance Gates
+
+### Stall Counter (findings.jsonl auditing)
+
+- **Stall-0**: Iteration N has zero new findings → agent autonomously pivots structural assumption
+  - Auto-log to findings.jsonl: `stall_level: 0, action: "autonomous_pivot", new_assumption: "..."`
+  - Continue to next iteration
+
+- **Stall-1**: Iteration N+1 still zero findings → log decision rationale, continue autonomy
+  - Auto-log: `stall_level: 1, action: "continue_autonomy", rationale: "..."`
+  - Continue to next iteration
+
+- **Stall-2**: 3+ zero-finding iterations → escalate to Policy Agent
+  - Write to escalations.jsonl: timestamp, directions_tried (JSON summary), findings_summary
+  - Route to `/jarvis/inbox` with approval request
+  - **BLOCK**: Agent cannot proceed until `escalations.jsonl` records approval
+
+- **Stall-3+**: Human approval given, still stalling → escalate to human researcher
+  - Policy Agent routes to human subject-matter expert (e.g., CDO, PMTX lead)
+  - Explicit human decision required; agent remains blocked
+
+### Approval Record Template
+
+```json
+{
+  "timestamp": "2026-06-19T14:23:45Z",
+  "escalation_level": 2,
+  "directions_tried_summary": "Tried 3 cohort criteria; all hit data completeness < 70%",
+  "policy_decision": "approved_to_continue",
+  "approved_by": "policy-agent",
+  "rationale": "Relaxing completeness threshold to 60% and pivoting to alternative EHR source",
+  "additional_constraints": "Must validate with QA team before operational deployment"
+}
+```
+
+---
+
+## 6. Audit Trail & Findings Structure
+
+### findings.jsonl (append-only, one line per finding)
+
+**Required fields for every entry**:
+
+```json
+{
+  "iteration": 1,
+  "timestamp": "2026-06-19T14:00:00Z",
+  "source_id": "orchestrator:cohort-builder:v1",
+  "extraction_method": "semantic_search | rule_extraction | validation_check | external_api | human_review",
+  "finding_type": "cohort_size | data_completeness | inclusion_rate | exclusion_rate | data_quality | external_validation | regulatory_flag | cost_overage",
+  "finding": "Pediatric cohort size: 12,847 patients; 94% data completeness",
+  "confidence": 0.92,
+  "evidence_chain": ["qry_001", "val_002", "ref_registry_003"],
+  "audit_tag": "FDA_submission_v1",
+  "quality_score": 0.88,
+  "action_taken": "log | pivot_criteria | escalate"
+}
+```
+
+### progress.json (system state, updated each iteration)
+
+```json
+{
+  "task_id": "cohort-peds-ht-m5-p15",
+  "iteration": 1,
+  "stale_count": 0,
+  "findings_count": 3,
+  "quality_scores": [0.78, 0.85, 0.88],
+  "human_checkpoints": [
+    {
+      "level": 0,
+      "timestamp": "2026-06-19T14:00:00Z",
+      "status": "none"
+    }
+  ],
+  "convergence_estimate": {
+    "quality_trajectory": "improving",
+    "iterations_remaining": 3,
+    "eta_convergence": "2026-06-19T15:30:00Z"
+  }
+}
+```
+
+### escalations.jsonl (governance decisions, append-only)
+
+```json
+{
+  "iteration": 3,
+  "timestamp": "2026-06-19T14:45:00Z",
+  "stall_level": 2,
+  "trigger": "three_consecutive_zero_findings",
+  "directions_tried": ["include_age_0_18", "include_sbp_95plus", "include_any_antihypertensive"],
+  "findings_summary": "All criteria hit data completeness cliff at 60%; needs EHR source change or threshold relaxation",
+  "escalation_to": "policy-agent",
+  "escalation_request": "approve_threshold_relaxation_to_60_percent",
+  "status": "pending_approval"
+}
+```
+
+---
+
+## 7. Heartbeat Monitoring (3-Layer Watchdog)
+
+### L0 — Shell Guard (Every 2 hours)
+
+```bash
+# Check if task/state/ has been modified in last 2h
+find {task}/state -type f -mmin -120 | grep -q . && echo "alive" || echo "STALE"
+# If stale, log escalation.jsonl entry
+```
+
+### L1 — Scheduled Job (Hourly via cron or GitHub Actions)
+
+```yaml
+# Runs hourly; checks escalations.jsonl for stall-2+ without approval
+- Query: escalations.jsonl status == "pending_approval"
+- Route: → `/jarvis/inbox` triage queue
+- Action: Notify assigned approver; set reminder
+```
+
+### L2 — In-Session Liveness Check
+
+```typescript
+// On each new iteration, read escalations.jsonl
+const unapprovedEscalation = escalations
+  .filter(e => e.stall_level >= 2 && e.status === 'pending_approval')
+  .sort((a, b) => b.timestamp.localeCompare(a.timestamp))[0];
+
+if (unapprovedEscalation) {
+  // BLOCK: Cannot proceed until approval exists
+  throw new Error(`Blocked at stall-${unapprovedEscalation.stall_level}; awaiting approval`);
+}
+```
+
+---
+
+## 8. Phase Exit Gate
+
+**Before completing this task, verify**:
+
+- [ ] All primary success criteria met
+- [ ] findings.jsonl contains ≥ 3 findings with confidence ≥ 0.85
+- [ ] escalations.jsonl empty OR all escalations approved + logged
+- [ ] progress.json shows convergence (quality_trajectory = "converged" OR iterations ≥ 8 OR time_cap_reached)
+- [ ] Audit compliance: every finding tagged, every escalation timestamped
+- [ ] UX audit: visualization of cohort + findings passed design review
+- [ ] SOLID review: code changes reviewed by 2 engineers (maker/checker split)
+- [ ] Ralph loop: E2E test passed on persistent dev server
+
+**Approval signature**: _______________ (PMTX / CDO / Phase Lead)
+
+---
+
+## Reference
+
+- **Loop Engineering**: [docs/loop-engineering.md](../loop-engineering.md) — Five loop families, guiding principles (P1–P12), phase exit gate
+- **AutoResearch Pharma Adaptation**: [`.claude/skills/helix-autorearch-integration/SKILL.md`](../../.claude/skills/helix-autorearch-integration/SKILL.md) — Full implementation guide
+- **Phase 15 Example**: [`.planning/phases/15-cohort-library-agentic-intake/PLAN.md`](./.planning/phases/15-cohort-library-agentic-intake/) — Live cohort-builder example using this template

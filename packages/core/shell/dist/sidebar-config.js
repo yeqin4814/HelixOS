@@ -109,8 +109,8 @@ export const NAVIGATION_ITEMS = [
         section: "Workspace"
     },
     {
-        name: "Partnership",
-        href: "/management/partnerships",
+        name: "Data Council",
+        href: "/data-council",
         icon: Handshake,
         visibleTo: ["admin"],
         section: "Workspace"

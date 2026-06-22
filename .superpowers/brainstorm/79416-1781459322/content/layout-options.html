@@ -1,0 +1,86 @@
+<div class="screen">
+  <h1>Unified Data Strategy Cockpit — layout options</h1>
+  <p class="subtitle">Demand-first spine · global filters (TA · Brand · Priority · Data type) · 5 actions per need. Pick the skeleton; we'll detail it next.</p>
+
+  <div class="cards">
+
+    <!-- Option A -->
+    <div class="card" data-choice="A" onclick="toggleSelect(this)">
+      <div class="card-body">
+        <h3>A · Register + Inspector <span class="rec">recommended</span></h3>
+        <div class="wire">
+          <div class="wire-filters">TA ▾ · Brand ▾ · Priority ▾ · Data type ▾ &nbsp;|&nbsp; 23 needs · 4 critical · $1.2M dup-risk · 61% covered</div>
+          <div class="wire-split">
+            <div class="wire-list">
+              <div class="row crit">Oncology · SCA &nbsp;<b>UNI 0.91</b> &nbsp;<i>gap</i> ⚐dup ⋯</div>
+              <div class="row warn">Immunology · HCP-seg &nbsp;<b>0.74</b> &nbsp;<i>temporal</i> ⋯</div>
+              <div class="row">Cardio · RWE-safety &nbsp;<b>0.55</b> &nbsp;<i>covered</i> ⋯</div>
+              <div class="row mut">Rare · Nat-history &nbsp;<b>0.10</b> &nbsp;<i>watch</i> ⋯</div>
+            </div>
+            <div class="wire-inspector">
+              <div class="ins-h">Oncology · SCA</div>
+              <div class="ins-b">FFP 0.35 · reuse candidate: IQVIA (0.82) · ROI 3.1×</div>
+              <div class="ins-actions">Source · Reuse · FFP · Defer · Brief</div>
+            </div>
+          </div>
+        </div>
+        <p class="desc">Ranked need list on the left; selecting one opens a right inspector that <b>fuses</b> fitness + reuse candidate + ROI and exposes the 5 actions. Action-oriented, scannable, matches existing preview patterns.</p>
+        <p class="tradeoff">+ Best for triage &amp; "so-what" per need &nbsp; − Inspector hides until you click</p>
+      </div>
+    </div>
+
+    <!-- Option B -->
+    <div class="card" data-choice="B" onclick="toggleSelect(this)">
+      <div class="card-body">
+        <h3>B · Stacked triptych</h3>
+        <div class="wire">
+          <div class="wire-filters">TA ▾ · Brand ▾ · Priority ▾ · Data type ▾  (applies to all bands)</div>
+          <div class="band">▌Demand — ranked unmet-need board</div>
+          <div class="band">▌Synergy — duplicate-spend interceptions</div>
+          <div class="band">▌Value — ROI &amp; coverage analytics</div>
+        </div>
+        <p class="desc">One filter bar feeds three stacked bands (demand → synergy → value). Everything visible at once; actions inline in each band.</p>
+        <p class="tradeoff">+ Whole story on one scroll &nbsp; − Less focused per-need; more vertical scroll</p>
+      </div>
+    </div>
+
+    <!-- Option C -->
+    <div class="card" data-choice="C" onclick="toggleSelect(this)">
+      <div class="card-body">
+        <h3>C · Heat-grid pivot</h3>
+        <div class="wire">
+          <div class="wire-filters">Brand ▾ · Priority ▾ · Data type ▾</div>
+          <div class="grid">
+            <div class="gcell hot">Onc</div><div class="gcell">Immu</div><div class="gcell warm">Cardio</div><div class="gcell">Rare</div>
+            <div class="glabel">claims · EHR · RWE · genomic → intensity</div>
+          </div>
+        </div>
+        <p class="desc">A TA × data-type heat grid of unmet-need intensity; click a cell to drill into that cohort of needs (then an inspector like A).</p>
+        <p class="tradeoff">+ Great portfolio bird's-eye &nbsp; − Extra click to reach a need; weaker for long-tail</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .cards { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  .card { cursor: pointer; }
+  .rec { font-size: 11px; font-weight: 700; color: #10b981; border: 1px solid #10b98155; padding: 1px 7px; border-radius: 99px; margin-left: 8px; vertical-align: middle; }
+  .wire { border: 1px solid var(--border, #2a2a35); border-radius: 8px; padding: 10px; margin: 10px 0; background: rgba(127,127,140,0.06); font-size: 12px; }
+  .wire-filters { font-size: 11px; opacity: 0.8; border-bottom: 1px dashed var(--border,#2a2a35); padding-bottom: 6px; margin-bottom: 8px; }
+  .wire-split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+  .wire-list .row { padding: 5px 6px; border-radius: 5px; margin-bottom: 4px; background: rgba(127,127,140,0.1); }
+  .row.crit { border-left: 3px solid #f43f5e; } .row.warn { border-left: 3px solid #f59e0b; }
+  .row.mut { opacity: 0.6; } .row i { opacity: 0.7; font-style: italic; }
+  .wire-inspector { background: rgba(127,127,140,0.12); border-radius: 6px; padding: 8px; }
+  .ins-h { font-weight: 700; } .ins-b { font-size: 11px; opacity: 0.8; margin: 4px 0; }
+  .ins-actions { font-size: 11px; font-weight: 600; color: #6366f1; }
+  .band { padding: 8px; margin-bottom: 6px; background: rgba(127,127,140,0.1); border-radius: 6px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; }
+  .gcell { padding: 14px 0; text-align: center; border-radius: 6px; background: rgba(127,127,140,0.12); font-weight: 600; }
+  .gcell.hot { background: #f43f5e33; } .gcell.warm { background: #f59e0b33; }
+  .glabel { grid-column: 1/-1; font-size: 11px; opacity: 0.7; text-align: center; margin-top: 4px; }
+  .desc { font-size: 13px; margin: 8px 0 4px; }
+  .tradeoff { font-size: 12px; opacity: 0.85; }
+</style>

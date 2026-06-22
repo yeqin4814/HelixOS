@@ -3,7 +3,7 @@ import {
   classifyOpenMetadataFailure,
   getOpenMetadataConfig,
 } from '@/lib/openmetadata/config';
-import { getOpenMetadataAccessToken } from '@/lib/openmetadata/client';
+import { getOpenMetadataAccessToken, resetOpenMetadataTokenCache } from '@/lib/openmetadata/client';
 
 /**
  * OpenMetadata Enterprise Proxy (Secure & Observable)
@@ -23,22 +23,7 @@ export async function GET(request: Request) {
   console.time('OM_PROXY_LATENCY');
   
   try {
-    // 2. Reuse a cached token when possible to avoid repeated auth round-trips.
-    const auth = await getOpenMetadataAccessToken(fetch);
-
-    if ("failure" in auth && auth.failure) {
-      console.error('[OM_AUTH_ERROR]', auth.failure.httpStatus, auth.loginErr);
-      return NextResponse.json({ 
-        error: 'Helix Marketplace auth failed', 
-        code: auth.failure.code,
-        diagnosis: auth.failure.diagnosis,
-        details: auth.failure.details,
-      }, { status: auth.failure.httpStatus });
-    }
-
-    const accessToken = "accessToken" in auth ? auth.accessToken : ""
-    
-    // 3. Construct Target URL (Optimized for FAIR Discovery)
+    // 2. Construct Target URL (Optimized for FAIR Discovery)
     const omittedParams = ['path', 'index'];
     const queryAppend = Array.from(searchParams.entries())
       .filter(([key]) => !omittedParams.includes(key))
@@ -49,14 +34,62 @@ export async function GET(request: Request) {
       ? `${config.baseUrl}/${sanitizedPath.replace(/^\//, '')}${sanitizedPath.includes('?') ? '&' : '?'}${queryAppend}`
       : `${config.baseUrl}/search/query?q=fullyQualifiedName:HelixMarketplace.*&index=${index}&${queryAppend}`;
 
-    // 4. Proxied Execution with Timing
-    const response = await fetch(targetUrl, {
-      headers: {
-        'Accept': 'application/json',
-        'Authorization': `Bearer ${accessToken}`
-      },
-      next: { revalidate: 60 } // Smart caching
-    });
+    const fetchCatalogWithToken = async () => {
+      const auth = await getOpenMetadataAccessToken(fetch);
+
+      if ("failure" in auth && auth.failure) {
+        return {
+          authFailure: NextResponse.json({
+            error: 'Helix Marketplace auth failed',
+            code: auth.failure.code,
+            diagnosis: auth.failure.diagnosis,
+            details: auth.failure.details,
+          }, { status: auth.failure.httpStatus }),
+          response: null as Response | null,
+        };
+      }
+
+      const accessToken = "accessToken" in auth ? auth.accessToken : "";
+      const response = await fetch(targetUrl, {
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': `Bearer ${accessToken}`
+        },
+        next: { revalidate: 60 }
+      });
+
+      return {
+        authFailure: null as NextResponse<unknown> | null,
+        response,
+      };
+    };
+
+    // 3. Proxied execution with one token-refresh retry for stale/expired cache entries.
+    let { authFailure, response } = await fetchCatalogWithToken();
+
+    if (authFailure) {
+      console.error('[OM_AUTH_ERROR]', authFailure.status);
+      return authFailure;
+    }
+
+    if (response && response.status === 401) {
+      console.warn('[OM_TOKEN_STALE] Received 401 from OpenMetadata, resetting token cache and retrying once.');
+      resetOpenMetadataTokenCache();
+      ({ authFailure, response } = await fetchCatalogWithToken());
+      if (authFailure) {
+        console.error('[OM_AUTH_ERROR_RETRY]', authFailure.status);
+        return authFailure;
+      }
+    }
+
+    if (!response) {
+      console.error('[OM_PROXY_CRITICAL]', 'Metadata proxy received no response object after auth flow.');
+      return NextResponse.json({
+        error: 'Metadata Service Interruption',
+        code: 'OM_CONNECTION_ERROR',
+        message: 'No response returned from metadata fetch',
+      }, { status: 500 });
+    }
 
     if (!response.ok) {
       const errorText = await response.text();

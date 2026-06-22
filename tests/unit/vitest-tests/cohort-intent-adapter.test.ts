@@ -34,4 +34,20 @@ describe("cohort intent adapter", () => {
         expect(adapter.isReadyForFinalization(false)).toBe(false);
         expect(adapter.isReadyForFinalization(true)).toBe(true);
     });
+
+    it("prefers cohort intent provenance source preview over truncated raw preview", () => {
+        const adapter = new CohortIntentAdapter({
+            raw_preview: "Truncated excerpt without terminology.",
+            cohort_intent: {
+                payload: {
+                    provenance: {
+                        sourcePreview: "Full extracted section includes ICD-10 E11.9 and SNOMED references.",
+                    },
+                },
+            },
+        });
+
+        expect(adapter.getCodeSetMentions()).toEqual(expect.arrayContaining(["ICD", "SNOMED"]));
+        expect(adapter.isReadyForFinalization(false)).toBe(true);
+    });
 });

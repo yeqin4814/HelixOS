@@ -29,12 +29,12 @@ import { Badge } from "@/components/atomic/badge";
 import { useIEPSynthesis } from "./hooks/use-iep-synthesis";
 import { StakeholderIcon } from "./components/StakeholderIcon";
 
-export function IEPSynthesisView({ onBack, strategy: initialStrategy = MOCK_STRATEGY }: { onBack: () => void, strategy?: typeof MOCK_STRATEGY }) {
+export function IEPSynthesisView({ onBack, strategy: initialStrategy = MOCK_STRATEGY, therapeuticArea, product }: { onBack: () => void, strategy?: typeof MOCK_STRATEGY, therapeuticArea?: string, product?: string }) {
     const {
         activePillar,
         setActivePillar,
         strategy
-    } = useIEPSynthesis(initialStrategy);
+    } = useIEPSynthesis(initialStrategy, { therapeuticArea, product });
 
     return (
         <div className="flex h-full bg-background dark:bg-[#0B0E14] rounded-lg overflow-hidden border border-border shadow-xl">

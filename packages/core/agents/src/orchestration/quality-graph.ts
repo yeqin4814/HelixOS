@@ -7,6 +7,7 @@ import { HelixBaseState } from './helix-state';
 import { invokeStructuredModel } from './inference-utils';
 import { watchmanOrchestrator } from '../quality/watchman-orchestrator';
 import { auditorOrchestrator } from '../quality/auditor-orchestrator';
+import { bandQualityStatus } from '@/lib/domain/quality/quality-status-service';
 import crypto from 'crypto';
 
 /**
@@ -22,6 +23,14 @@ export const QualityGraphState = Annotation.Root({
 export const QualityStateAnnotation = QualityGraphState;
 
 export type QualityGraphType = typeof QualityGraphState.State;
+
+function toScore(value: unknown): number {
+    const parsed = Number(value);
+    if (!Number.isFinite(parsed)) return 0;
+    if (parsed < 0) return 0;
+    if (parsed > 100) return 100;
+    return Math.round(parsed);
+}
 
 // --- NODE FUNCTIONS ---
 
@@ -58,7 +67,7 @@ async function gatherEvidence(state: QualityGraphType) {
     const results: Record<string, any> = {};
     const trails: string[] = [];
     
-    const lastMessage = state.messages.find(m => m instanceof HumanMessage);
+    const lastMessage = [...state.messages].reverse().find((m) => m instanceof HumanMessage);
     const requestText = String(lastMessage?.content || "");
 
     const tasks: Promise<void>[] = [];
@@ -101,7 +110,6 @@ async function synthesisNode(state: QualityGraphType) {
 
     const schema = z.object({
         score: z.number().min(0).max(100),
-        status: z.enum(['pass', 'warn', 'fail']),
         findings: z.array(z.string()),
         recommendation: z.string()
     });
@@ -113,16 +121,25 @@ async function synthesisNode(state: QualityGraphType) {
         {
             component: "QualityGraph:Synthesis",
             systemMessage: "You are the Helix Blackwell Quality Auditor. Provide an evidence-based quality score and findings. Be concise.",
-            fallbackValue: { score: 0, status: 'fail', findings: ['Inference failure during synthesis'], recommendation: 'Retry assessment' }
+            fallbackValue: { score: 0, findings: ['Inference failure during synthesis'], recommendation: 'Retry assessment' }
         }
     );
 
+    const score = toScore(result.score);
+    const status = bandQualityStatus(score);
+    const deterministicAssessment = {
+        score,
+        status,
+        findings: result.findings,
+        recommendation: result.recommendation,
+    };
+
     return { 
-        assessment: result,
-        finalResponse: result,
-        auditResults: result,
+        assessment: deterministicAssessment,
+        finalResponse: `Quality Audit: Score ${score} [${status}]. ${result.recommendation}`,
+        auditResults: deterministicAssessment,
         errors: errors,
-        messages: [new AIMessage({ content: `Quality Audit: Score ${result.score} [${result.status}]. ${result.recommendation}` })]
+        messages: [new AIMessage({ content: `Quality Audit: Score ${score} [${status}]. ${result.recommendation}` })]
     };
 }
 
@@ -161,4 +178,57 @@ export async function runQualityGraph(message: string, threadId: string = "defau
     } as any);
 
     return result;
+}
+
+/**
+ * A single node-transition update from the quality graph. Keyed by node name
+ * (`classifyIntent` | `gatherEvidence` | `synthesis`), value is that node's
+ * partial state update. Emitted by `streamQualityGraph` via LangGraph
+ * `streamMode: "updates"` so the orchestrator can drive phase events from REAL
+ * node transitions (M8 Phase 1 — quality has no token stream, only structured
+ * node output).
+ */
+export type QualityGraphUpdate = Record<string, Partial<QualityGraphType>>;
+
+/**
+ * Streaming variant of {@link runQualityGraph}. Yields one update per node as
+ * the graph advances, then performs the same audit log on completion. The
+ * checkpointer + `thread_id` make the run resumable (loop-engineering P7).
+ */
+export async function* streamQualityGraph(
+    message: string,
+    threadId: string = "default-quality"
+): AsyncGenerator<QualityGraphUpdate, void, unknown> {
+    const input = {
+        messages: [new HumanMessage(message)],
+        requestId: crypto.randomUUID(),
+        intent: 'unknown' as const,
+        results: {},
+        auditTrail: []
+    } as any;
+
+    const stream = await qualityGraph.stream(input, {
+        configurable: { thread_id: threadId },
+        streamMode: "updates",
+    });
+
+    const seenResults: Record<string, unknown> = {};
+    for await (const update of stream) {
+        const typed = update as QualityGraphUpdate;
+        for (const nodeUpdate of Object.values(typed)) {
+            if (nodeUpdate && typeof nodeUpdate === "object" && "results" in nodeUpdate) {
+                Object.assign(seenResults, (nodeUpdate as { results?: Record<string, unknown> }).results ?? {});
+            }
+        }
+        yield typed;
+    }
+
+    await auditService.logAction({
+        requestorId: "SYSTEM",
+        action: "QUALITY_GRAPH_STREAM",
+        decisions: Object.keys(seenResults).map((k) => `${k}: ${JSON.stringify(seenResults[k])}`),
+        status: "COMPLETED",
+        timing: 0,
+        metadata: { threadId },
+    } as any);
 }

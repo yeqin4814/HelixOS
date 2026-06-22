@@ -90,8 +90,14 @@ function AuthFacade({ children }: { children: React.ReactNode }) {
     const logout = async () => {
         updateDemoRole(null)
         sessionStorage.removeItem("helix_session_unlocked")
-        window.location.reload()
-        await authClient.signOut()
+        localStorage.removeItem("helix_session_unlocked")
+        document.cookie = "helix_session_unlocked=; Path=/; Max-Age=0; SameSite=Lax"
+
+        try {
+            await authClient.signOut()
+        } finally {
+            window.location.href = "/"
+        }
     }
 
     return (

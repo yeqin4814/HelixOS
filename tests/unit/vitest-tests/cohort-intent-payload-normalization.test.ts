@@ -77,4 +77,30 @@ describe("buildCohortIntentPayload normalization", () => {
         expect(payload.confidence.criteriaCoverage).toBe(0.4);
         expect(payload.confidence.overall).toBe(0.5);
     });
+
+    it("preserves optional section classification metadata", () => {
+        const payload = buildCohortIntentPayload({
+            protocolId: "p-103",
+            protocolTitle: "Protocol 103",
+            sourcePreview: "Patient Inclusion & Exclusion Criteria for Primary Cohort\nInclusion Criteria\nAdults aged 18+",
+            sectionClassification: {
+                method: "paddleocr_vl",
+                found: true,
+                start_page: 3,
+                end_page: 6,
+                confidence: 0.91,
+                reasoning: "Matched inclusion heading and eligibility markers",
+            },
+        });
+
+        expect(payload.sectionClassification).toEqual(
+            expect.objectContaining({
+                method: "paddleocr_vl",
+                found: true,
+                start_page: 3,
+                end_page: 6,
+                confidence: 0.91,
+            })
+        );
+    });
 });

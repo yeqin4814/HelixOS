@@ -4,6 +4,10 @@ Status: Planned
 Owner Surface: Evidence Center
 Primary Route: /evidence-center/foresight
 
+Related planning docs:
+- [M7-AGENTIC-NEGOTIATION-MEMORY-ROUTING-PRD.md](./M7-AGENTIC-NEGOTIATION-MEMORY-ROUTING-PRD.md)
+- [docs/specs/agentic-negotiation-api-spec.md](../../docs/specs/agentic-negotiation-api-spec.md)
+
 ## 1. Outcome
 
 Ship Foresight as a guided, generative workspace where users move from signal intake to decision memo and calibration with minimal cognitive load.

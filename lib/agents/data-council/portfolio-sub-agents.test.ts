@@ -9,14 +9,15 @@ import { DATA_COUNCIL_TOOL_IDS, familyForTool } from "@/lib/agents/data-council/
 
 describe("portfolio sub-agent registry (M1)", () => {
   it("registers the portfolio surfaces in precedence order", () => {
-    expect(PORTFOLIO_TOOL_IDS).toEqual(["portfolio", "ffp", "coverage", "roi", "strategy"])
-    // audit > ffp > ta > strategy is the streaming precedence (roi is view-only).
+    expect(PORTFOLIO_TOOL_IDS).toEqual(["portfolio", "ffp", "coverage", "roi", "strategy", "heatmap"])
+    // audit > ffp > ta > strategy is the streaming precedence (roi + heatmap are view-only).
     expect(PORTFOLIO_SUB_AGENTS.map((s) => s.intent)).toEqual([
       "audit",
       "ffp",
       "ta",
       null,
       "strategy",
+      null,
     ])
   })
 

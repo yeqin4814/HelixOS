@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import { useCDOTheater } from "../voice-agent-context"
 import { PLATFORM_AGENTS, type BriefingCard } from "../context-router"
 import React from "react"
+import { type JarvisCard } from "@/packages/core/agents/src/jarvis-schema"
 
 const TYPE_CONFIG: Record<BriefingCard["type"], { icon: React.ElementType; color: string; label: string }> = {
     alert: { icon: AlertTriangle, color: "red", label: "Alert" },
@@ -31,8 +32,6 @@ const AGENT_ICON: Record<string, React.ElementType> = {
     semantic: Layers,
 }
 
-import { type JarvisCard } from "@/packages/core/agents/src/jarvis-schema"
-
 const COLOR_MAP: Record<string, { bg: string; border: string; text: string; darkText: string }> = {
     red: { bg: "bg-red-500/10", border: "border-red-500/20", text: "text-red-600", darkText: "dark:text-red-400" },
     amber: { bg: "bg-warning/10", border: "border-warning/20", text: "text-amber-600", darkText: "dark:text-amber-400" },
@@ -44,7 +43,9 @@ const COLOR_MAP: Record<string, { bg: string; border: string; text: string; dark
     slate: { bg: "bg-slate-500/10", border: "border-slate-500/20", text: "text-slate-600", darkText: "dark:text-slate-400" },
 }
 
-export function BriefingCardComponent({ card, index }: { card: JarvisCard; index: number }) {
+type BriefingRenderableCard = BriefingCard | JarvisCard
+
+export function BriefingCardComponent({ card, index }: { card: BriefingRenderableCard; index: number }) {
     const { drillIntoAgent } = useCDOTheater()
     const type = TYPE_CONFIG[card.type] || TYPE_CONFIG.insight
     const priorityBadge = PRIORITY_BADGE[card.priority] || PRIORITY_BADGE.medium
@@ -90,7 +91,7 @@ export function BriefingCardComponent({ card, index }: { card: JarvisCard; index
                     {card.priority}
                 </div>
                 <button
-                    onClick={() => drillIntoAgent(card.agentId, card.data)}
+                    onClick={() => drillIntoAgent(card.agentId, card.data ?? undefined)}
                     className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-muted/30 border border-slate-200/60 dark:border-border/50 text-[8px] font-bold uppercase tracking-widest text-slate-500 dark:text-muted-foreground hover:text-slate-900 dark:hover:text-foreground hover:bg-slate-200 dark:hover:bg-muted/50 transition-all ml-auto"
                 >
                     <AgentIcon className="h-3 w-3" />
@@ -146,7 +147,7 @@ export function BriefingCardComponent({ card, index }: { card: JarvisCard; index
                 </span>
                 {card.actionLabel && (
                     <button 
-                        onClick={() => drillIntoAgent(card.agentId, card.data)}
+                        onClick={() => drillIntoAgent(card.agentId, card.data ?? undefined)}
                         className={cn(
                             "flex items-center gap-1.5 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all",
                             card.priority === "critical"

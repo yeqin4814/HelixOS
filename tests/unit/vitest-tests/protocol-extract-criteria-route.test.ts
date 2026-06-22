@@ -77,4 +77,31 @@ describe("POST /api/protocol/extract-criteria", () => {
         const res = await POST(req);
         expect(res.status).toBe(401);
     });
+
+    it("falls back to heuristic extraction from fallbackText when persisted criteria are missing", async () => {
+        requireAuthenticatedMock.mockResolvedValue({ user: { id: "u-10" } });
+        getCohortIntentArtifactMock.mockResolvedValue({
+            payload: {
+                criteria: [],
+            },
+        });
+
+        const req = new Request("http://localhost/api/protocol/extract-criteria", {
+            method: "POST",
+            body: JSON.stringify({
+                protocolId: "p-2",
+                fallbackText:
+                    "Inclusion criteria: Adults aged 18+ with T2D. Exclusion criteria: Must not have ESRD history.",
+            }),
+        });
+
+        const res = await POST(req);
+        const body = await res.json();
+
+        expect(res.status).toBe(200);
+        expect(body.source).toBe("client_fallback");
+        expect(body.method).toBe("heuristic");
+        expect(body.inclusion.length).toBeGreaterThan(0);
+        expect(body.exclusion.length).toBeGreaterThan(0);
+    });
 });

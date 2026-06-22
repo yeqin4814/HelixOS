@@ -16,6 +16,11 @@ npm run build:type-check # or tsc --noEmit
 npm run lint
 ```
 
+Production deployment gate:
+- `npm run lint` MUST exit with code `0` before any production deploy.
+- Any non-zero lint exit (including unresolved lint errors) blocks deployment until fixed.
+- If an emergency exception is required, it must be explicitly approved and documented in the deploy notes.
+
 ### 1.2 Environment Synchronization
 Ensure local `.env.production.local` or equivalent is up to date with any new required variables.
 
@@ -163,6 +168,55 @@ This var is also referenced in `lib/env.ts`, `components/auth/session-lock-conte
 If in doubt, rebuild. The wasted ~3 min is cheaper than a stale-bundle hunt.
 
 **Known-good base image (2026-06-07):** `helix-os-prod-app` sha256 `449cc7df3e6f...` — Mission Control fleet hardening (`fleetStatus` + retry UI) shipped here. Previous good was `5225a1658c91...`.
+
+### 3.5 App-Level Password Gate (Landing Page Auth)
+
+Helix OS ships an **app-level session lock** — a landing page with a Login button that requires the password `HelixOS2026` before the persona-based workspace is accessible. This is distinct from any HTTP Basic Auth middleware and must **never** be replaced by a proxy-level gate.
+
+#### How it works
+
+| Component | File | Role |
+|---|---|---|
+| Lock provider | `components/auth/session-lock-context.tsx` | Renders `LandingPage` when `helix_session_unlocked` is absent from storage/cookie |
+| Landing page | `components/features/landing/landing-page.tsx` | Shows Login button → opens `LockScreen` overlay |
+| Lock screen | `components/auth/lock-screen.tsx` | Password input; accepts `HelixOS2026`; calls `onUnlock()` on success |
+| Logout | `packages/core/auth/src/auth-context.tsx` | Clears all `helix_session_unlocked` keys + cookie, then `window.location.href = "/"` |
+
+#### Critical env var: `NEXT_PUBLIC_DEMO_MODE`
+
+`NEXT_PUBLIC_DEMO_MODE=true` **bypasses the lock entirely** — the session is considered pre-unlocked. This is used during development but must be `false` on Blackwell so the landing gate is enforced.
+
+```bash
+# Correct state for Blackwell production
+NEXT_PUBLIC_DEMO_MODE=false   # .env.production.local on the remote host
+```
+
+Verify after every deploy:
+```bash
+ssh qin@<host> "docker exec helix-os-prod-app-1 sh -c 'env | grep DEMO_MODE'"
+# Expected: NEXT_PUBLIC_DEMO_MODE=false
+```
+
+#### Invariants — do NOT break these
+
+1. **No `proxy.ts` middleware.** A global Basic Auth `proxy.ts` file was trialled and removed. It conflicts with Next.js SSE routes (Data Council, etc.) and causes `503 Password protection is enabled but no password is configured` when the secret is missing. The app-level gate is the only mechanism.
+2. **Logout must navigate to `/`, not reload.** `window.location.reload()` leaves the same page (already unlocked) visible. `window.location.href = "/"` triggers `SessionLockProvider` to re-evaluate storage and show the landing page.
+3. **`NEXT_PUBLIC_DEMO_MODE` is a build-time inlined var.** Changing it requires a full `--build` rebuild — a container-only recreate (`--no-build`) is not sufficient.
+
+#### Checklist after any auth-related change
+
+```bash
+# 1. Confirm lock is active (no Login button = gate bypassed)
+curl -sI https://helixos.clinivisa.com | grep -i "www-authenticate"   # must be empty
+
+# 2. Verify env
+ssh qin@<host> "docker exec helix-os-prod-app-1 env | grep DEMO_MODE"
+# NEXT_PUBLIC_DEMO_MODE=false
+
+# 3. Health
+curl -si https://helixos.clinivisa.com/api/health | head -n 3
+# HTTP/2 200
+```
 
 ---
 

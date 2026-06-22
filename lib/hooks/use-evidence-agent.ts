@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { evidenceAgent, AgentMessage } from "@/lib/agents/evidence-agent";
 
 interface EvidenceAgentContext {
@@ -6,16 +6,30 @@ interface EvidenceAgentContext {
   product: string;
 }
 
+function buildGreeting(context: EvidenceAgentContext): AgentMessage {
+  return {
+    id: '1',
+    role: 'agent',
+    content: `I am your Evidence Agent. I can help you surface scientific findings, identify evidence gaps, and synthesize medical intelligence for ${context.product}. What should we investigate first?`,
+    timestamp: new Date()
+  };
+}
+
 export function useEvidenceAgent(context: EvidenceAgentContext) {
-  const [messages, setMessages] = useState<AgentMessage[]>([
-    {
-      id: '1',
-      role: 'agent',
-      content: `I am your Evidence Agent. I can help you surface scientific findings, identify evidence gaps, and synthesize medical intelligence for ${context.product}. What should we investigate first?`,
-      timestamp: new Date()
-    }
+  const [messages, setMessages] = useState<AgentMessage[]>(() => [
+    buildGreeting(context)
   ]);
   const [isThinking, setIsThinking] = useState(false);
+
+  // Keep the greeting in sync with the live Focus/Product selection — but only
+  // while the conversation is untouched, so an in-progress chat is never wiped.
+  useEffect(() => {
+    setMessages((prev) =>
+      prev.length === 1 && prev[0].id === '1'
+        ? [buildGreeting(context)]
+        : prev,
+    );
+  }, [context.therapeuticArea, context.product]);
 
   const sendMessage = useCallback(async (text: string) => {
     if (!text.trim()) return;

@@ -17,6 +17,16 @@ const mappingReviewDecisionSchema = z.object({
     decision: z.enum(["approved", "rejected"]),
 });
 
+const sectionClassificationSchema = z.object({
+    method: z.string().min(1),
+    found: z.boolean().optional(),
+    start_page: z.number().int().nonnegative().optional(),
+    end_page: z.number().int().nonnegative().optional(),
+    confidence: z.number().min(0).max(1).optional(),
+    reasoning: z.string().optional(),
+    processing_time_ms: z.number().int().nonnegative().optional(),
+});
+
 const cohortIntentPayloadSchema = z.object({
     protocolId: z.string().min(1),
     title: z.string().min(1),
@@ -44,6 +54,7 @@ const cohortIntentPayloadSchema = z.object({
             decisions: z.array(mappingReviewDecisionSchema),
         })
         .optional(),
+    sectionClassification: sectionClassificationSchema.optional(),
 });
 
 type CohortIntentPayload = z.infer<typeof cohortIntentPayloadSchema>;
@@ -88,6 +99,7 @@ type BuildCohortIntentInput = {
     extractionMethod?: string;
     sourceFileName?: string;
     sourcePreview?: string;
+    sectionClassification?: z.infer<typeof sectionClassificationSchema>;
 };
 
 const PRIMARY_COHORT_SECTION_REGEX = /patient\s+inclusion\s*&\s*exclusion\s+criteria\s+for\s+primary\s+cohort/i;
@@ -1067,6 +1079,7 @@ export function buildCohortIntentPayload(input: BuildCohortIntentInput): CohortI
             overall: Math.min(0.95, Math.max(0.5, coverage * 0.9)),
             criteriaCoverage: coverage,
         },
+        sectionClassification: input.sectionClassification,
     };
 
     return cohortIntentPayloadSchema.parse(payload);

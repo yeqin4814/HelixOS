@@ -128,6 +128,29 @@ describe("requireAuthenticated", () => {
             expect(result.user.id).not.toBe("dev-user");
         }
     });
+
+    it("allows unlocked demo session cookie in production", async () => {
+        process.env.NODE_ENV = "production";
+        delete process.env.VERCEL;
+        vi.resetModules();
+        getSessionMock.mockResolvedValue(null);
+
+        const mod = await import("@/lib/api/route-security");
+
+        const result = await mod.requireAuthenticated(
+            new Request("http://localhost", {
+                headers: {
+                    cookie: "helix_session_unlocked=true",
+                },
+            })
+        );
+
+        expect("user" in result).toBe(true);
+        if ("user" in result) {
+            expect(result.user.id).toBe("demo-user");
+            expect(result.user.role).toBe("pv_admin");
+        }
+    });
 });
 
 describe("requireRole", () => {

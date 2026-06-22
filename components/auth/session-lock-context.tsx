@@ -21,20 +21,30 @@ export function SessionLockProvider({ children }: { children: ReactNode }) {
     const [isLocked, setIsLocked] = useState(process.env.NEXT_PUBLIC_DEMO_MODE !== "true")
     const [mounted, setMounted] = useState(false)
 
+    const persistUnlockedState = () => {
+        sessionStorage.setItem("helix_session_unlocked", "true")
+        localStorage.setItem("helix_session_unlocked", "true")
+        document.cookie = "helix_session_unlocked=true; Path=/; Max-Age=2592000; SameSite=Lax"
+    }
+
     useEffect(() => {
         setMounted(true)
         const isUnlocked = 
             process.env.NEXT_PUBLIC_DEMO_MODE === "true" ||
             sessionStorage.getItem("helix_session_unlocked") === "true" ||
-            localStorage.getItem("helix_session_unlocked") === "true"
+            localStorage.getItem("helix_session_unlocked") === "true" ||
+            document.cookie.includes("helix_session_unlocked=true")
         if (isUnlocked) {
             setIsLocked(false)
+            sessionStorage.setItem("helix_session_unlocked", "true")
+            localStorage.setItem("helix_session_unlocked", "true")
+            document.cookie = "helix_session_unlocked=true; Path=/; Max-Age=2592000; SameSite=Lax"
         }
     }, [])
 
     const unlock = () => {
         setIsLocked(false)
-        sessionStorage.setItem("helix_session_unlocked", "true")
+        persistUnlockedState()
     }
 
     const pathname = typeof window !== 'undefined' ? window.location.pathname : ''

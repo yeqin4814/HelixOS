@@ -75,12 +75,12 @@ export function useAmbientCaseTimeline({
       index === ambientCaseEntries.length - 1 ? hydrateAmbientCaseEntry(entry, agentState) : entry,
     )
     const indexById = new Map(hydratedEntries.map((entry, index) => [entry.id, index]))
-    let rootOrdinal = 0
-    let replyOrdinal = 0
 
-    return hydratedEntries.map((entry) => {
+    return hydratedEntries.map((entry, index) => {
       if (!entry.parentEntryId) {
-        rootOrdinal += 1
+        const rootOrdinal = hydratedEntries
+          .slice(0, index + 1)
+          .filter((candidate) => !candidate.parentEntryId).length
         return {
           ...entry,
           transcriptHeaderLabel: `Analysis ${rootOrdinal}`,
@@ -105,7 +105,9 @@ export function useAmbientCaseTimeline({
       }
 
       const parentIndex = indexById.get(entry.parentEntryId)
-      replyOrdinal += 1
+      const replyOrdinal = hydratedEntries
+        .slice(0, index + 1)
+        .filter((candidate) => Boolean(candidate.parentEntryId)).length
       return {
         ...entry,
         threadDepth,

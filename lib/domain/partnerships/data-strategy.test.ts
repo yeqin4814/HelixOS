@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { buildDataStrategyBoard, filterStrategyBoard } from "@/lib/domain/partnerships/data-strategy"
+import { buildDataStrategyBoard, filterStrategyBoard, recommendStrategyDisposition } from "@/lib/domain/partnerships/data-strategy"
 import { analyzeTaCoverage } from "@/lib/domain/partnerships/ta-coverage"
 import { auditDataRequest } from "@/lib/domain/partnerships/portfolio-auditor"
 import { summarizeRoi } from "@/lib/domain/partnerships/roi-ledger"
@@ -81,5 +81,70 @@ describe("buildDataStrategyBoard — demand-first fusion (no new scoring)", () =
     const filtered = filterStrategyBoard(board, { ta })
     expect(filtered.needs.every((n) => n.ta === ta)).toBe(true)
     expect(filtered.kpis.totalNeeds).toBe(filtered.needs.length)
+  })
+})
+
+describe("dispositions — recorded decisions merged onto the board", () => {
+  it("defaults every need's decision to null and decidedCount to 0", () => {
+    const board = buildDataStrategyBoard({ licenses })
+    expect(board.needs.every((n) => n.decision === null)).toBe(true)
+    expect(board.kpis.decidedCount).toBe(0)
+  })
+
+  it("stamps a recorded disposition onto the matching need (keyed by ta:useCase)", () => {
+    const board0 = buildDataStrategyBoard({ licenses })
+    const target = board0.needs[0]
+    const key = strategyNeedKey(target.ta, target.useCase)
+    const board = buildDataStrategyBoard({
+      licenses,
+      dispositions: {
+        [key]: { action: "reuse-internal", decidedAt: "2026-06-15T00:00:00Z" },
+      },
+    })
+    const decided = board.needs.find((n) => strategyNeedKey(n.ta, n.useCase) === key)!
+    expect(decided.decision?.action).toBe("reuse-internal")
+    expect(board.kpis.decidedCount).toBe(1)
+    // Non-targeted needs stay open.
+    expect(board.needs.filter((n) => n.decision !== null)).toHaveLength(1)
+  })
+
+  it("filterStrategyBoard recomputes decidedCount from the surviving set", () => {
+    const board0 = buildDataStrategyBoard({ licenses })
+    const target = board0.needs[0]
+    const key = strategyNeedKey(target.ta, target.useCase)
+    const board = buildDataStrategyBoard({
+      licenses,
+      dispositions: { [key]: { action: "defer-watch", decidedAt: "2026-06-15T00:00:00Z" } },
+    })
+    const filtered = filterStrategyBoard(board, { band: "WATCHLIST" })
+    const expectedDecided = filtered.needs.filter((n) => n.decision !== null).length
+    expect(filtered.kpis.decidedCount).toBe(expectedDecided)
+  })
+})
+
+describe("recommendStrategyDisposition — pure read of existing verdicts", () => {
+  it("recommends reuse-internal whenever an interception is available", () => {
+    const board = buildDataStrategyBoard({ licenses })
+    const cv = board.needs.find(
+      (n) => n.ta === "cardiovascular" && n.useCase === "rwe-safety"
+    )!
+    expect(cv.audit?.decision).toBe("intercept")
+    expect(recommendStrategyDisposition(cv)).toBe("reuse-internal")
+  })
+
+  it("maps each band to its default course of action when no interception exists", () => {
+    const board = buildDataStrategyBoard({ licenses })
+    for (const need of board.needs) {
+      if (need.audit?.decision === "intercept") continue
+      const expected =
+        need.band === "OPTIMIZE"
+          ? "reuse-internal"
+          : need.band === "TEMPORAL GAP"
+            ? "commission-ffp"
+            : need.band === "WATCHLIST"
+              ? "defer-watch"
+              : "source-externally"
+      expect(recommendStrategyDisposition(need)).toBe(expected)
+    }
   })
 })

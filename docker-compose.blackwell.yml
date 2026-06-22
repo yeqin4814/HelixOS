@@ -26,11 +26,8 @@ services:
       - OLLAMA_FAST_URL=http://localhost:11432/v1
       - OLLAMA_REASONING_MODEL=Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-APEX-MTP-I-Quality.gguf
       - OLLAMA_FAST_MODEL=gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf
-      # Demo-mode bypass for public Blackwell deployment (helixos.clinivisa.com).
-      # Without this, NODE_ENV=production turns OFF the DEV_BYPASS in
-      # packages/core/auth/src/route-security.ts, every /api/* endpoint returns
-      # 401, and operator surfaces (Fleet Overwatch, etc.) render empty.
-      # The codebase wires this var explicitly as the supported demo path.
+      # Blackwell public demo runs with production NODE_ENV + API auth bypass.
+      # route-security.ts requires NEXT_PUBLIC_DEMO_MODE=true in this topology.
       - NEXT_PUBLIC_DEMO_MODE=true
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O - http://localhost:8085/api/health || exit 1"]

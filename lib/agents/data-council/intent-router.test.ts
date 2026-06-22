@@ -29,6 +29,7 @@ describe("data-council intent-router helpers", () => {
       "coverage",
       "roi",
       "strategy",
+      "heatmap",
       "agent",
     ])
   })

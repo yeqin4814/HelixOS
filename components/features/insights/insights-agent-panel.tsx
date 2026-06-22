@@ -98,7 +98,7 @@ export function InsightsAgentPanel({ selectedStencil, onReset }: InsightsAgentPa
         setIsProcessing(true);
         try {
             let actionType: any = 'ExecuteAnalyticalStencil';
-            let payload: any = { 
+            const payload: any = { 
                 stencilId: selectedStencil?.id,
                 parameters 
             };

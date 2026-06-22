@@ -12,6 +12,22 @@ import { useState, useEffect, useCallback } from "react";
  */
 export type FleetStatus = "idle" | "loading" | "ready" | "error";
 
+const DEMO_FLEET = [
+    { id: 'quality-agent', name: 'Quality Agent', purpose: 'Quality monitoring', status: 'active', subAgentCount: 5, subAgents: [] },
+    { id: 'policy-agent', name: 'Policy Agent', purpose: 'Policy governance', status: 'active', subAgentCount: 5, subAgents: [] },
+    { id: 'access-agent', name: 'Access Agent', purpose: 'Access control', status: 'active', subAgentCount: 4, subAgents: [] },
+    { id: 'kpi-agent', name: 'KPI Agent', purpose: 'KPI analytics', status: 'active', subAgentCount: 3, subAgents: [] },
+    { id: 'search-agent', name: 'Search Agent', purpose: 'Semantic search', status: 'active', subAgentCount: 2, subAgents: [] },
+    { id: 'evidence-agent', name: 'Evidence Agent', purpose: 'Evidence intelligence', status: 'active', subAgentCount: 2, subAgents: [] },
+    { id: 'semantic-agent', name: 'Semantic Agent', purpose: 'Semantic orchestration', status: 'active', subAgentCount: 2, subAgents: [] }
+];
+
+function canUseLocalFleetFallback() {
+    if (typeof window === "undefined") return false;
+    const host = window.location.hostname;
+    return process.env.NEXT_PUBLIC_DEMO_MODE === "true" || host === "localhost" || host === "127.0.0.1";
+}
+
 export function useMissionControl() {
     const [currentTime, setCurrentTime] = useState("");
     const [fleet, setFleet] = useState<any[]>([]);
@@ -48,6 +64,17 @@ export function useMissionControl() {
                     const errBody = await res.json();
                     if (errBody?.error) detail = `HTTP ${res.status}: ${errBody.error}`;
                 } catch { /* non-JSON body */ }
+                if ((res.status === 401 || res.status === 403) && canUseLocalFleetFallback()) {
+                    // Local/demo environments should remain explorable even without session cookies.
+                    setFleet(DEMO_FLEET.map((agent) => ({
+                        ...agent,
+                        status: Math.random() > 0.1 ? 'active' : 'warning'
+                    })));
+                    setFleetStatus("ready");
+                    console.warn("Fleet API auth denied; using local demo fleet:", detail);
+                    return;
+                }
+
                 setFleet([]);
                 setFleetError(detail);
                 setFleetStatus("error");

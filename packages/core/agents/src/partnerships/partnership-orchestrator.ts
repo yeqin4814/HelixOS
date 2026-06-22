@@ -38,6 +38,8 @@ class PartnershipOrchestrator {
             - score_capabilities
             - score_partnership
             - remediate_relationship
+            - sentiment_scan
+            - outreach
             - unknown
             
             REQUEST: "${this.state.request}"
@@ -52,7 +54,8 @@ class PartnershipOrchestrator {
             });
 
             const rawIntent = text.toLowerCase().trim();
-            this.state.intent = ['score_capabilities', 'score_partnership', 'remediate_relationship'].includes(rawIntent) ? rawIntent as any : 'unknown';
+            const validIntents = ['score_capabilities', 'score_partnership', 'remediate_relationship', 'sentiment_scan', 'outreach'];
+            this.state.intent = validIntents.includes(rawIntent) ? rawIntent as any : 'unknown';
         } catch (e) {
             logger.warn(`Partnership Intent classification failed: ${e}`);
             this.state.intent = 'unknown';

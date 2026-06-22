@@ -35,7 +35,7 @@ Osmani identifies a layered stack:
 - **Loop engineering** — the harness on a timer, spawning helpers, feeding itself.
 - **Factory model** — the system that builds the software.
 
-The discipline covers four overlapping loop families, each of which already exists in Helix:
+The discipline covers five overlapping loop families, each of which already exists in Helix:
 
 | Loop family | Where it runs | Helix examples |
 |---|---|---|
@@ -43,6 +43,7 @@ The discipline covers four overlapping loop families, each of which already exis
 | **B. Evaluator-optimizer / reflection loops** | Inside a graph node or wrapped around one | LangGraph self-correction nodes, `IEvaluatorService` adapter port, Triadic Judge System in `evidence-agents` |
 | **C. Verification-driven dev loops** | Outside the app, in tests/CI | Ralph tests (`*-ralph-loop.test.ts` × 7+), `gsd-eval-review`, `gsd-audit-uat` |
 | **D. Knowledge / iteration loops** | Across sessions, days, weeks | The 1→fix→2→re-review→3 code-review loop, `gsd-extract-learnings`, data flywheel from user feedback |
+| **E. Long-running agent coordination loops** | Across extended sessions with external deps | Multi-iteration cohort builders, evidence synthesis pipelines, quality iterations — patterns where autonomous agents navigate complex tasks with stall detection, governance checkpoints, and audit trails (AutoResearch pattern) |
 
 ---
 
@@ -143,6 +144,7 @@ Already encoded — `MemorySaver` checkpoint on disk, audit trail in graph state
 | **HIGH** | **LLM-as-judge harness with bias mitigation** (position swap, verbosity normalization, no self-evaluation) | Yan: most patterns above this rely on cheap, reliable judgment. Helix doesn't have one in the substrate yet — the Triadic Judge is bespoke. | Extract Triadic Judge into `packages/core/agents/src/judge/` as `LLMJudge` with `compare(a, b, rubric)` and `score(output, rubric)` |
 | **HIGH** | **Convergence-detector primitive** for evaluator-optimizer loops | Currently every loop reinvents "did we improve?" Need a standard `convergeOn({ scorer, threshold, maxIterations, noImprovementWindow })` | Wrap around `LLMJudge` above; export from `graph-orchestrator` companion module |
 | **HIGH** | **Eval dataset registry** — persistent, versioned reference inputs/expected outputs per orchestrator | Without these, every loop tweak is a vibe-check. AI-SPEC.md mentions them but no registry exists. | `.planning/evals/<orchestrator>/<version>.jsonl`, loaded by `gsd-eval-review` |
+| **HIGH** | **Long-running agent coordination (AutoResearch pattern)** — guardian/worker separation, stall detection (0→1→2→3+ with governance gates), state persistence, audit trails for multi-session orchestrator tasks | Pharma workflows (cohort building, evidence synthesis) require 4–8 iterations with external dependencies (EHR data, regulatory feeds) that agents alone cannot pivot around. AutoResearch codifies: autonomous agents across fresh sessions, stall detection via zero-findings counter, escalate to Policy Agent at stall-2, explicit approval at stall-3+, audit trail for compliance. | Extract pattern into `docs/harness/LONG-RUNNING-AGENT-COORDINATION.md`; codify state file system (`task_spec.md`, `progress.json`, `findings.jsonl`, `escalations.jsonl`, `iteration_log.jsonl`); add stall-detection to `GraphOrchestrator` base class; wire escalations to Policy Agent and `/jarvis/inbox`. See `.claude/skills/helix-autorearch-integration/SKILL.md` for full pharma adaptation. |
 | **HIGH** | **Automations-as-heartbeat** — scheduled in-app runs of governance/quality/safety pipelines, findings to a triage inbox | This is the single Helix gap vs. Osmani's substrate. Today the agentic graphs only run when a user request hits them. | Wire `cron` or GitHub Actions for ralph loops + governance pipeline; surface findings into `/jarvis/inbox` |
 | **MEDIUM** | **Loop test contract helper** — assert `terminates_within(N)`, `produces_shape(schema)`, `idempotent_on_resume(threadId)` | The 2026-06-09 HIGH bugs would have been caught by these. | Add to `tests/utils/` as `expectLoopContract(orchestrator)` |
 | **MEDIUM** | **Trace viewer / replay** — load a `MemorySaver` checkpoint and step through node-by-node | Debugging a stuck or oscillating loop is currently logs-only. Langfuse is mentioned in CLAUDE.md as planned but not wired in. | Wire Langfuse; until then, add a CLI: `npx tsx scripts/replay-thread.ts <threadId>` |
@@ -180,11 +182,44 @@ This:
 - Closes the deferred LOW finding about "persistent threadId test gap" by making fresh-context verification the default.
 - Costs nothing and ships today.
 
-### Step 1 — Codify the loop families you already use
+### Step 1 — Codify the loop families you already use (including family E)
 
 - This document is the canonical reference.
-- **Add a `loop-engineering` skill** at `.claude/skills/loop-engineering/SKILL.md` that triggers on "design a loop", "self-correction", "convergence", "this needs to retry". It should route to one of the four loop families and offer the canonical Helix shape.
+- **Add a `loop-engineering` skill** at `.claude/skills/loop-engineering/SKILL.md` that triggers on "design a loop", "self-correction", "convergence", "this needs to retry", or "long-running agent task". It should route to one of the five loop families (A–E) and offer the canonical Helix shape.
 - **Add the loop-contract test helper** (`tests/utils/expectLoopContract.ts`) and retrofit it onto the platform orchestrator wave tests. This closes the test-gap MEDIUM finding from the 2026-06-09 review.
+- **For family E tasks (long-running agent coordination)**, adopt the AutoResearch pattern by default: write `task_spec.md` → initialize state/ directory → run guardian/worker graph across sessions → log findings.jsonl + escalations.jsonl → terminate on convergence or human gate. See Step 1b below.
+
+### Step 1b — Adopt AutoResearch for long-running agent phases
+
+When a phase or orchestrator task requires 4+ iterations, external dependencies (data availability, regulatory feeds, approval workflows), or autonomous pivots, use the AutoResearch pattern:
+
+1. **Initialize state file system:**
+   - `{task}/state/task_spec.md` — goal, success criteria, pharma governance boundary
+   - `{task}/state/progress.json` — iteration count, stale_count (0→1→2→3+), human checkpoints
+   - `{task}/state/findings.jsonl` — append-only audit of every insight with provenance + evidence chain
+   - `{task}/state/escalations.jsonl` — human decisions (approval to proceed, scope changes)
+   - `{task}/state/iteration_log.jsonl` — per-iteration summary (what tried, what learned, what's blocked)
+
+2. **Implement stall detection & governance gates:**
+   - **Stall-0** (no findings in iteration N): Autonomous pivot allowed; agent chooses new structural assumption (e.g., different cohort criteria).
+   - **Stall-1** (still zero findings): Continue with agent autonomy; log decision rationale to findings.jsonl.
+   - **Stall-2** (three+ iterations, zero findings): Escalate to Policy Agent with `directions_tried.json` + findings. Require explicit approval before continuing.
+   - **Stall-3+** (human approval given, still stalled): Escalate to human researcher. Agent is blocked pending intervention.
+
+3. **Heartbeat monitoring (3-layer watchdog):**
+   - **L0** (shell guard): Resident process checks task/ mtime every 2h; if stale, log escalation.
+   - **L1** (scheduled job, hourly): Governance service queries escalations.jsonl; if stall-2+ without approval, route to `/jarvis/inbox` inbox queue.
+   - **L2** (in-session liveness): On each iteration, read escalations.jsonl; pause if unapproved stall-2+ exists.
+
+4. **Convergence & termination:**
+   - Conjunctive stopping condition (P5): `(finding_quality_score ≥ threshold) OR (no_improvement_for_K_iterations) OR (iterations ≥ 8) OR (90_min_elapsed) OR (human_stop_signal)`. Default cap is 8 iterations or 90 minutes per session.
+
+5. **Audit compliance:**
+   - Every finding includes `audit_tag`, `source_id`, `extraction_method`, `confidence` (0–1), evidence chain link.
+   - Every escalation is timestamped and includes rationale.
+   - State files are the system of record; conversation context is ephemeral.
+
+For concrete implementation, see [`.claude/skills/helix-autorearch-integration/SKILL.md`](./../.claude/skills/helix-autorearch-integration/SKILL.md) sections 01–08. For Phase 15 (cohort builder) as an example, see sections 09–11.
 
 ### Step 2 — Wire the missing primitives (judge, convergence, eval registry)
 
@@ -213,6 +248,21 @@ Bring the Osmani heartbeat into Helix:
 - A `/loop` equivalent that runs a chosen orchestrator pipeline on a cadence (daily, per-PR, on-merge).
 - Findings land in `/jarvis/inbox` as a triage queue rather than getting lost in logs.
 - Each automation can call a Helix skill so the recurring prompt stays maintainable.
+- For long-running agent tasks (family E), integrate the 3-layer watchdog from Step 1b (L0 shell guard, L1 scheduled job, L2 in-session liveness) to detect stalls automatically.
+
+### Step 5 — Run the milestone exit gate before advancing
+
+**Policy: every milestone (and every shippable phase within it) must clear a three-part exit gate before the next one starts.** This is a knowledge/iteration loop (family D) with a hard convergence criterion: *all three gates green, evidence produced in the current turn (P4), each checker run in a fresh invocation (maker/checker, Step 0).* The maker (the implementer) never grades their own work — each gate is dispatched to a fresh subagent or a scratch harness.
+
+| Gate | What it proves | How it runs (maker/checker) | Convergence criterion |
+|---|---|---|---|
+| **1. UX audit** | New/changed UI is legible in **both themes** and obeys the UX guardrails (no white-on-white, no `text-white/*` on a theme-adaptive surface, no italics, focus rings present, no AI-slop spacing). | A scratch Playwright harness drives `?tool=…` / route surfaces in **light AND dark** (`localStorage.theme`), rasterizes each text/bg pair through a 1px canvas (resolves `oklab`/`lab`/alpha to true composited RGB), and asserts contrast + guardrails. Removed after the run. Optionally a fresh `design-review` / `gsd-ui-review` subagent for a visual pass. | All theme×surface combinations legible; guardrail assertions pass; screenshots captured as evidence. |
+| **2. SOLID review** | The change is extensible and the **verdict boundary holds** (deterministic domain code decides verdicts; agents/UI only narrate/render). | A **fresh `code-reviewer` subagent** reviews the changed surfaces for SRP/OCP/LSP/ISP/DIP + verdict-boundary integrity, returns findings by severity and a one-line verdict (SHIP-AS-IS / SHIP-WITH-FOLLOWUPS / REFACTOR-FIRST). | No BLOCKER/HIGH that violates the verdict boundary or blocks the next milestone; HIGH/MEDIUM either fixed or explicitly logged as a scoped follow-up. |
+| **3. Ralph loop testing** | The end-to-end user flow still works through the real app, not just unit mocks. | Playwright E2E (`*-ralph-loop.test.ts` + the feature's hub test) against a **persistent dev server** (async-mode terminal — backgrounding `npm run dev &` in the same shell dies; use `domcontentloaded`, not `networkidle`). | The relevant ralph + hub suites pass; trace/screenshot is the fresh artifact (P4). |
+
+**Stopping condition (P5, conjunctive):** advance only when *gate 1 green AND gate 2 has no boundary-violating BLOCKER/HIGH AND gate 3 green AND unit suite + `build:local:green` are green*. Any failure loops back to fix-then-re-run that gate in a fresh invocation. Findings and the green evidence are recorded in repo memory (`/memories/repo/<feature>.md`) and/or `.planning/reviews/YYYY-MM-DD-<scope>.md` so the next milestone inherits the open follow-ups.
+
+**Why all three, not just tests:** unit tests are the maker grading itself against the maker's own assumptions. The UX audit catches what passes type-check and unit tests but is invisible/illegible to a human (e.g. a preview card that ships `text-white` on a theme-adaptive surface — green tests, white-on-white in light mode). The SOLID review catches extensibility debt and verdict-boundary drift before it compounds into the next milestone. The ralph loop catches integration breaks the unit mocks hide. Each gate is a *different observer* — which is the whole point of the maker/checker split.
 
 ---
 
@@ -227,7 +277,8 @@ When the discipline matures, you'll know because:
 - **Cost and latency per iteration are visible**, so you catch tier bumps before they ship, not after.
 - **Human-in-the-loop checkpoints are first-class primitives**, not bolted-on `AskUserQuestion` calls.
 - **Agentic graphs run on a heartbeat**, not just on user request — findings triaged into a queue.
-- **The four loop families have distinct, named patterns** that the next contributor uses by name instead of reinventing.
+- **Every milestone clears the three-part exit gate** (UX audit + SOLID review + Ralph loop) in fresh invocations before the next one starts (Step 5).
+- **The five loop families have distinct, named patterns** (A–E) that the next contributor uses by name instead of reinventing.
 
 ---
 

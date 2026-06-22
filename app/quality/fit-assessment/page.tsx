@@ -14,7 +14,9 @@ const ConfidenceScorecard = dynamic(() => import('@/components/features/agentic-
 })
 
 import { AssessmentResult, toScore, toDatasetId } from "@/packages/core/agents/src/agentic-dqm/types";
-import { calculateFitScore, type RiskLevel } from "@/lib/domain/quality/fit-score-service";
+import { calculateFitScore } from "@/lib/domain/quality/fit-score-service";
+import { calculateIntrinsicIndex, intrinsicInput } from "@/lib/domain/quality/intrinsic-quality-service";
+import { resolveRegulatoryProfile, type RegulatoryFrameId } from "@/lib/domain/quality/regulatory-registry";
 import { Button } from "@/components/atomic/button";
 import { Sparkles, Activity, FileText, Loader2, CheckCircle, AlertCircle, ShieldAlert, LayoutDashboard, Target, Database } from "lucide-react";
 import Link from "next/link";
@@ -62,8 +64,13 @@ function FitAssessmentContent() {
         dimensionScores: {
             timeliness: toScore(85),
             completeness: toScore(60),
+        },
+        fitProfile: {
+            cdeCoverage: toScore(70),
+            longitudinalCoverage: toScore(60),
+            granularityMatch: toScore(100),
             bias: toScore(45),
-            granularity: toScore(100)
+            regulatory: resolveRegulatoryProfile('internal-sop'),
         },
         reasoning: activeDataset.reasoning || [],
         risks: activeDataset.risks || []
@@ -72,16 +79,50 @@ function FitAssessmentContent() {
     const lastToastedId = useRef<string | null>(null);
 
     useEffect(() => {
-        const { score, verdict } = calculateFitScore(activeDataset.riskLevel as RiskLevel);
-        setAssessment(prev => ({
-            ...prev,
-            datasetId: toDatasetId(activeDataset.id),
-            datasetName: activeDataset.name,
-            fitScore: toScore(score),
-            verdict,
-            reasoning: activeDataset.reasoning || [],
-            risks: activeDataset.risks || []
-        }));
+        setAssessment(prev => {
+            // Riskier datasets are held to a stricter regulatory frame (UI
+            // heuristic — the deterministic gate itself lives in the domain
+            // service). This makes the hard gate visibly fire per dataset.
+            const frameId: RegulatoryFrameId =
+                activeDataset.riskLevel === 'High'
+                    ? 'fda-rwe'
+                    : activeDataset.riskLevel === 'Medium'
+                        ? 'ema'
+                        : 'internal-sop';
+
+            const fitProfile = {
+                ...prev.fitProfile!,
+                regulatory: resolveRegulatoryProfile(frameId),
+            };
+
+            // Tier-1 intrinsic index over the dataset's MEASURED dimensions only.
+            const intrinsic = calculateIntrinsicIndex({
+                timeliness: intrinsicInput(prev.dimensionScores.timeliness, 'measured'),
+                completeness: intrinsicInput(prev.dimensionScores.completeness, 'measured'),
+            });
+
+            // FitProfile path: fit factors banded, gated deterministically by
+            // the regulatory frame + intrinsic index (M8 §5 verdict boundary).
+            const { score, verdict, gateReason } = calculateFitScore(fitProfile, {
+                intrinsicIndex: intrinsic.index,
+            });
+
+            const baseReasoning = activeDataset.reasoning || [];
+            const reasoning = gateReason
+                ? [`Regulatory gate: ${gateReason}`, ...baseReasoning]
+                : baseReasoning;
+
+            return {
+                ...prev,
+                datasetId: toDatasetId(activeDataset.id),
+                datasetName: activeDataset.name,
+                fitScore: toScore(score),
+                verdict,
+                fitProfile,
+                reasoning,
+                risks: activeDataset.risks || []
+            };
+        });
 
         // Feedback on asset change - Deduplicated
         if (lastToastedId.current !== activeDataset.id) {

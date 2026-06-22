@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import type { IntentRoute } from '@/lib/agents/command-center/intent-router'
+import { classifyCommandCenterIntent } from '@/lib/launcher/local-classifier'
 
 /**
  * Client hook that asks the intent router which tool the current textarea
@@ -15,14 +16,24 @@ export function useIntentSuggestion(
   query: string,
   options: { debounceMs?: number; minLength?: number } = {},
 ): IntentRoute | null {
-  const debounceMs = options.debounceMs ?? 600
-  const minLength = options.minLength ?? 12
+  const debounceMs = options.debounceMs ?? 300
+  const minLength = options.minLength ?? 3
   const [route, setRoute] = React.useState<IntentRoute | null>(null)
 
+  // Immediate local hint — no debounce, no network. Replaced by LLM result.
   React.useEffect(() => {
     const trimmed = query.trim()
     if (trimmed.length < minLength) {
       setRoute(null)
+      return
+    }
+    const local = classifyCommandCenterIntent(trimmed)
+    if (local) setRoute(local as IntentRoute)
+  }, [query, minLength])
+
+  React.useEffect(() => {
+    const trimmed = query.trim()
+    if (trimmed.length < minLength) {
       return
     }
 
@@ -49,6 +60,7 @@ export function useIntentSuggestion(
       clearTimeout(handle)
       abort.abort()
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query, debounceMs, minLength])
 
   return route

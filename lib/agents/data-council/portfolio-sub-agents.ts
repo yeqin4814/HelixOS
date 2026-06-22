@@ -19,7 +19,7 @@
 export type PortfolioIntent = "audit" | "ffp" | "ta" | "strategy" | "unknown"
 
 /** Launcher tool id for a portfolio surface. */
-export type PortfolioToolId = "portfolio" | "ffp" | "coverage" | "roi" | "strategy"
+export type PortfolioToolId = "portfolio" | "ffp" | "coverage" | "roi" | "strategy" | "heatmap"
 
 export interface PortfolioSubAgent {
   /** Launcher `?tool=` id. */
@@ -159,12 +159,23 @@ export const PORTFOLIO_SUB_AGENTS: readonly PortfolioSubAgent[] = [
     toolId: "strategy",
     intent: "strategy",
     patterns: STRATEGY_PATTERNS,
-    title: "Data Strategy Cockpit",
+    title: "Data Needs",
     subtitle: "Fused demand · fitness · reuse · ROI",
     description:
       "Data Strategy Cockpit — the unified demand-first board that fuses every unmet need's UNI ranking, fit-for-purpose gap, duplicate-spend reuse candidate, and ROI attribution into one inspectable view.",
     routerRule:
       'If the user wants the unified portfolio view, the data strategy cockpit/board, or to see demand, fitness, reuse, and ROI fused together per need, pick "strategy".',
+  },
+  {
+    toolId: "heatmap",
+    intent: null, // view-only surface — no streaming branch
+    patterns: [],
+    title: "Data Needs Heatmap",
+    subtitle: "TA × workflow demand coverage grid",
+    description:
+      "Data Needs Heatmap — a coverage heatmap showing demand intensity across every therapeutic area × pharma function cell, with prompt-to-cell shortcuts and pipeline foresight.",
+    routerRule:
+      'If the user wants to see a heatmap of data needs, coverage by therapeutic area and workflow function, or wants to navigate the demand grid, pick "heatmap".',
   },
 ] as const
 

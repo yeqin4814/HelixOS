@@ -10,7 +10,7 @@ interface EvidenceHubLandingV3Props {
     onResumeStudy: (studyId: string) => void
     onOpenEvidenceAgent: () => void
     onOpenIEPSynthesis: () => void
-    onOpenMedicalIntelligence: (context: { therapeuticArea: string; product: string }) => void
+    onOpenMedicalIntelligence: () => void
     onOpenStudyTemplates: () => void
 }
 
@@ -26,7 +26,7 @@ export function EvidenceHubLandingV3(props: EvidenceHubLandingV3Props) {
         onOpenMedicalIntelligence,
         onOpenStudyTemplates,
     } = props
-    const { filteredStudies, selectedTA, selectedProduct } = useEvidencePortfolio()
+    const { filteredStudies, selectedProduct } = useEvidencePortfolio()
 
     const recentStudies = filteredStudies.slice(0, 3)
     const tools = [
@@ -42,7 +42,7 @@ export function EvidenceHubLandingV3(props: EvidenceHubLandingV3Props) {
             label: "Medical Intelligence",
             description: "Turn field observations, KOL feedback, and signal drift into evidence-ready insights.",
             icon: Activity,
-            onClick: () => onOpenMedicalIntelligence({ therapeuticArea: selectedTA, product: selectedProduct }),
+            onClick: onOpenMedicalIntelligence,
         },
         {
             key: "study-templates",
@@ -140,13 +140,13 @@ export function EvidenceHubLandingV3(props: EvidenceHubLandingV3Props) {
                                     key={study.id}
                                     type="button"
                                     onClick={() => onResumeStudy(study.id)}
-                                    className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 text-left shadow-[0_12px_28px_rgba(15,23,42,0.05)] transition hover:border-blue-200 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:hover:border-blue-400/30 dark:hover:bg-white/[0.04]"
+                                    className="flex w-full min-w-0 items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 text-left shadow-[0_12px_28px_rgba(15,23,42,0.05)] transition hover:border-blue-200 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:hover:border-blue-400/30 dark:hover:bg-white/[0.04]"
                                 >
-                                    <div className="min-w-0">
+                                    <div className="min-w-0 flex-1">
                                         <div className="truncate font-sans text-[13px] font-bold tracking-[-0.01em] text-slate-950 dark:text-slate-100">{study.title}</div>
-                                        <div className="mt-1 font-sans text-[11px] font-semibold text-slate-400 dark:text-slate-500">{RECENT_META_LABELS[index] ?? "Agent workspace"}</div>
+                                        <div className="mt-1 truncate font-sans text-[11px] font-semibold text-slate-400 dark:text-slate-500">{RECENT_META_LABELS[index] ?? "Agent workspace"}</div>
                                     </div>
-                                    <div className="font-sans text-[10px] font-black uppercase tracking-[0.12em] text-blue-600 dark:text-blue-300">
+                                    <div className="shrink-0 whitespace-nowrap font-sans text-[10px] font-black uppercase tracking-[0.12em] text-blue-600 dark:text-blue-300">
                                         {RECENT_ACTION_LABELS[index] ?? "Resume"}
                                     </div>
                                 </button>

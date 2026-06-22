@@ -118,7 +118,7 @@ def run_full_audit():
         
         # ADMIN ROUTES
         set_persona(page, 'admin')
-        for route in ['/command-center', '/policies', '/easl-center', '/management/partnerships']:
+        for route in ['/command-center', '/policies', '/easl-center', '/data-council']:
             audit_page(page, f'http://localhost:3000{route}', f'Admin_{route[1:]}')
             
         # OPS ROUTES

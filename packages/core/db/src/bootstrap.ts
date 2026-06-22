@@ -51,6 +51,78 @@ async function ensureWikiSectionV2Schema(db: IDatabase) {
         )
     `);
     await db.execute("UPDATE schema_version SET version = 2, updated_at = (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = 1");
+
+    await ensureLicenseLedgerSchema(db);
+    await ensureDataCouncilDecisionTables(db);
+}
+
+/**
+ * Portfolio Ledger migration (Data Council C1): extends `license_agreements`
+ * with the Portfolio Auditor's schema fingerprint + utilization + cross-use
+ * rights. Idempotent and runs on BOTH the fast path and fresh init (called
+ * from `ensureWikiSectionV2Schema`, which executes on every bootstrap path) so
+ * existing databases gain the columns without a full re-init. The base DDL in
+ * `ensureFullSchema` already includes these columns for fresh databases; this
+ * helper backfills pre-existing tables.
+ */
+async function ensureLicenseLedgerSchema(db: IDatabase) {
+    const addColumns = [
+        "ALTER TABLE license_agreements ADD COLUMN schema_fingerprint TEXT",
+        "ALTER TABLE license_agreements ADD COLUMN utilization REAL DEFAULT 0",
+        "ALTER TABLE license_agreements ADD COLUMN cross_use_rights TEXT",
+    ];
+
+    for (const sql of addColumns) {
+        try {
+            await db.execute(sql);
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            // Idempotent: ignore re-adds; also tolerate the table not yet existing
+            // on partial/legacy databases (it is created in ensureFullSchema).
+            if (!message.includes('duplicate column name') && !message.includes('no such table')) {
+                throw error;
+            }
+        }
+    }
+}
+
+/**
+ * Data Council persistence tables (strategy dispositions + audit queue decisions
+ * + pending acquisition requests). Idempotent and safe to run on every
+ * bootstrap path so pre-existing environments gain these tables without a full
+ * re-init.
+ */
+async function ensureDataCouncilDecisionTables(db: IDatabase) {
+    const ddl = [
+        `CREATE TABLE IF NOT EXISTS strategy_dispositions (
+            need_key TEXT PRIMARY KEY,
+            ta TEXT NOT NULL,
+            use_case TEXT NOT NULL,
+            action TEXT NOT NULL,
+            rationale TEXT,
+            decided_at TEXT NOT NULL,
+            decided_by TEXT
+        )`,
+        `CREATE TABLE IF NOT EXISTS audit_request_decisions (
+            request_id TEXT PRIMARY KEY,
+            action TEXT NOT NULL,
+            rationale TEXT,
+            decided_at TEXT NOT NULL,
+            decided_by TEXT
+        )`,
+        `CREATE TABLE IF NOT EXISTS data_acquisition_requests (
+            id TEXT PRIMARY KEY,
+            label TEXT NOT NULL,
+            estimated_cost REAL NOT NULL,
+            schema_fingerprint TEXT NOT NULL,
+            requested_by TEXT,
+            requested_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+        )`,
+    ];
+
+    for (const sql of ddl) {
+        await db.execute(sql);
+    }
 }
 
 /**
@@ -506,9 +578,36 @@ export async function ensureFullSchema(db: IDatabase) {
                 renewal_date TEXT,
                 cost_center TEXT,
                 contract_ref TEXT,
+                schema_fingerprint TEXT,
+                utilization REAL DEFAULT 0,
+                cross_use_rights TEXT,
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL,
                 FOREIGN KEY (vendor_fqn) REFERENCES vendors(fqn)
+            )`,
+            `CREATE TABLE IF NOT EXISTS strategy_dispositions (
+                need_key TEXT PRIMARY KEY,
+                ta TEXT NOT NULL,
+                use_case TEXT NOT NULL,
+                action TEXT NOT NULL,
+                rationale TEXT,
+                decided_at TEXT NOT NULL,
+                decided_by TEXT
+            )`,
+            `CREATE TABLE IF NOT EXISTS audit_request_decisions (
+                request_id TEXT PRIMARY KEY,
+                action TEXT NOT NULL,
+                rationale TEXT,
+                decided_at TEXT NOT NULL,
+                decided_by TEXT
+            )`,
+            `CREATE TABLE IF NOT EXISTS data_acquisition_requests (
+                id TEXT PRIMARY KEY,
+                label TEXT NOT NULL,
+                estimated_cost REAL NOT NULL,
+                schema_fingerprint TEXT NOT NULL,
+                requested_by TEXT,
+                requested_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
             )`,
             `CREATE TABLE IF NOT EXISTS protocols (
                 id TEXT PRIMARY KEY,

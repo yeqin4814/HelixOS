@@ -1,4 +1,5 @@
 import type { MemoryGateway, UpsertMemoryInput, SearchMemoryInput } from '../types';
+import { createHash } from 'node:crypto';
 
 type QdrantClient = {
   upsert: (collectionName: string, points: any[]) => Promise<any>;
@@ -19,6 +20,16 @@ export function createQdrantAdapter(
   qdrantClient: QdrantClient,
   embeddingClient: EmbeddingClient,
 ): MemoryGateway {
+  const toQdrantPointId = (value: string): string => {
+    const hex = createHash('sha256').update(value).digest('hex');
+    const base = hex.slice(0, 32).split('');
+    base[12] = '4';
+    const variant = parseInt(base[16], 16);
+    base[16] = ((variant & 0x3) | 0x8).toString(16);
+    const normalized = base.join('');
+    return `${normalized.slice(0, 8)}-${normalized.slice(8, 12)}-${normalized.slice(12, 16)}-${normalized.slice(16, 20)}-${normalized.slice(20, 32)}`;
+  };
+
   const getCollectionName = (tenantId: string, storeName: string = 'memory'): string => {
     // Normalize to lowercase, replace non-alphanumeric with underscore
     const normalized = `${tenantId}_${storeName}`.toLowerCase().replace(/[^a-z0-9_]/g, '_');
@@ -36,7 +47,7 @@ export function createQdrantAdapter(
 
         await qdrantClient.upsert(collectionName, [
           {
-            id: input.idempotencyKey,
+            id: toQdrantPointId(input.idempotencyKey),
             vector: embedding,
             payload: {
               nodeType: input.nodeType,

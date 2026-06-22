@@ -106,7 +106,8 @@ const pipeline = createAgentPipeline();
 
 export async function generateQualityResponse(input: string | CoreMessage[], threadId: string = "default-quality") {
     try {
-        const message = typeof input === 'string' ? input : input[input.length - 1].content as string;
+        const rawMessage = typeof input === 'string' ? input : input[input.length - 1]?.content;
+        const message = typeof rawMessage === 'string' ? rawMessage : String(rawMessage ?? '');
         logger.info(`[Quality Agent] INVOKING GRAPH -> Thread: ${threadId} | Request: ${message.substring(0, 50)}...`);
         
         // Initialize Middleware Context
@@ -125,9 +126,21 @@ export async function generateQualityResponse(input: string | CoreMessage[], thr
         ctx.results = graphResult.results;
         await runMiddlewareStage('afterRun', pipeline, ctx);
 
+        // Strip LangChain message instances before returning. `graphResult.messages`
+        // is a BaseMessage[] (AIMessage/HumanMessage class instances) which cannot
+        // cross the React Server Component boundary — returning them from a server
+        // action throws "Only plain objects can be passed to Client Components".
+        // The client only consumes `text`, `state.results`, and `state.auditTrail`.
+        const { messages: _messages, ...serializableState } = graphResult ?? {};
+        void _messages;
+
+        const text = typeof graphResult?.finalResponse === "string"
+            ? graphResult.finalResponse
+            : "Quality assessment complete.";
+
         return {
-            text: graphResult.finalResponse || "Quality assessment complete.",
-            state: graphResult
+            text,
+            state: serializableState
         };
     } catch (error) {
         logger.error(`Quality Agent Error: ${error}`);

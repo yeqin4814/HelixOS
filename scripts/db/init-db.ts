@@ -129,12 +129,54 @@ async function initDb() {
                 renewal_date TEXT,
                 cost_center TEXT,
                 contract_ref TEXT,
+                schema_fingerprint TEXT,       -- JSON SchemaFingerprint (Portfolio Auditor, C1)
+                utilization REAL DEFAULT 0,    -- 0..1 asset utilization
+                cross_use_rights TEXT,         -- cross-functional | restricted | single-use
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL,
                 FOREIGN KEY (vendor_fqn) REFERENCES vendors(fqn)
             )
         `)
         console.log("✅ license_agreements table ready.")
+
+        // Data Strategy Dispositions (Data Council)
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS strategy_dispositions (
+                need_key TEXT PRIMARY KEY,
+                ta TEXT NOT NULL,
+                use_case TEXT NOT NULL,
+                action TEXT NOT NULL,
+                rationale TEXT,
+                decided_at TEXT NOT NULL,
+                decided_by TEXT
+            )
+        `)
+        console.log("✅ strategy_dispositions table ready.")
+
+        // Portfolio Auditor Decisions (Data Council)
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS audit_request_decisions (
+                request_id TEXT PRIMARY KEY,
+                action TEXT NOT NULL,
+                rationale TEXT,
+                decided_at TEXT NOT NULL,
+                decided_by TEXT
+            )
+        `)
+        console.log("✅ audit_request_decisions table ready.")
+
+        // Pending Data Acquisition Requests (Data Council)
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS data_acquisition_requests (
+                id TEXT PRIMARY KEY,
+                label TEXT NOT NULL,
+                estimated_cost REAL NOT NULL,
+                schema_fingerprint TEXT NOT NULL,
+                requested_by TEXT,
+                requested_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            )
+        `)
+        console.log("✅ data_acquisition_requests table ready.")
 
         // --- PROTOCOL ENGINE TABLES ---
 
