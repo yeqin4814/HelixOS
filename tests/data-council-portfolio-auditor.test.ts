@@ -18,7 +18,7 @@ test.describe('Portfolio Auditor queue', () => {
         });
 
         await context.clearCookies();
-        await page.goto('/data-council');
+        await page.goto('/data-strategy');
         await page.evaluate(() => {
             localStorage.setItem('helix_demo_role', 'management_user');
             localStorage.setItem('helix_session_unlocked', 'true');
@@ -26,7 +26,7 @@ test.describe('Portfolio Auditor queue', () => {
         await page.reload();
         await page.waitForLoadState('domcontentloaded');
 
-        await page.goto('/data-council?tool=portfolio');
+        await page.goto('/data-strategy?tool=portfolio');
         await page.waitForLoadState('domcontentloaded');
 
         // Baseline reset: if a prior run persisted a decision on the selected

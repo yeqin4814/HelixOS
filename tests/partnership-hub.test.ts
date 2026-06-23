@@ -25,7 +25,7 @@ test.describe('Data Strategy Launcher', () => {
             localStorage.setItem('HELIX_DISABLE_HEARTBEAT', 'true');
         });
         await context.clearCookies();
-        await page.goto('/data-council');
+        await page.goto('/data-strategy');
 
         await page.evaluate(() => {
             localStorage.clear();
@@ -52,7 +52,7 @@ test.describe('Data Strategy Launcher', () => {
 
         // 2. Open the Board tool via URL-backed state (?tool=board)
         console.log("[TEST] Opening Board tool...");
-        await page.goto('/data-council?tool=board');
+        await page.goto('/data-strategy?tool=board');
         await page.waitForLoadState('networkidle');
 
         // 3. Verify the vendor leaderboard mounts

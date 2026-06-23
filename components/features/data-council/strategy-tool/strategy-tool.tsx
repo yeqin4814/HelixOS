@@ -4,7 +4,6 @@ import React, { useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import type { StrategyNeed, StrategyPhase, StrategyToolState, ExecutionArtifact } from './types'
 import { PhaseHeader } from './shared/phase-header'
-import { NeedBreadcrumb } from './shared/need-breadcrumb'
 import { SensePhase } from './phases/sense-phase'
 import { DecidePhase } from './phases/decide-phase'
 import { ActionPhase } from './phases/action-phase'
@@ -16,11 +15,10 @@ import { ActionPhase } from './phases/action-phase'
  * State Management:
  * - URL-backed: ?tool=strategy&phase=sense|decide|action&need=<ta>:<usecase>
  * - React state: selectedNeed, recommendation, auditContext, decision
- * 
+ *
  * Navigation:
  * - Previous/Next buttons with enabled/disabled logic
  * - URL params drive tab changes
- * - Breadcrumb shows current need context
  */
 export function StrategyTool() {
   const router = useRouter()
@@ -90,12 +88,7 @@ export function StrategyTool() {
     phase === 'action' // ACTION phase can be revisited
 
   return (
-    <div className="flex h-screen flex-col bg-background">
-      {/* Breadcrumb */}
-      <div className="border-b border-border bg-muted/30 px-6 py-3">
-        <NeedBreadcrumb need={state.selectedNeed} />
-      </div>
-
+    <div className="flex h-screen flex-col bg-background" data-testid="strategy-tool">
       {/* Phase header with nav buttons */}
       <PhaseHeader
         phase={phase}

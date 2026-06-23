@@ -144,9 +144,9 @@ export function ActionPhase({ state, onExecutionComplete }: ActionPhaseProps) {
   // Slice 4.3: Post-action success confirmation
   if (executionStatus === "success" && successArtifact) {
     return (
-      <div className="flex-1 space-y-6 p-6">
+      <div className="flex-1 space-y-6 p-6" data-testid="action-phase">
         {/* Success banner */}
-        <div className="rounded-lg border border-green-200 bg-green-50 p-6 dark:border-green-900/30 dark:bg-green-900/10">
+        <div className="rounded-lg border border-green-200 bg-green-50 p-6 dark:border-green-900/30 dark:bg-green-900/10" data-testid="success-banner">
           <div className="flex items-start gap-4">
             <CheckCircle className="h-6 w-6 flex-shrink-0 text-green-600 dark:text-green-400" />
             <div>
@@ -161,32 +161,32 @@ export function ActionPhase({ state, onExecutionComplete }: ActionPhaseProps) {
         </div>
 
         {/* Execution details */}
-        <div className="rounded-lg border border-border/40 bg-muted/30 p-6">
+        <div className="rounded-lg border border-border/40 bg-muted/30 p-6" data-testid="artifact-card">
           <h4 className="font-semibold text-foreground">Execution Details</h4>
           <div className="mt-4 space-y-3">
             <div className="flex justify-between border-b border-border/20 pb-2">
               <span className="text-sm text-muted-foreground">Need</span>
-              <span className="text-sm font-medium text-foreground">
+              <span className="text-sm font-medium text-foreground" data-testid="review-need">
                 {selectedNeed.ta} / {selectedNeed.useCase}
               </span>
             </div>
             <div className="flex justify-between border-b border-border/20 pb-2">
-              <span className="text-sm text-muted-foreground">Action</span>
-              <span className="text-sm font-medium text-foreground capitalize">{successArtifact.action}</span>
+              <span className="text-sm text-muted-foreground">Decision</span>
+              <span className="text-sm font-medium text-foreground capitalize" data-testid="review-action">{decision.action}</span>
             </div>
             <div className="flex justify-between border-b border-border/20 pb-2">
               <span className="text-sm text-muted-foreground">Execution ID</span>
-              <span className="text-xs font-mono text-muted-foreground">{successArtifact.id}</span>
+              <span className="text-xs font-mono text-muted-foreground" data-testid="artifact-id">{successArtifact.id}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-sm text-muted-foreground">Timestamp</span>
-              <span className="text-xs text-muted-foreground">{new Date(successArtifact.createdAt).toLocaleString()}</span>
+              <span className="text-xs text-muted-foreground" data-testid="artifact-timestamp">{new Date(successArtifact.createdAt).toLocaleString()}</span>
             </div>
           </div>
         </div>
 
         {/* Next steps */}
-        <div className="rounded-lg border border-border/40 bg-blue-50 p-6 dark:bg-blue-900/10">
+        <div className="rounded-lg border border-border/40 bg-blue-50 p-6 dark:bg-blue-900/10" data-testid="next-steps">
           <div className="flex gap-3">
             <Clock className="h-5 w-5 flex-shrink-0 text-blue-600 dark:text-blue-400 mt-0.5" />
             <div>
@@ -206,7 +206,7 @@ export function ActionPhase({ state, onExecutionComplete }: ActionPhaseProps) {
           <button
             onClick={() => {
               // Reset to start new workflow
-              window.location.href = "/data-council?tool=strategy&phase=sense"
+              window.location.href = "/data-strategy?tool=strategy&phase=sense"
             }}
             className="flex-1 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
           >
@@ -256,7 +256,7 @@ export function ActionPhase({ state, onExecutionComplete }: ActionPhaseProps) {
           </button>
           <button
             onClick={() => {
-              window.location.href = "/data-council?tool=strategy&phase=decide"
+              window.location.href = "/data-strategy?tool=strategy&phase=decide"
             }}
             className="flex-1 rounded-md bg-muted px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-muted/80 transition-colors"
           >

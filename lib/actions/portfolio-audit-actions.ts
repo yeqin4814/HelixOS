@@ -67,7 +67,7 @@ export async function recordAuditDecisionAction(
     action: input.action,
     rationale: input.rationale,
   })
-  revalidatePath("/data-council")
+  revalidatePath("/data-strategy")
   return getAuditQueueAction()
 }
 
@@ -79,6 +79,6 @@ export async function clearAuditDecisionAction(
     throw new Error("Missing request id")
   }
   await clearAuditDecision(requestId)
-  revalidatePath("/data-council")
+  revalidatePath("/data-strategy")
   return getAuditQueueAction()
 }

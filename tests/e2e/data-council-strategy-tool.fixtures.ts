@@ -12,7 +12,7 @@ export async function navigateToStrategyTool(
   page: Page,
   phase: 'sense' | 'decide' | 'action' = 'sense'
 ) {
-  await page.goto(`/data-council?tool=strategy&phase=${phase}`)
+  await page.goto(`/data-strategy?tool=strategy&phase=${phase}`)
   await page.waitForLoadState('networkidle')
 }
 

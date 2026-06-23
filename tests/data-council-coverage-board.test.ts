@@ -20,7 +20,7 @@ test.describe('TA Coverage triage board', () => {
         });
 
         await context.clearCookies();
-        await page.goto('/data-council');
+        await page.goto('/data-strategy');
         await page.evaluate(() => {
             localStorage.setItem('helix_demo_role', 'management_user');
             localStorage.setItem('helix_session_unlocked', 'true');
@@ -28,7 +28,7 @@ test.describe('TA Coverage triage board', () => {
         await page.reload();
         await page.waitForLoadState('domcontentloaded');
 
-        await page.goto('/data-council?tool=coverage');
+        await page.goto('/data-strategy?tool=coverage');
         await page.waitForLoadState('domcontentloaded');
 
         // Baseline reset: coverage shares the strategy disposition ledger, so a
@@ -53,7 +53,7 @@ test.describe('TA Coverage triage board', () => {
         await expect(page.getByRole('button', { name: /Defer to watch · reopen/ })).toBeVisible({ timeout: 20000 });
 
         // Cross-view sync: the same decision shows on the strategy cockpit.
-        await page.goto('/data-council?tool=strategy');
+        await page.goto('/data-strategy?tool=strategy');
         await page.waitForLoadState('domcontentloaded');
         await expect(page.getByRole('button', { name: 'Reopen' }).first()).toBeVisible({ timeout: 20000 });
 

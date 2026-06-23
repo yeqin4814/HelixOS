@@ -49,6 +49,27 @@ export interface ExecutionArtifact {
 // Phase state union
 export type StrategyPhase = "sense" | "decide" | "action"
 
+// Inline workflow rail state machine
+export type RailStep = "summary" | "options" | "execution" | "success"
+
+// Success artifact returned after execution (ACTION phase)
+export interface SuccessArtifact {
+  id: string
+  action: "reuse" | "source" | "defer" | "monitor"
+  message: string
+  timestamp: string
+  metadata?: Record<string, unknown>
+}
+
+// Rail state for inline workflow in SensePhase right rail
+export interface RailState {
+  railStep: RailStep
+  selectedAction?: DispositionRecommendation & { action: "reuse" | "source" | "defer" | "monitor" }
+  isExecutingInline: boolean
+  inlineError?: string
+  inlineSuccessArtifact?: SuccessArtifact
+}
+
 // Context for sharing state across phases
 export interface StrategyToolState {
   currentPhase: StrategyPhase

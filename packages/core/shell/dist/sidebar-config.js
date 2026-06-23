@@ -110,7 +110,7 @@ export const NAVIGATION_ITEMS = [
     },
     {
         name: "Data Council",
-        href: "/data-council",
+        href: "/data-strategy",
         icon: Handshake,
         visibleTo: ["admin"],
         section: "Workspace"

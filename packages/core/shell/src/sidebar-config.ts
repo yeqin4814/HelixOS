@@ -126,7 +126,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     },
     { 
         name: "Data Strategy", 
-        href: "/data-council", 
+        href: "/data-strategy", 
         icon: Handshake, 
         visibleTo: ["admin"], 
         section: "Workspace" 

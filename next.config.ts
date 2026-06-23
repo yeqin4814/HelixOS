@@ -4,12 +4,17 @@ import { getSecurityHeaders } from './lib/security/headers';
 const nextConfig: NextConfig = {
   output: 'standalone',
   headers: async () => getSecurityHeaders(),
-  // Partnership Hub was renamed/relocated to the Data Council workspace.
+  // Partnership Hub was renamed/relocated to the Data Strategy workspace.
   // Permanent (308) redirect preserves old links/bookmarks.
   redirects: async () => [
     {
       source: '/management/partnerships',
-      destination: '/data-council',
+      destination: '/data-strategy',
+      permanent: true,
+    },
+    {
+      source: '/data-council',
+      destination: '/data-strategy',
       permanent: true,
     },
   ],

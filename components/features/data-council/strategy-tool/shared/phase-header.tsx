@@ -11,7 +11,7 @@ interface PhaseHeaderProps {
 }
 
 const PHASE_LABELS = {
-  sense: { title: "SENSE", description: "Which data gaps matter most?" },
+  sense: { title: "Current Data Gaps", description: "" },
   decide: { title: "DECIDE", description: "What should we do about this?" },
   action: { title: "ACTION", description: "Execute the decision" },
 }

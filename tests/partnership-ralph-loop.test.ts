@@ -23,7 +23,7 @@ test.describe('Partnership Hub Ralph Loop', () => {
 
         // 1. Setup Management Persona
         await context.clearCookies();
-        await page.goto('/data-council');
+        await page.goto('/data-strategy');
 
         await page.evaluate(() => {
             localStorage.setItem('helix_demo_role', 'management_user');
@@ -33,7 +33,7 @@ test.describe('Partnership Hub Ralph Loop', () => {
         await page.waitForLoadState('networkidle');
 
         // 2. Open the Board tool (the dashboard is now a ?tool=board preview)
-        await page.goto('/data-council?tool=board');
+        await page.goto('/data-strategy?tool=board');
         await page.waitForLoadState('networkidle');
 
         // 3. Wait for the vendor grid to hydrate, then select a vendor

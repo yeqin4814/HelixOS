@@ -22,7 +22,7 @@ test.describe('Data Strategy Cockpit', () => {
 
         // Management persona unlock.
         await context.clearCookies();
-        await page.goto('/data-council');
+        await page.goto('/data-strategy');
         await page.evaluate(() => {
             localStorage.setItem('helix_demo_role', 'management_user');
             localStorage.setItem('helix_session_unlocked', 'true');
@@ -31,7 +31,7 @@ test.describe('Data Strategy Cockpit', () => {
         await page.waitForLoadState('domcontentloaded');
 
         // Open the Strategy cockpit and wait for the live board to hydrate.
-        await page.goto('/data-council?tool=strategy');
+        await page.goto('/data-strategy?tool=strategy');
         await page.waitForLoadState('domcontentloaded');
 
         // Baseline reset: if a previous run left a persisted decision on the

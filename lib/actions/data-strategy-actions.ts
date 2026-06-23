@@ -78,7 +78,7 @@ export async function recordStrategyDispositionAction(
     action: input.action,
     rationale: input.rationale,
   })
-  revalidatePath("/data-council")
+  revalidatePath("/data-strategy")
   return getDataStrategyBoardAction()
 }
 
@@ -90,6 +90,6 @@ export async function clearStrategyDispositionAction(
     throw new Error("Missing need key")
   }
   await clearStrategyDisposition(needKey)
-  revalidatePath("/data-council")
+  revalidatePath("/data-strategy")
   return getDataStrategyBoardAction()
 }

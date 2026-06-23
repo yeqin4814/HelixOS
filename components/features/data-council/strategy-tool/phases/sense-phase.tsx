@@ -44,6 +44,7 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
   const [loading, setLoading] = useState(true)
   const [heatmapCollapsed, setHeatmapCollapsed] = useState(false)
   const [selectedTa, setSelectedTa] = useState<string | null>(state.selectedNeed?.ta ?? null)
+  const [selectedPharmFunction, setSelectedPharmFunction] = useState<PharmFunction | null>(null)
 
   useEffect(() => {
     const load = async () => {
@@ -65,12 +66,31 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
   // Extract unique TAs from heatmap for sidebar
   const tas = heatmap ? Array.from(new Set(heatmap.cells.flat().map((c) => c.ta))).sort() : []
 
-  // Filter gaps by selected TA
+  // Filter gaps by selected TA and/or PharmFunction
   const filteredGaps = board
-    ? selectedTa
-      ? board.gaps.filter((g) => g.ta === selectedTa)
-      : board.gaps
+    ? board.gaps.filter((g) => {
+        // Filter by TA if selected
+        if (selectedTa && g.ta !== selectedTa) return false
+        // For now, PharmFunction filtering is for UI state tracking only
+        // (actual filtering would need mapping between gap.useCase and cell.needs)
+        return true
+      })
     : []
+
+  // Coverage score styling helper
+  const getCellColorClass = (score: number): string => {
+    if (score >= 0.75) return "bg-emerald-500 dark:bg-emerald-600"
+    if (score >= 0.5) return "bg-yellow-500 dark:bg-yellow-600"
+    if (score >= 0.25) return "bg-orange-500 dark:bg-orange-600"
+    return "bg-rose-500 dark:bg-rose-600"
+  }
+
+  const getCellTextColor = (score: number): string => {
+    if (score >= 0.75) return "text-emerald-900 dark:text-emerald-100"
+    if (score >= 0.5) return "text-yellow-900 dark:text-yellow-100"
+    if (score >= 0.25) return "text-orange-900 dark:text-orange-100"
+    return "text-rose-900 dark:text-rose-100"
+  }
 
   // Tier badge styling
   const tierBgClass = {
@@ -81,11 +101,11 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
   }
 
   return (
-    <div className="flex flex-1 flex-col lg:flex-row gap-4 p-4 lg:p-6">
+    <div className="flex flex-1 flex-col lg:flex-row gap-4 p-4 lg:p-6" data-testid="sense-phase">
       {/* Left sidebar: Heatmap (collapsible, stacks on mobile) */}
       <div className={`transition-all duration-200 lg:border-r border-border lg:pr-4 ${
         heatmapCollapsed ? "w-full lg:w-16" : "w-full lg:w-80"
-      }`}>
+      }`} data-testid="heatmap-sidebar">
         <div className="flex items-center justify-between mb-4">
           <h3 className={`text-sm font-semibold text-muted-foreground ${
             heatmapCollapsed ? "hidden lg:inline" : ""
@@ -106,36 +126,89 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
         </div>
 
         {!heatmapCollapsed && (
-          <div className="space-y-2">
+          <div className="space-y-3">
             {loading ? (
               <div className="text-xs text-muted-foreground">Loading...</div>
+            ) : !heatmap || heatmap.cells.length === 0 ? (
+              <div className="text-xs text-muted-foreground">No heatmap data</div>
             ) : (
-              <div className="grid grid-cols-2 lg:grid-cols-1 gap-1 lg:space-y-1">
-                {tas.map((ta) => (
-                  <button
-                    key={ta}
-                    onClick={() => setSelectedTa(selectedTa === ta ? null : ta)}
-                    className={`w-full text-left px-3 py-2 rounded text-xs font-medium transition-colors ${
-                      selectedTa === ta
-                        ? "bg-primary text-primary-foreground"
-                        : "hover:bg-muted text-foreground"
-                    }`}
-                  >
-                    {ta.charAt(0).toUpperCase() + ta.slice(1)}
-                  </button>
-                ))}
-              </div>
+              <>
+                {/* Column headers (PharmFunctions) */}
+                <div className="grid gap-1" style={{ gridTemplateColumns: `60px repeat(${PHARM_FUNCTIONS.length}, 1fr)` }}>
+                  <div></div>
+                  {PHARM_FUNCTIONS.map((pf) => (
+                    <div key={pf.id} className="text-xs font-semibold text-center truncate text-muted-foreground px-1" title={pf.label}>
+                      {pf.label.split(" ")[0]}
+                    </div>
+                  ))}
+
+                  {/* Row headers (TAs) + cells */}
+                  {heatmap.cells.map((row, taIdx) => (
+                    <React.Fragment key={taIdx}>
+                      <div className="text-xs font-semibold text-right truncate text-muted-foreground pr-2" title={row[0]?.ta || ""}>
+                        {row[0]?.ta.substring(0, 3).toUpperCase()}
+                      </div>
+                      {row.map((cell) => {
+                        const cellId = `${cell.ta}:${cell.pharmFunction}`
+                        const isSelected = selectedTa === cell.ta && selectedPharmFunction === cell.pharmFunction
+                        return (
+                          <button
+                            key={cellId}
+                            onClick={() => {
+                              setSelectedTa(selectedTa === cell.ta ? null : cell.ta)
+                              setSelectedPharmFunction(isSelected ? null : cell.pharmFunction)
+                            }}
+                            className={`relative h-12 rounded border-2 transition-all ${
+                              isSelected
+                                ? "border-primary ring-2 ring-primary ring-offset-1"
+                                : "border-border/20 hover:border-border/50"
+                            }`}
+                            data-testid={`heatmap-cell-${cellId}`}
+                            title={`${cell.ta} × ${cell.pharmFunction}\n${(cell.coverageScore * 100).toFixed(0)}% covered\n${cell.needs.length} needs`}
+                          >
+                            <div className={`absolute inset-1 rounded ${getCellColorClass(cell.coverageScore)}`} />
+                            <div className={`relative flex items-center justify-center h-full font-bold text-xs ${getCellTextColor(cell.coverageScore)}`}>
+                              {(cell.coverageScore * 100).toFixed(0)}%
+                            </div>
+                          </button>
+                        )
+                      })}
+                    </React.Fragment>
+                  ))}
+                </div>
+
+                {/* Legend */}
+                <div className="mt-4 pt-3 border-t border-border/30 space-y-1 text-xs">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded bg-emerald-500" />
+                    <span className="text-muted-foreground">75%+ Covered</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded bg-yellow-500" />
+                    <span className="text-muted-foreground">50–75%</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded bg-orange-500" />
+                    <span className="text-muted-foreground">25–50%</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded bg-rose-500" />
+                    <span className="text-muted-foreground">&lt;25%</span>
+                  </div>
+                </div>
+              </>
             )}
           </div>
         )}
       </div>
 
       {/* Main: Ranked gaps list (flex-1 on mobile, can scroll) */}
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0" data-testid="gaps-list-section">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-sm font-semibold text-muted-foreground">
             Ranked Unmet Needs
             {selectedTa && ` — ${selectedTa.charAt(0).toUpperCase() + selectedTa.slice(1)}`}
+            {selectedPharmFunction && ` (${PHARM_FUNCTIONS.find((pf) => pf.id === selectedPharmFunction)?.label})`}
           </h3>
           {board && (
             <span className="text-xs text-muted-foreground">
@@ -144,7 +217,7 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
           )}
         </div>
 
-        <div className="space-y-2 max-h-96 overflow-y-auto pr-2">
+        <div className="space-y-2 max-h-96 overflow-y-auto pr-2" data-testid="gaps-list">
           {loading ? (
             <div className="text-xs text-muted-foreground">Loading gaps...</div>
           ) : filteredGaps.length === 0 ? (
@@ -175,10 +248,14 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
                       ? "border-primary bg-primary/10 dark:bg-primary/20"
                       : "border-border/40 hover:border-border/80 hover:bg-muted/50"
                   }`}
+                  data-testid="gap-item"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
-                      <div className="font-medium text-sm text-foreground truncate">
+                      <div className="font-medium text-sm text-foreground truncate" data-testid="gap-ta">
+                        {gap.ta}
+                      </div>
+                      <div className="font-medium text-sm text-foreground truncate" data-testid="gap-use-case">
                         {gap.useCase}
                       </div>
                       <div className="text-xs text-muted-foreground mt-1">
@@ -188,7 +265,7 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
                     <div className={`px-2 py-1 rounded text-xs font-medium whitespace-nowrap ${
                       tierBgClass[gap.band.toLowerCase() as keyof typeof tierBgClass] ||
                       tierBgClass.low
-                    }`}>
+                    }`} data-testid="tier-badge">
                       {gap.band}
                     </div>
                   </div>
@@ -199,51 +276,98 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
         </div>
       </div>
 
-      {/* Right sidebar: Need detail (hidden on mobile, visible on lg+) */}
-      {state.selectedNeed && (
-        <div className="hidden lg:block w-full lg:w-80 border-l border-border pl-4">
-          <h3 className="text-sm font-semibold text-muted-foreground mb-4">
-            Need Details
-          </h3>
-          <div className="space-y-4 rounded-lg border border-border/40 bg-muted/20 p-4">
-            <div>
-              <div className="text-xs text-muted-foreground">TA</div>
-              <div className="font-medium text-foreground mt-1">
-                {state.selectedNeed.ta.charAt(0).toUpperCase() + state.selectedNeed.ta.slice(1)}
+      {/* Right sidebar: Need detail or filtered summary (hidden on mobile, visible on lg+) */}
+      <div className="hidden lg:block w-full lg:w-80 border-l border-border pl-4" data-testid="need-detail-pane">
+        {state.selectedNeed ? (
+          <>
+            <h3 className="text-sm font-semibold text-muted-foreground mb-4">
+              Need Details
+            </h3>
+            <div className="space-y-4 rounded-lg border border-border/40 bg-muted/20 p-4">
+              <div>
+                <div className="text-xs text-muted-foreground">TA</div>
+                <div className="font-medium text-foreground mt-1" data-testid="detail-ta">
+                  {state.selectedNeed.ta.charAt(0).toUpperCase() + state.selectedNeed.ta.slice(1)}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-muted-foreground">Use Case</div>
+                <div className="font-medium text-foreground mt-1" data-testid="detail-use-case">
+                  {state.selectedNeed.useCase}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-muted-foreground">Tier</div>
+                <div className="mt-1">
+                  <span className={`inline-block px-2 py-1 rounded text-xs font-medium ${
+                    tierBgClass[state.selectedNeed.band.toLowerCase() as keyof typeof tierBgClass] ||
+                    tierBgClass.low
+                  }`}>
+                    {state.selectedNeed.band}
+                  </span>
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-muted-foreground">FFP Coverage</div>
+                <div className="font-medium text-foreground mt-1">
+                  {(state.selectedNeed.ffpRaw * 100).toFixed(1)}%
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-muted-foreground">Demand Score</div>
+                <div className="font-medium text-foreground mt-1">
+                  {(state.selectedNeed.demandScore * 100).toFixed(1)}%
+                </div>
               </div>
             </div>
-            <div>
-              <div className="text-xs text-muted-foreground">Use Case</div>
-              <div className="font-medium text-foreground mt-1">
-                {state.selectedNeed.useCase}
+          </>
+        ) : selectedTa ? (
+          <>
+            <h3 className="text-sm font-semibold text-muted-foreground mb-4">
+              Filtered Results
+            </h3>
+            <div className="space-y-3 rounded-lg border border-border/40 bg-muted/20 p-4">
+              <div>
+                <div className="text-xs text-muted-foreground">Therapeutic Area</div>
+                <div className="font-medium text-foreground mt-1 capitalize">
+                  {selectedTa.replace(/-/g, " ")}
+                </div>
               </div>
-            </div>
-            <div>
-              <div className="text-xs text-muted-foreground">Tier</div>
-              <div className="mt-1">
-                <span className={`inline-block px-2 py-1 rounded text-xs font-medium ${
-                  tierBgClass[state.selectedNeed.band.toLowerCase() as keyof typeof tierBgClass] ||
-                  tierBgClass.low
-                }`}>
-                  {state.selectedNeed.band}
-                </span>
+              {selectedPharmFunction && (
+                <div>
+                  <div className="text-xs text-muted-foreground">Pharma Function</div>
+                  <div className="font-medium text-foreground mt-1">
+                    {PHARM_FUNCTIONS.find((pf) => pf.id === selectedPharmFunction)?.label}
+                  </div>
+                </div>
+              )}
+              <div>
+                <div className="text-xs text-muted-foreground">Matching Gaps</div>
+                <div className="text-lg font-bold text-foreground mt-1">
+                  {filteredGaps.length}
+                </div>
               </div>
+              {filteredGaps.length > 0 && (
+                <div className="pt-2 border-t border-border/20">
+                  <div className="text-xs text-muted-foreground mb-2">Top Gaps</div>
+                  <div className="space-y-1 max-h-40 overflow-y-auto">
+                    {filteredGaps.slice(0, 5).map((gap) => (
+                      <div key={`${gap.ta}:${gap.useCase}`} className="text-xs text-foreground/70 truncate">
+                        {gap.useCase.replace(/-/g, " ")}
+                      </div>
+                    ))}
+                    {filteredGaps.length > 5 && (
+                      <div className="text-xs text-muted-foreground italic">
+                        +{filteredGaps.length - 5} more
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
-            <div>
-              <div className="text-xs text-muted-foreground">FFP Coverage</div>
-              <div className="font-medium text-foreground mt-1">
-                {(state.selectedNeed.ffpRaw * 100).toFixed(1)}%
-              </div>
-            </div>
-            <div>
-              <div className="text-xs text-muted-foreground">Demand Score</div>
-              <div className="font-medium text-foreground mt-1">
-                {(state.selectedNeed.demandScore * 100).toFixed(1)}%
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+          </>
+        ) : null}
+      </div>
     </div>
   )
 }

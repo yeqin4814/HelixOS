@@ -59,7 +59,7 @@ import { StrategyTool } from "@/components/features/data-council/strategy-tool"
 /**
  * Data Council tool previews (Alliance family).
  *
- * Extracted from `app/data-council/page.tsx` so the launcher route stays a pure
+ * Extracted from `app/data-strategy/page.tsx` so the launcher route stays a pure
  * launcher shell (SRP). These are the store-bound partnership-dashboard
  * composition units surfaced behind `?tool=`; they share the Zustand selection
  * store so navigating between tools preserves vendor/pipeline state.

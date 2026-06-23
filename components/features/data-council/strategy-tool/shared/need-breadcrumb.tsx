@@ -8,13 +8,7 @@ interface NeedBreadcrumbProps {
 
 export function NeedBreadcrumb({ need }: NeedBreadcrumbProps) {
   if (!need) {
-    return (
-      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        <span>Data Council</span>
-        <ChevronRight className="h-4 w-4" />
-        <span>Strategy</span>
-      </div>
-    )
+    return null
   }
 
   return (

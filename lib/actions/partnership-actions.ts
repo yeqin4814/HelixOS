@@ -16,7 +16,7 @@ export async function initiatePartnershipAction(
     try {
         const result = await useCase.execute({ vendorId, vendorName, actionType });
 
-        revalidatePath('/data-council');
+        revalidatePath('/data-strategy');
         return result;
     } catch (e) {
         console.error("Partnership action failed:", e);

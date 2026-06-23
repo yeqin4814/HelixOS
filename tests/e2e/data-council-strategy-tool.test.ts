@@ -8,7 +8,7 @@ import { test, expect, Page, BrowserContext } from '@playwright/test'
  */
 
 // Test data fixtures
-const STRATEGY_TOOL_URL = '/data-council?tool=strategy'
+const STRATEGY_TOOL_URL = '/data-strategy?tool=strategy'
 const TEST_TA = 'Cardiology'
 const TEST_USE_CASE = 'Heart Failure Management'
 
