@@ -1,57 +1,25 @@
 import React from "react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
 
 interface PhaseHeaderProps {
   phase: "sense" | "decide" | "action"
-  phaseNumber: 1 | 2 | 3
-  onPrevious?: () => void
-  onNext?: () => void
-  canPrevious?: boolean
-  canNext?: boolean
 }
 
 const PHASE_LABELS = {
-  sense: { title: "Current Data Gaps", description: "" },
-  decide: { title: "DECIDE", description: "What should we do about this?" },
-  action: { title: "ACTION", description: "Execute the decision" },
+  sense: { description: "" },
+  decide: { description: "" },
+  action: { description: "" },
 }
 
-export function PhaseHeader({
-  phase,
-  phaseNumber,
-  onPrevious,
-  onNext,
-  canPrevious = true,
-  canNext = true,
-}: PhaseHeaderProps) {
+export function PhaseHeader({ phase }: PhaseHeaderProps) {
   const label = PHASE_LABELS[phase]
 
   return (
     <div className="bg-background px-6 py-4">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-muted-foreground">{label.description}</p>
-        </div>
-
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={onPrevious}
-            disabled={!canPrevious}
-            className="rounded-md border border-border bg-muted/40 p-2 text-muted-foreground disabled:opacity-30"
-            title="Previous phase"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={onNext}
-            disabled={!canNext}
-            className="rounded-md border border-border bg-muted/40 p-2 text-muted-foreground disabled:opacity-30"
-            title="Next phase"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
+          {label.description && (
+            <p className="text-sm text-muted-foreground">{label.description}</p>
+          )}
         </div>
       </div>
     </div>

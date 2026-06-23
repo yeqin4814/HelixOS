@@ -10,15 +10,16 @@ import { ActionPhase } from './phases/action-phase'
 
 /**
  * Unified Data Council Strategy Tool
- * Three sequential phases: SENSE → DECIDE → ACTION
+ * Primary phase: SENSE with inline workflow rail for actions
  * 
  * State Management:
  * - URL-backed: ?tool=strategy&phase=sense|decide|action&need=<ta>:<usecase>
  * - React state: selectedNeed, recommendation, auditContext, decision
  *
  * Navigation:
- * - Previous/Next buttons with enabled/disabled logic
- * - URL params drive tab changes
+ * - Inline workflow rail handles action progression (discover → recommend → execute)
+ * - Multi-phase navigation removed (redundant with inline workflow)
+ * - SENSE phase is the primary UI surface
  */
 export function StrategyTool() {
   const router = useRouter()
@@ -71,33 +72,10 @@ export function StrategyTool() {
     setState((prev) => ({ ...prev, executionArtifact: artifact }))
   }
 
-  const handlePrevious = () => {
-    if (phase === 'decide') updatePhase('sense')
-    else if (phase === 'action') updatePhase('decide')
-  }
-
-  const handleNext = () => {
-    if (phase === 'sense') updatePhase('decide')
-    else if (phase === 'decide') updatePhase('action')
-  }
-
-  const canPrevious = phase !== 'sense'
-  const canNext = 
-    (phase === 'sense' && state.selectedNeed !== null) ||
-    (phase === 'decide' && state.decision !== null) ||
-    phase === 'action' // ACTION phase can be revisited
-
   return (
     <div className="flex h-screen flex-col bg-background" data-testid="strategy-tool">
-      {/* Phase header with nav buttons */}
-      <PhaseHeader
-        phase={phase}
-        phaseNumber={phase === 'sense' ? 1 : phase === 'decide' ? 2 : 3}
-        onPrevious={handlePrevious}
-        onNext={handleNext}
-        canPrevious={canPrevious}
-        canNext={canNext}
-      />
+      {/* Phase header */}
+      <PhaseHeader phase={phase} />
 
       {/* Phase content */}
       {phase === 'sense' && (
