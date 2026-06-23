@@ -1,11 +1,31 @@
-"use client"
-
 import React, { useEffect, useState } from "react"
 import { ChevronDown } from "lucide-react"
-import type { StrategyNeed, StrategyToolState } from "../types"
+import type { StrategyNeed, StrategyToolState, StrategyBand } from "../types"
 import { getCoverageBoardAction } from "@/lib/actions/ta-coverage-actions"
 import { buildDemandHeatmap, PHARM_FUNCTIONS, type PharmFunction, type DemandHeatmap } from "@/lib/domain/partnerships/demand-heatmap"
 import type { CoverageBoard } from "@/lib/domain/partnerships/coverage-board"
+import type { PortfolioTier, UnmetNeedBand } from "@/lib/domain/partnerships/unmet-need-index"
+
+// Map PortfolioTier (T1/T2/T3) to StrategyNeed tier format
+function mapTierToNeedTier(tier: PortfolioTier): "critical" | "high" | "medium" | "low" {
+  const tierMap: Record<PortfolioTier, "critical" | "high" | "medium" | "low"> = {
+    T1: "critical",
+    T2: "high",
+    T3: "medium",
+  }
+  return tierMap[tier]
+}
+
+// Map domain UnmetNeedBand to StrategyBand
+function mapBandToStrategyBand(band: UnmetNeedBand): StrategyBand {
+  const bandMap: Record<UnmetNeedBand, StrategyBand> = {
+    "CRITICAL GAP": "critical",
+    "TEMPORAL GAP": "high",
+    "OPTIMIZE": "medium",
+    "WATCHLIST": "low",
+  }
+  return bandMap[band]
+}
 
 interface SensePhaseProps {
   state: StrategyToolState
@@ -143,10 +163,10 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
                     onNeedSelected({
                       ta: gap.ta,
                       useCase: gap.useCase,
-                      tier: gap.tier,
+                      tier: mapTierToNeedTier(gap.tier),
                       ffpRaw: gap.ffpRaw,
                       demandScore: gap.demandScore,
-                      band: gap.band,
+                      band: mapBandToStrategyBand(gap.band),
                       existingAssets: undefined,
                     })
                   }

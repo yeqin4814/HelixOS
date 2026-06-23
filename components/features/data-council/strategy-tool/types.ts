@@ -3,17 +3,17 @@
  * SENSE → DECIDE → ACTION flow
  */
 
-// From coverage board (existing)
-export type UnmetNeedBand = "critical" | "high" | "medium" | "low"
+// Strategy band for UI (separate from domain UnmetNeedBand to avoid collision)
+export type StrategyBand = "critical" | "high" | "medium" | "low"
 
-// Core need object (mirrors coverage board output)
+// Core need object (mirrors coverage board output, but uses UI tier formats)
 export interface StrategyNeed {
   ta: string
   useCase: string
-  tier: "critical" | "high" | "medium" | "low"
+  tier: "critical" | "high" | "medium" | "low" // Maps from PortfolioTier
   ffpRaw: number // 0-1
   demandScore: number // 0-1
-  band: UnmetNeedBand
+  band: StrategyBand // Maps from domain UnmetNeedBand
   existingAssets?: string[] // asset IDs from portfolio
 }
 
