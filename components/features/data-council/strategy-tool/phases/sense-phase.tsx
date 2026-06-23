@@ -61,20 +61,20 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
   }
 
   return (
-    <div className="flex flex-1 gap-4 p-6">
-      {/* Left sidebar: Heatmap (collapsible) */}
-      <div className={`transition-all duration-200 border-r border-border pr-4 ${
-        heatmapCollapsed ? "w-16" : "w-80"
+    <div className="flex flex-1 flex-col lg:flex-row gap-4 p-4 lg:p-6">
+      {/* Left sidebar: Heatmap (collapsible, stacks on mobile) */}
+      <div className={`transition-all duration-200 lg:border-r border-border lg:pr-4 ${
+        heatmapCollapsed ? "w-full lg:w-16" : "w-full lg:w-80"
       }`}>
         <div className="flex items-center justify-between mb-4">
           <h3 className={`text-sm font-semibold text-muted-foreground ${
-            heatmapCollapsed ? "hidden" : ""
+            heatmapCollapsed ? "hidden lg:inline" : ""
           }`}>
             Demand Heatmap
           </h3>
           <button
             onClick={() => setHeatmapCollapsed(!heatmapCollapsed)}
-            className="p-1 hover:bg-muted rounded"
+            className="p-1 hover:bg-muted rounded lg:block"
             title={heatmapCollapsed ? "Expand" : "Collapse"}
           >
             <ChevronDown
@@ -90,7 +90,7 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
             {loading ? (
               <div className="text-xs text-muted-foreground">Loading...</div>
             ) : (
-              <div className="space-y-1">
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-1 lg:space-y-1">
                 {tas.map((ta) => (
                   <button
                     key={ta}
@@ -110,8 +110,8 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
         )}
       </div>
 
-      {/* Main: Ranked gaps list */}
-      <div className="flex-1">
+      {/* Main: Ranked gaps list (flex-1 on mobile, can scroll) */}
+      <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-sm font-semibold text-muted-foreground">
             Ranked Unmet Needs
@@ -124,7 +124,7 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
           )}
         </div>
 
-        <div className="space-y-2 max-h-96 overflow-y-auto">
+        <div className="space-y-2 max-h-96 overflow-y-auto pr-2">
           {loading ? (
             <div className="text-xs text-muted-foreground">Loading gaps...</div>
           ) : filteredGaps.length === 0 ? (
@@ -179,9 +179,9 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
         </div>
       </div>
 
-      {/* Right sidebar: Need detail */}
+      {/* Right sidebar: Need detail (hidden on mobile, visible on lg+) */}
       {state.selectedNeed && (
-        <div className="w-80 border-l border-border pl-4">
+        <div className="hidden lg:block w-full lg:w-80 border-l border-border pl-4">
           <h3 className="text-sm font-semibold text-muted-foreground mb-4">
             Need Details
           </h3>
