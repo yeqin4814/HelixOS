@@ -1,5 +1,11 @@
-import React from "react"
+"use client"
+
+import React, { useEffect, useState } from "react"
+import { ChevronDown } from "lucide-react"
 import type { StrategyNeed, StrategyToolState } from "../types"
+import { getCoverageBoardAction } from "@/lib/actions/ta-coverage-actions"
+import { buildDemandHeatmap, PHARM_FUNCTIONS, type PharmFunction, type DemandHeatmap } from "@/lib/domain/partnerships/demand-heatmap"
+import type { CoverageBoard } from "@/lib/domain/partnerships/coverage-board"
 
 interface SensePhaseProps {
   state: StrategyToolState
@@ -8,60 +14,211 @@ interface SensePhaseProps {
 
 /**
  * SENSE Phase: Discovery and ranking of unmet needs
- * - Heatmap grid (left sidebar)
- * - Ranked gaps list (main area)
+ * - Heatmap grid (left sidebar, collapsible)
+ * - Ranked gaps list (main area, filtered by selected TA)
  * - Need detail pane (right sidebar)
  */
 export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
+  const [heatmap, setHeatmap] = useState<DemandHeatmap | null>(null)
+  const [board, setBoard] = useState<CoverageBoard | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [heatmapCollapsed, setHeatmapCollapsed] = useState(false)
+  const [selectedTa, setSelectedTa] = useState<string | null>(state.selectedNeed?.ta ?? null)
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        setLoading(true)
+        const [newHeatmap, newBoard] = await Promise.all([
+          Promise.resolve(buildDemandHeatmap()),
+          getCoverageBoardAction(),
+        ])
+        setHeatmap(newHeatmap)
+        setBoard(newBoard)
+      } finally {
+        setLoading(false)
+      }
+    }
+    load()
+  }, [])
+
+  // Extract unique TAs from heatmap for sidebar
+  const tas = heatmap ? Array.from(new Set(heatmap.cells.flat().map((c) => c.ta))).sort() : []
+
+  // Filter gaps by selected TA
+  const filteredGaps = board
+    ? selectedTa
+      ? board.gaps.filter((g) => g.ta === selectedTa)
+      : board.gaps
+    : []
+
+  // Tier badge styling
+  const tierBgClass = {
+    critical: "bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-100",
+    high: "bg-orange-100 dark:bg-orange-950 text-orange-900 dark:text-orange-100",
+    medium: "bg-yellow-100 dark:bg-yellow-950 text-yellow-900 dark:text-yellow-100",
+    low: "bg-green-100 dark:bg-green-950 text-green-900 dark:text-green-100",
+  }
+
   return (
     <div className="flex flex-1 gap-4 p-6">
-      {/* Left sidebar: Heatmap */}
-      <div className="w-80 border-r border-border pr-4">
-        <h3 className="text-sm font-semibold text-muted-foreground">
-          Demand Heatmap
-        </h3>
-        <div className="mt-4 space-y-2 rounded-lg border border-border/40 bg-muted/20 p-4">
-          <div className="text-xs text-muted-foreground">
-            [Heatmap grid coming in Phase 2]
-          </div>
+      {/* Left sidebar: Heatmap (collapsible) */}
+      <div className={`transition-all duration-200 border-r border-border pr-4 ${
+        heatmapCollapsed ? "w-16" : "w-80"
+      }`}>
+        <div className="flex items-center justify-between mb-4">
+          <h3 className={`text-sm font-semibold text-muted-foreground ${
+            heatmapCollapsed ? "hidden" : ""
+          }`}>
+            Demand Heatmap
+          </h3>
+          <button
+            onClick={() => setHeatmapCollapsed(!heatmapCollapsed)}
+            className="p-1 hover:bg-muted rounded"
+            title={heatmapCollapsed ? "Expand" : "Collapse"}
+          >
+            <ChevronDown
+              className={`w-4 h-4 transition-transform ${
+                heatmapCollapsed ? "-rotate-90" : ""
+              }`}
+            />
+          </button>
         </div>
+
+        {!heatmapCollapsed && (
+          <div className="space-y-2">
+            {loading ? (
+              <div className="text-xs text-muted-foreground">Loading...</div>
+            ) : (
+              <div className="space-y-1">
+                {tas.map((ta) => (
+                  <button
+                    key={ta}
+                    onClick={() => setSelectedTa(selectedTa === ta ? null : ta)}
+                    className={`w-full text-left px-3 py-2 rounded text-xs font-medium transition-colors ${
+                      selectedTa === ta
+                        ? "bg-primary text-primary-foreground"
+                        : "hover:bg-muted text-foreground"
+                    }`}
+                  >
+                    {ta.charAt(0).toUpperCase() + ta.slice(1)}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Main: Ranked gaps */}
+      {/* Main: Ranked gaps list */}
       <div className="flex-1">
-        <h3 className="text-sm font-semibold text-muted-foreground">
-          Ranked Unmet Needs
-        </h3>
-        <div className="mt-4 space-y-2 rounded-lg border border-border/40 bg-muted/20 p-4">
-          <div className="text-xs text-muted-foreground">
-            [Coverage board list coming in Phase 2]
-          </div>
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-sm font-semibold text-muted-foreground">
+            Ranked Unmet Needs
+            {selectedTa && ` — ${selectedTa.charAt(0).toUpperCase() + selectedTa.slice(1)}`}
+          </h3>
+          {board && (
+            <span className="text-xs text-muted-foreground">
+              {filteredGaps.length} gaps
+            </span>
+          )}
+        </div>
+
+        <div className="space-y-2 max-h-96 overflow-y-auto">
+          {loading ? (
+            <div className="text-xs text-muted-foreground">Loading gaps...</div>
+          ) : filteredGaps.length === 0 ? (
+            <div className="text-xs text-muted-foreground">No gaps for selected TA</div>
+          ) : (
+            filteredGaps.map((gap) => {
+              const needKey = `${gap.ta}:${gap.useCase}`
+              const isSelected = state.selectedNeed && 
+                state.selectedNeed.ta === gap.ta && 
+                state.selectedNeed.useCase === gap.useCase
+
+              return (
+                <button
+                  key={needKey}
+                  onClick={() =>
+                    onNeedSelected({
+                      ta: gap.ta,
+                      useCase: gap.useCase,
+                      tier: gap.tier,
+                      ffpRaw: gap.ffpRaw,
+                      demandScore: gap.demandScore,
+                      band: gap.band,
+                      existingAssets: undefined,
+                    })
+                  }
+                  className={`w-full text-left p-3 rounded-lg border transition-colors ${
+                    isSelected
+                      ? "border-primary bg-primary/10 dark:bg-primary/20"
+                      : "border-border/40 hover:border-border/80 hover:bg-muted/50"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="font-medium text-sm text-foreground truncate">
+                        {gap.useCase}
+                      </div>
+                      <div className="text-xs text-muted-foreground mt-1">
+                        FFP: {(gap.ffpRaw * 100).toFixed(0)}% • Demand: {(gap.demandScore * 100).toFixed(0)}%
+                      </div>
+                    </div>
+                    <div className={`px-2 py-1 rounded text-xs font-medium whitespace-nowrap ${
+                      tierBgClass[gap.band.toLowerCase() as keyof typeof tierBgClass] ||
+                      tierBgClass.low
+                    }`}>
+                      {gap.band}
+                    </div>
+                  </div>
+                </button>
+              )
+            })
+          )}
         </div>
       </div>
 
       {/* Right sidebar: Need detail */}
       {state.selectedNeed && (
         <div className="w-80 border-l border-border pl-4">
-          <h3 className="text-sm font-semibold text-muted-foreground">
+          <h3 className="text-sm font-semibold text-muted-foreground mb-4">
             Need Details
           </h3>
-          <div className="mt-4 space-y-3 rounded-lg border border-border/40 bg-muted/20 p-4">
+          <div className="space-y-4 rounded-lg border border-border/40 bg-muted/20 p-4">
             <div>
               <div className="text-xs text-muted-foreground">TA</div>
-              <div className="font-medium text-foreground">
-                {state.selectedNeed.ta}
+              <div className="font-medium text-foreground mt-1">
+                {state.selectedNeed.ta.charAt(0).toUpperCase() + state.selectedNeed.ta.slice(1)}
               </div>
             </div>
             <div>
               <div className="text-xs text-muted-foreground">Use Case</div>
-              <div className="font-medium text-foreground">
+              <div className="font-medium text-foreground mt-1">
                 {state.selectedNeed.useCase}
               </div>
             </div>
             <div>
               <div className="text-xs text-muted-foreground">Tier</div>
-              <div className="font-medium text-foreground">
-                {state.selectedNeed.tier}
+              <div className="mt-1">
+                <span className={`inline-block px-2 py-1 rounded text-xs font-medium ${
+                  tierBgClass[state.selectedNeed.band.toLowerCase() as keyof typeof tierBgClass] ||
+                  tierBgClass.low
+                }`}>
+                  {state.selectedNeed.band}
+                </span>
+              </div>
+            </div>
+            <div>
+              <div className="text-xs text-muted-foreground">FFP Coverage</div>
+              <div className="font-medium text-foreground mt-1">
+                {(state.selectedNeed.ffpRaw * 100).toFixed(1)}%
+              </div>
+            </div>
+            <div>
+              <div className="text-xs text-muted-foreground">Demand Score</div>
+              <div className="font-medium text-foreground mt-1">
+                {(state.selectedNeed.demandScore * 100).toFixed(1)}%
               </div>
             </div>
           </div>
