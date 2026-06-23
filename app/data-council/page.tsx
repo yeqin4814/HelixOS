@@ -114,9 +114,13 @@ const TOOLS_BY_ID: Record<ToolId, ToolCatalogEntry> = Object.fromEntries(
  * Module dropdown layout: two categories with an explicit, curated order.
  * Only the surfaces listed here appear in the menu; other valid `?tool=` ids
  * (e.g. ffp, roi) remain reachable via the LLM intent-router and direct URLs.
+ * 
+ * NOTE: Data Strategy consolidated into single "strategy" tool (Phase 1).
+ * Legacy heatmap, portfolio, coverage remain accessible via direct URL
+ * (?tool=heatmap, etc.) but not shown in menu. LLM router may use them.
  */
 const MENU_CATEGORIES: { label: string; toolIds: ToolId[] }[] = [
-    { label: "Data Strategy", toolIds: ["strategy", "heatmap", "portfolio", "coverage"] },
+    { label: "Data Strategy", toolIds: ["strategy"] },
     { label: "Partnership", toolIds: ["board", "funnel", "value", "advisory"] },
 ]
 

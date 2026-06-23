@@ -54,6 +54,7 @@ import {
         STRATEGY_DISPOSITION_ACTIONS,
         strategyDispositionLabel,
 } from "@/lib/domain/partnerships/strategy-disposition"
+import { StrategyTool } from "@/components/features/data-council/strategy-tool"
 
 /**
  * Data Council tool previews (Alliance family).
@@ -1509,7 +1510,7 @@ export const TOOL_PREVIEWS: Record<AllianceToolId, React.ComponentType> = {
     ffp: FfpPreview,
     coverage: CoveragePreview,
     roi: RoiPreview,
-    strategy: StrategyCockpitPreview,
+    strategy: StrategyTool,
     heatmap: DemandHeatmapPreview,
 }
 
