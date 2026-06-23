@@ -103,12 +103,15 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
   }
 
   return (
-    <div className="flex flex-1 flex-col lg:flex-row gap-4 p-4 lg:p-6" data-testid="sense-phase">
+    <div className="flex flex-1 flex-col lg:flex-row gap-2 lg:gap-3 p-3 lg:p-4" data-testid="sense-phase">
       {/* Left sidebar: Heatmap (collapsible, stacks on mobile) */}
-      <div className={`transition-all duration-200 lg:border-r border-border lg:pr-4 ${
-        heatmapCollapsed ? "w-full lg:w-16" : "w-full lg:w-80"
-      }`} data-testid="heatmap-sidebar">
-        <div className="flex items-center justify-between mb-4">
+      <div
+        className={`transition-all duration-200 lg:border-r border-border/50 lg:pr-3 ${
+          heatmapCollapsed ? "w-full lg:w-16" : "w-full lg:w-80"
+        }`}
+        data-testid="heatmap-sidebar"
+      >
+        <div className="flex items-center justify-between mb-2">
           <h3 className={`text-sm font-semibold text-muted-foreground ${
             heatmapCollapsed ? "hidden lg:inline" : ""
           }`}>
@@ -128,7 +131,7 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
         </div>
 
         {!heatmapCollapsed && (
-          <div className="space-y-3">
+          <div className="space-y-2">
             {loading ? (
               <div className="text-xs text-muted-foreground">Loading...</div>
             ) : !heatmap || heatmap.cells.length === 0 ? (
@@ -180,7 +183,7 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
                 </div>
 
                 {/* Legend */}
-                <div className="mt-4 pt-3 border-t border-border/30 space-y-1 text-xs">
+                <div className="mt-3 pt-2 border-t border-border/20 space-y-1 text-xs">
                   <div className="flex items-center gap-2">
                     <div className="w-3 h-3 rounded bg-emerald-500" />
                     <span className="text-muted-foreground">75%+ Covered</span>
@@ -206,7 +209,7 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
 
       {/* Main: Ranked gaps list (flex-1 on mobile, can scroll) */}
       <div className="flex-1 min-w-0" data-testid="gaps-list-section">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-2">
           <h3 className="text-sm font-semibold text-muted-foreground">
             Ranked Unmet Needs
             {selectedTa && ` — ${selectedTa.charAt(0).toUpperCase() + selectedTa.slice(1)}`}
@@ -219,7 +222,7 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
           )}
         </div>
 
-        <div className="space-y-2 max-h-96 overflow-y-auto pr-2" data-testid="gaps-list">
+        <div className="space-y-1.5 max-h-96 overflow-y-auto pr-2" data-testid="gaps-list">
           {loading ? (
             <div className="text-xs text-muted-foreground">Loading gaps...</div>
           ) : filteredGaps.length === 0 ? (
@@ -245,10 +248,10 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
                       existingAssets: undefined,
                     })
                   }
-                  className={`w-full text-left p-3 rounded-lg border transition-colors ${
+                  className={`w-full text-left p-2.5 rounded-lg border transition-colors ${
                     isSelected
-                      ? "border-primary bg-primary/10 dark:bg-primary/20"
-                      : "border-border/40 hover:border-border/80 hover:bg-muted/50"
+                      ? "border-primary bg-primary/10 dark:bg-primary/15"
+                      : "border-border/30 hover:border-border/70 hover:bg-muted/40 dark:hover:bg-slate-800/40"
                   }`}
                   data-testid="gap-item"
                 >
@@ -260,7 +263,7 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
                       <div className="font-medium text-sm text-foreground truncate" data-testid="gap-use-case">
                         {gap.useCase}
                       </div>
-                      <div className="text-xs text-muted-foreground mt-1">
+                      <div className="text-xs text-muted-foreground mt-0.5">
                         FFP: {(gap.ffpRaw * 100).toFixed(0)}% • Demand: {(gap.demandScore * 100).toFixed(0)}%
                       </div>
                     </div>
@@ -279,10 +282,10 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
       </div>
 
       {/* Right sidebar: Inline workflow rail (Phase 3 new feature) */}
-      <div className="hidden lg:flex flex-col w-full lg:w-80 border-l border-border pl-4" data-testid="inline-workflow-rail">
+      <div className="hidden lg:flex flex-col w-full lg:w-80 border-l border-border/50 pl-3" data-testid="inline-workflow-rail">
         {state.selectedNeed ? (
           <>
-            <h3 className="text-sm font-semibold text-muted-foreground mb-4">
+            <h3 className="text-sm font-semibold text-muted-foreground mb-2">
               Workflow
             </h3>
             <InlineWorkflowRail
@@ -294,10 +297,10 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
           </>
         ) : selectedTa ? (
           <>
-            <h3 className="text-sm font-semibold text-muted-foreground mb-4">
+            <h3 className="text-sm font-semibold text-muted-foreground mb-2">
               Filtered Results
             </h3>
-            <div className="space-y-3 rounded-lg border border-border/40 bg-muted/20 p-4">
+            <div className="space-y-2 rounded-lg border border-border/30 bg-muted/15 dark:bg-slate-900/30 p-3">
               <div>
                 <div className="text-xs text-muted-foreground">Therapeutic Area</div>
                 <div className="font-medium text-foreground mt-1 capitalize">
@@ -314,14 +317,14 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
               )}
               <div>
                 <div className="text-xs text-muted-foreground">Matching Gaps</div>
-                <div className="text-lg font-bold text-foreground mt-1">
+                <div className="text-lg font-bold text-foreground mt-0.5">
                   {filteredGaps.length}
                 </div>
               </div>
               {filteredGaps.length > 0 && (
-                <div className="pt-2 border-t border-border/20">
-                  <div className="text-xs text-muted-foreground mb-2">Top Gaps</div>
-                  <div className="space-y-1 max-h-40 overflow-y-auto">
+                <div className="pt-1.5 border-t border-border/15">
+                  <div className="text-xs text-muted-foreground mb-1">Top Gaps</div>
+                  <div className="space-y-0.5 max-h-40 overflow-y-auto">
                     {filteredGaps.slice(0, 5).map((gap) => (
                       <div key={`${gap.ta}:${gap.useCase}`} className="text-xs text-foreground/70 truncate">
                         {gap.useCase.replace(/-/g, " ")}

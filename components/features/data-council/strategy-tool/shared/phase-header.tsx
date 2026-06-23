@@ -27,15 +27,9 @@ export function PhaseHeader({
   const label = PHASE_LABELS[phase]
 
   return (
-    <div className="border-b border-border bg-background px-6 py-4">
+    <div className="bg-background px-6 py-4">
       <div className="flex items-center justify-between">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Phase {phaseNumber} of 3
-          </div>
-          <h1 className="mt-1 text-2xl font-semibold text-foreground">
-            {label.title}
-          </h1>
           <p className="text-sm text-muted-foreground">{label.description}</p>
         </div>
 

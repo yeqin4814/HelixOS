@@ -210,27 +210,27 @@ function SummaryStep({
   onNext: () => void
 }) {
   return (
-    <div className="space-y-4 p-4 bg-card border border-border rounded-lg">
+    <div className="space-y-3 p-3 bg-card border border-border/60 rounded-lg shadow-sm">
       {/* Header */}
       <div>
         <h3 className="text-sm font-semibold text-foreground">{need.ta}</h3>
-        <p className="text-xs text-muted-foreground mt-1">{need.useCase}</p>
+        <p className="text-xs text-muted-foreground mt-0.5">{need.useCase}</p>
       </div>
 
       {/* Metadata pills */}
-      <div className="flex gap-2 flex-wrap">
-        <span className="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-900 dark:text-blue-100 text-xs rounded">
+      <div className="flex gap-1.5 flex-wrap">
+        <span className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-xs rounded">
           {need.band}
         </span>
-        <span className="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-900 dark:text-purple-100 text-xs rounded">
+        <span className="px-2 py-0.5 bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-200 text-xs rounded">
           Tier: {need.tier}
         </span>
       </div>
 
       {/* Recommendation preview */}
-      <div className="bg-slate-50 dark:bg-slate-900 p-3 rounded border border-slate-200 dark:border-slate-700">
+      <div className="bg-slate-50 dark:bg-slate-900/40 p-2.5 rounded border border-slate-200 dark:border-slate-700/50">
         <div className="text-xs font-semibold text-foreground">AI Recommendation</div>
-        <div className="text-xs text-muted-foreground mt-1 line-clamp-2">
+        <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
           {recommendation.rationale}
         </div>
       </div>
@@ -238,7 +238,7 @@ function SummaryStep({
       {/* CTA */}
       <button
         onClick={onNext}
-        className="w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 text-white text-sm font-medium py-2 rounded flex items-center justify-center gap-2 transition"
+        className="w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 text-white text-sm font-medium py-2 rounded flex items-center justify-center gap-2 transition"
       >
         Next Step
         <ChevronRight className="w-4 h-4" />
@@ -271,24 +271,24 @@ function OptionsStep({
   const actions = ["reuse", "source", "defer", "monitor"] as const
 
   return (
-    <div className="space-y-4 p-4 bg-card border border-border rounded-lg">
+    <div className="space-y-3 p-3 bg-card border border-border/60 rounded-lg shadow-sm">
       {/* Recommended action banner */}
-      <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 p-3 rounded">
+      <div className="bg-blue-50 dark:bg-blue-900/15 border border-blue-200 dark:border-blue-800/40 p-2.5 rounded">
         <div className="text-xs font-semibold text-blue-900 dark:text-blue-100">
           ✨ AI Recommendation
         </div>
-        <div className="text-sm font-medium text-blue-900 dark:text-blue-100 mt-1">
+        <div className="text-sm font-medium text-blue-900 dark:text-blue-100 mt-0.5">
           {getActionConfig(recommendation.action).label}
         </div>
-        <div className="text-xs text-blue-800 dark:text-blue-200 mt-1">
+        <div className="text-xs text-blue-800 dark:text-blue-200 mt-0.5">
           Confidence: {(recommendation.confidence * 100).toFixed(0)}%
         </div>
       </div>
 
       {/* Action cards */}
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <div className="text-xs font-semibold text-foreground">Other options:</div>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-1.5">
           {actions.map((action) => {
             const config = getActionConfig(action)
             const isRecommended = action === recommendation.action
@@ -297,15 +297,15 @@ function OptionsStep({
                 key={action}
                 onClick={() => onSelectAction(action)}
                 disabled={isLoading}
-                className={`p-3 rounded border-2 text-center transition ${
+                className={`p-2 rounded border-2 text-center transition ${
                   isRecommended
                     ? "border-blue-600 bg-blue-50 dark:bg-blue-900/20"
-                    : "border-border hover:border-blue-400 dark:hover:border-blue-600"
+                    : "border-border/50 hover:border-blue-400/60 dark:border-border/40 dark:hover:border-blue-600/60"
                 } disabled:opacity-50 disabled:cursor-not-allowed`}
               >
                 <div className="text-sm font-medium text-foreground">{config.label}</div>
                 {isRecommended && (
-                  <div className="text-xs text-blue-600 dark:text-blue-400 mt-1">
+                  <div className="text-xs text-blue-600 dark:text-blue-400 mt-0.5">
                     Recommended
                   </div>
                 )}
@@ -317,9 +317,9 @@ function OptionsStep({
 
       {/* Audit context */}
       {auditContext.relatedRequests.length > 0 && (
-        <div className="bg-slate-50 dark:bg-slate-900 p-3 rounded border border-slate-200 dark:border-slate-700">
+        <div className="bg-slate-50 dark:bg-slate-900/40 p-2.5 rounded border border-slate-200 dark:border-slate-700/50">
           <div className="text-xs font-semibold text-foreground">Related Requests</div>
-          <div className="text-xs text-muted-foreground mt-1 space-y-1">
+          <div className="text-xs text-muted-foreground mt-0.5 space-y-0.5">
             {auditContext.relatedRequests.map((req) => (
               <div key={req}>• {req}</div>
             ))}
@@ -329,7 +329,7 @@ function OptionsStep({
 
       {/* Error message */}
       {error && (
-        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 p-3 rounded flex gap-2">
+        <div className="bg-red-50 dark:bg-red-900/15 border border-red-200 dark:border-red-800/40 p-2.5 rounded flex gap-2">
           <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
           <div className="text-xs text-red-700 dark:text-red-300">{error}</div>
         </div>
@@ -339,7 +339,7 @@ function OptionsStep({
       <button
         onClick={onExecute}
         disabled={isLoading}
-        className="w-full bg-green-600 hover:bg-green-700 dark:bg-green-700 text-white text-sm font-medium py-2 rounded flex items-center justify-center gap-2 transition disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full bg-green-600 hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-600 text-white text-sm font-medium py-2 rounded flex items-center justify-center gap-2 transition disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isLoading ? (
           <>
@@ -365,14 +365,14 @@ function ExecutionStep({ selectedAction }: { selectedAction: string }) {
   const config = getActionConfig(selectedAction as any)
 
   return (
-    <div className="space-y-4 p-4 bg-card border border-border rounded-lg">
-      <div className="flex flex-col items-center justify-center py-8 space-y-4">
+    <div className="space-y-3 p-3 bg-card border border-border/60 rounded-lg shadow-sm">
+      <div className="flex flex-col items-center justify-center py-6 space-y-3">
         <Loader2 className="w-8 h-8 text-blue-600 dark:text-blue-400 animate-spin" />
         <div className="text-center">
           <div className="text-sm font-semibold text-foreground">
             Executing {config.label}
           </div>
-          <div className="text-xs text-muted-foreground mt-1">
+          <div className="text-xs text-muted-foreground mt-0.5">
             Processing your request...
           </div>
         </div>
@@ -397,20 +397,20 @@ function SuccessStep({
   const config = getActionConfig(artifact.action)
 
   return (
-    <div className="space-y-4 p-4 bg-card border border-border rounded-lg">
+    <div className="space-y-3 p-3 bg-card border border-border/60 rounded-lg shadow-sm">
       {/* Success indicator */}
-      <div className="flex flex-col items-center justify-center py-6 space-y-4">
+      <div className="flex flex-col items-center justify-center py-5 space-y-3">
         <CheckCircle className="w-12 h-12 text-green-600 dark:text-green-400" />
         <div className="text-center">
           <div className="text-base font-semibold text-foreground">
             {config.label} Complete
           </div>
-          <div className="text-sm text-muted-foreground mt-1">{artifact.message}</div>
+          <div className="text-sm text-muted-foreground mt-0.5">{artifact.message}</div>
         </div>
       </div>
 
       {/* Metadata */}
-      <div className="bg-slate-50 dark:bg-slate-900 p-3 rounded border border-slate-200 dark:border-slate-700 space-y-2">
+      <div className="bg-slate-50 dark:bg-slate-900/40 p-2.5 rounded border border-slate-200 dark:border-slate-700/50 space-y-1.5">
         <div className="text-xs text-muted-foreground">
           <strong>Execution ID:</strong> {artifact.id}
         </div>
@@ -420,16 +420,16 @@ function SuccessStep({
       </div>
 
       {/* Next steps */}
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <button
           onClick={onClose}
-          className="w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 text-white text-sm font-medium py-2 rounded transition"
+          className="w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 text-white text-sm font-medium py-2 rounded transition"
         >
           Start New Workflow
         </button>
         <button
           onClick={onClose}
-          className="w-full border border-border hover:bg-slate-50 dark:hover:bg-slate-900 text-foreground text-sm font-medium py-2 rounded transition"
+          className="w-full border border-border/50 hover:bg-slate-50 dark:border-border/40 dark:hover:bg-slate-900/50 text-foreground text-sm font-medium py-2 rounded transition"
         >
           Close
         </button>
