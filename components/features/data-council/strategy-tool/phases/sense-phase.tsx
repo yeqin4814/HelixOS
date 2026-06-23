@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react"
 import { ChevronDown } from "lucide-react"
-import type { StrategyNeed, StrategyToolState, StrategyBand } from "../types"
+import type { StrategyNeed, StrategyToolState, StrategyBand, SuccessArtifact } from "../types"
+import { InlineWorkflowRail } from "../inline-workflow-rail"
 import { getCoverageBoardAction } from "@/lib/actions/ta-coverage-actions"
 import { buildDemandHeatmap, PHARM_FUNCTIONS, type PharmFunction, type DemandHeatmap } from "@/lib/domain/partnerships/demand-heatmap"
 import type { CoverageBoard } from "@/lib/domain/partnerships/coverage-board"
@@ -30,15 +31,16 @@ function mapBandToStrategyBand(band: UnmetNeedBand): StrategyBand {
 interface SensePhaseProps {
   state: StrategyToolState
   onNeedSelected: (need: StrategyNeed) => void
+  onActionExecuted?: (artifact: SuccessArtifact) => void
 }
 
 /**
  * SENSE Phase: Discovery and ranking of unmet needs
  * - Heatmap grid (left sidebar, collapsible)
  * - Ranked gaps list (main area, filtered by selected TA)
- * - Need detail pane (right sidebar)
+ * - Inline workflow rail (right sidebar) - NEW in Phase 3
  */
-export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
+export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePhaseProps) {
   const [heatmap, setHeatmap] = useState<DemandHeatmap | null>(null)
   const [board, setBoard] = useState<CoverageBoard | null>(null)
   const [loading, setLoading] = useState(true)
@@ -276,50 +278,19 @@ export function SensePhase({ state, onNeedSelected }: SensePhaseProps) {
         </div>
       </div>
 
-      {/* Right sidebar: Need detail or filtered summary (hidden on mobile, visible on lg+) */}
-      <div className="hidden lg:block w-full lg:w-80 border-l border-border pl-4" data-testid="need-detail-pane">
+      {/* Right sidebar: Inline workflow rail (Phase 3 new feature) */}
+      <div className="hidden lg:flex flex-col w-full lg:w-80 border-l border-border pl-4" data-testid="inline-workflow-rail">
         {state.selectedNeed ? (
           <>
             <h3 className="text-sm font-semibold text-muted-foreground mb-4">
-              Need Details
+              Workflow
             </h3>
-            <div className="space-y-4 rounded-lg border border-border/40 bg-muted/20 p-4">
-              <div>
-                <div className="text-xs text-muted-foreground">TA</div>
-                <div className="font-medium text-foreground mt-1" data-testid="detail-ta">
-                  {state.selectedNeed.ta.charAt(0).toUpperCase() + state.selectedNeed.ta.slice(1)}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-muted-foreground">Use Case</div>
-                <div className="font-medium text-foreground mt-1" data-testid="detail-use-case">
-                  {state.selectedNeed.useCase}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-muted-foreground">Tier</div>
-                <div className="mt-1">
-                  <span className={`inline-block px-2 py-1 rounded text-xs font-medium ${
-                    tierBgClass[state.selectedNeed.band.toLowerCase() as keyof typeof tierBgClass] ||
-                    tierBgClass.low
-                  }`}>
-                    {state.selectedNeed.band}
-                  </span>
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-muted-foreground">FFP Coverage</div>
-                <div className="font-medium text-foreground mt-1">
-                  {(state.selectedNeed.ffpRaw * 100).toFixed(1)}%
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-muted-foreground">Demand Score</div>
-                <div className="font-medium text-foreground mt-1">
-                  {(state.selectedNeed.demandScore * 100).toFixed(1)}%
-                </div>
-              </div>
-            </div>
+            <InlineWorkflowRail
+              need={state.selectedNeed}
+              ffpRaw={state.selectedNeed.ffpRaw}
+              demandScore={state.selectedNeed.demandScore}
+              onActionExecuted={onActionExecuted}
+            />
           </>
         ) : selectedTa ? (
           <>
