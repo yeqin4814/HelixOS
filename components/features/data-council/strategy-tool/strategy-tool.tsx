@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import type { StrategyNeed, StrategyPhase, StrategyToolState } from './types'
+import type { StrategyNeed, StrategyPhase, StrategyToolState, ExecutionArtifact } from './types'
 import { PhaseHeader } from './shared/phase-header'
 import { NeedBreadcrumb } from './shared/need-breadcrumb'
 import { SensePhase } from './phases/sense-phase'
@@ -69,6 +69,10 @@ export function StrategyTool() {
     setState((prev) => ({ ...prev, decision }))
   }
 
+  const handleExecutionComplete = (artifact: ExecutionArtifact) => {
+    setState((prev) => ({ ...prev, executionArtifact: artifact }))
+  }
+
   const handlePrevious = () => {
     if (phase === 'decide') updatePhase('sense')
     else if (phase === 'action') updatePhase('decide')
@@ -107,7 +111,7 @@ export function StrategyTool() {
         <SensePhase state={state} onNeedSelected={handleSelectNeed} />
       )}
       {phase === 'decide' && <DecidePhase state={state} onDecisionMade={handleDecision} />}
-      {phase === 'action' && <ActionPhase state={state} />}
+      {phase === 'action' && <ActionPhase state={state} onExecutionComplete={handleExecutionComplete} />}
     </div>
   )
 }
