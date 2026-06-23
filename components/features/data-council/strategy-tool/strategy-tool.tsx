@@ -65,6 +65,10 @@ export function StrategyTool() {
     router.push(`?${params.toString()}`)
   }
 
+  const handleDecision = (decision: StrategyToolState["decision"]) => {
+    setState((prev) => ({ ...prev, decision }))
+  }
+
   const handlePrevious = () => {
     if (phase === 'decide') updatePhase('sense')
     else if (phase === 'action') updatePhase('decide')
@@ -76,7 +80,10 @@ export function StrategyTool() {
   }
 
   const canPrevious = phase !== 'sense'
-  const canNext = phase !== 'action' && state.selectedNeed !== null
+  const canNext = 
+    (phase === 'sense' && state.selectedNeed !== null) ||
+    (phase === 'decide' && state.decision !== null) ||
+    phase === 'action' // ACTION phase can be revisited
 
   return (
     <div className="flex h-screen flex-col bg-background">
@@ -99,7 +106,7 @@ export function StrategyTool() {
       {phase === 'sense' && (
         <SensePhase state={state} onNeedSelected={handleSelectNeed} />
       )}
-      {phase === 'decide' && <DecidePhase state={state} />}
+      {phase === 'decide' && <DecidePhase state={state} onDecisionMade={handleDecision} />}
       {phase === 'action' && <ActionPhase state={state} />}
     </div>
   )
