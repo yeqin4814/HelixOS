@@ -48,10 +48,11 @@ Status: ✅ **COMPLETE** (2026-05-08)
 - **Milestone 3:** ✅ 100% (COMPLETE - 2026-05-08)
 - **Milestone 4:** ✅ 100% (IC-01 through IC-04 complete)
 - **Milestone 5:** 🟡 0% (Discovery kickoff)
+- **Milestone 6:** 🟡 0% (Data Contract Architecture — planned)
 - **Milestone 7:** 🟡 0% (Foresight planning)
 - **Milestone 9:** 🟡 0% (Enterprise Context Layer hardening — Atlan parity; planned)
 - **Milestone 10:** 🟡 0% (Access Agent hardening — agentic parity; planned)
-- **Total Completion:** 67% (4 of 6 active milestones complete)
+- **Total Completion:** 63% (4 of 7 active milestones complete)
 
 ---
 
@@ -78,6 +79,55 @@ Goal: Normalize protocol and code-list inputs into traceable cohort-intent and m
 ### Phase 7: Production Release & Performance Audit
 **Status:** Complete
 **Plans:** 1 plan
+
+---
+
+## Milestone 6: Data Contract-Driven Architecture
+Goal: Make every data request, strategy decision, and sourcing choice an executable, versionable, policy-compliant contract. Transform Data Needs → Strategy → Marketplace → Quality → Access into a deterministic, auditable decision engine, then add a bounded-action agentic layer that can draft, route, monitor, and execute low-risk actions under policy control.
+
+**Status:** 🟡 Planned
+**Estimated Duration:** 18 weeks (4.5 months; overlappable with parallel workstreams)
+**Team:** Platform + Data Strategy + Quality + Governance + Access + Agent Systems
+**Executive Sponsor:** [CDO / Data Leadership]
+
+**Enhances Milestone 10 (Access Agent Hardening):** M6's StrategyDecisionContract and OutcomeContract will be directly consumed by M10's Provisioner (ACC-3) and Reviewer (ACC-4) agents, enabling:
+- ACC-3 to validate every access grant against the approved contract (supply-side governance enforcement)
+- ACC-4 to detect grant/contract drift and flag stale or non-compliant access for human review (continuous compliance monitoring via the ECL-4 heartbeat)
+
+### Strategic Context
+Current state: Data needs are loosely managed spreadsheets; strategies are narrative docs; compliance is checked retroactively.
+
+Target state: Every data request flows through NeedContract → FitAssessmentContract → StrategyDecisionContract → OutcomeContract. Governance, quality, and compliance gates are **baked in** at each stage, while supervised agents draft contracts, prepare decisions, and auto-execute only low-risk access grants.
+
+| Phase | Description | Duration | Status |
+|-------|-------------|----------|--------|
+| **19** | [Contract Schemas & Data Needs Integration](./milestones/M6-DATA-CONTRACT-ARCHITECTURE.md#phase-19-contract-schemas--data-needs-integration-weeks-1-3-90-day-sprint) | 3 weeks | 🟡 Planned |
+| **20** | [Marketplace Capability Registry & Auto-Scoring](./milestones/M6-DATA-CONTRACT-ARCHITECTURE.md#phase-20-marketplace-capability-registry--auto-scoring-weeks-4-8) | 5 weeks | 🟡 Planned |
+| **21** | [Strategy Decisions + Governance Gates](./milestones/M6-DATA-CONTRACT-ARCHITECTURE.md#phase-21-strategy-decisions--governance-gates-weeks-9-14) | 6 weeks | 🟡 Planned |
+| **22** | [Outcome Tracking & Loop Closure](./milestones/M6-DATA-CONTRACT-ARCHITECTURE.md#phase-22-outcome-tracking--loop-closure-weeks-15-18) | 4 weeks | 🟡 Planned |
+
+### Key Deliverables
+- **Phase 19:** NeedContract intake form + agent drafting + approval policy profiles
+- **Phase 20:** CapabilityContract registry (200+ assets), agent-assisted curation, auto-fit scoring (≥85% accuracy)
+- **Phase 21:** StrategyDecisionContract approval, governance routing, low-risk access auto-execution
+- **Phase 22:** OutcomeContract tracking, variance alerts, replayable agent actions, reuse recommendations
+
+### Success Criteria
+- ✅ 100% of data requests become testable contracts
+- ✅ Policy pre-checks block 90%+ of compliance violations at intake
+- ✅ Strategy recommendation engine achieves ≥85% forecast accuracy
+- ✅ Governance gates enforce zero access grants without matching approved contract
+- ✅ Outcome loop detects >90% of delivery slips with 2+ week lead time
+- ✅ Portfolio dashboard shows real-time SLO health for all active contracts
+- ✅ Low-risk access grants auto-execute only for de-identified, pre-approved, below-threshold requests with no policy exception
+- ✅ All agent actions are replayable from immutable audit records
+
+### Rollout Options
+- **Option A (Fast):** Phases 19–21 only (12 weeks, MVP)
+- **Option B (Recommended):** Phases 19–22 (18 weeks, full loop)
+- **Option C (Parallel):** Stagger phases for parallel team execution
+
+**Full Plan:** [M6-DATA-CONTRACT-ARCHITECTURE.md](./milestones/M6-DATA-CONTRACT-ARCHITECTURE.md)
 
 Plans:
 - [x] 07-01-PLAN.md — add SLO-aware health baseline, refresh notebook release verification, and publish the performance baseline
@@ -310,6 +360,11 @@ Goal: A first-class "version context like code" authoring surface over semantic 
 ## Milestone 10: Access Agent Hardening (Agentic Parity)
 Goal: Bring the **Access** platform agent up to the same agentic maturity as Quality and Data Council — a streaming launcher, a live SSE route, and real (non-stub) provisioning/review sub-agents — while preserving the deterministic verdict boundary it already has. Today Access has the cleanest deterministic core of the three (real risk-score gate + state machine + DB-backed `access_requests` + audit trail) but the thinnest agentic surface (no launcher, no streaming, Provisioner/Reviewer tools are mock).
 
+**Dependency on Milestone 6 (Data Contract-Driven Architecture):** M6's contract framework (NeedContract → StrategyDecisionContract → OutcomeContract) will enhance Access Agent decision-making:
+- **ACC-3 Provisioner** will validate access grants against approved StrategyDecisionContracts (only provision for contract-approved data paths)
+- **ACC-4 Reviewer** will use OutcomeContracts to detect stale/non-compliant grants (continuous enforcement across the contract lifecycle)
+- **ECL-4 heartbeat integration** (scheduled agentic heartbeat in M9) will enable the Reviewer to run continuously, ensuring access decisions stay aligned with contract evolution
+
 Source analysis: this session's three-agent competitive review (Access vs Quality vs Data Council). Reference baseline files: [packages/core/agents/src/access/access-orchestrator.ts](../packages/core/agents/src/access/access-orchestrator.ts), [packages/core/agents/src/orchestration/access-graph.ts](../packages/core/agents/src/orchestration/access-graph.ts), [packages/core/agents/src/gatekeeper.ts](../packages/core/agents/src/gatekeeper.ts), [packages/core/agents/src/access/sub-agents.ts](../packages/core/agents/src/access/sub-agents.ts), [app/api/v1/access/route.ts](../app/api/v1/access/route.ts), [app/access_request/page.tsx](../app/access_request/page.tsx).
 
 Verdict-boundary guarantee (must hold throughout): `gatekeeper.ts` risk scoring (≤40 approve / 41–70 review / >70 reject) and `AccessRequestEntity.applyDecision()` remain the sole grant/deny deciders. Sub-agents narrate + provision; they never improvise the verdict. Mirror the Quality / Data Council pattern exactly.
@@ -337,8 +392,12 @@ Goal: Replace the static `app/access_request/page.tsx` audit table with an inten
 ### Phase ACC-3: Real Provisioner
 Goal: Replace the Provisioner's mock `accessRequestTool` with real JIT provisioning against the `access_requests` table — on an approved verdict, transition the request, issue the grant, and write the audit event. Verdict boundary preserved: provisioning only fires when `gatekeeper` returned APPROVE.
 
+**Integration with M6 (Data Contracts):** The Provisioner will validate each grant against the approved `StrategyDecisionContract` (ensuring the requested asset/role/term alignment matches the contract), write the grant with a reference to the contract version, and flag any grants for assets/pathways that have no approved contract (governance block). This ties M6's supply-side contracts directly to M10's access-control enforcement.
+
 ### Phase ACC-4: Real Reviewer
 Goal: Give the Reviewer sub-agent real tools — a periodic review of active grants that flags stale or over-privileged access and produces a review worklist. Designed to be driven by the **ECL-4** scheduled heartbeat (its first consumer), turning Access from request-time-only into continuous.
+
+**Integration with M6 (Data Contracts):** The Reviewer will consume the evolution of active `OutcomeContracts` (tracking actual data request outcomes and compliance) to identify grants where the real-world usage has diverged from the approved contract or where the contract lifecycle has changed (new restrictions, expiry approaching, policy tightened). Non-compliant or drift-flagged grants are surfaced to the review worklist for human validation, ensuring access decisions remain aligned with contract guarantees across time.
 
 ### Phase ACC-5: Access Milestone Exit Gate
 Goal: Hold the new Access launcher to the same three-part exit gate Data Council passes — UX audit (theme-regression light+dark + guardrails), SOLID review (fresh `code-reviewer`, verdict-boundary integrity), and a Ralph E2E loop against a persistent dev server — plus the unit suite and `build:local:green`. See [docs/loop-engineering.md](../docs/loop-engineering.md) §5.
