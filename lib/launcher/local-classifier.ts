@@ -134,6 +134,19 @@ export function classifyDataCouncilIntent(query: string): LocalHint | null {
 // ─── Protocol Engine ──────────────────────────────────────────────────────────
 
 const PROTOCOL_ENGINE_RULES: Rule[] = [
+    { keywords: ["approve"], tool: "editor", confidence: 0.88, rationale: "Approval action keyword" },
+    { keywords: ["approval"], tool: "editor", confidence: 0.88, rationale: "Approval workflow keyword" },
+    { keywords: ["sign-off"], tool: "editor", confidence: 0.86, rationale: "Sign-off keyword" },
+    { keywords: ["signoff"], tool: "editor", confidence: 0.86, rationale: "Signoff keyword" },
+    { keywords: ["blocked"], tool: "editor", confidence: 0.84, rationale: "Blocked gate keyword" },
+    { keywords: ["gate"], tool: "editor", confidence: 0.82, rationale: "HITL gate keyword" },
+    { keywords: ["queue"], tool: "mission", confidence: 0.84, rationale: "Approval queue keyword" },
+    { keywords: ["pending"], tool: "mission", confidence: 0.82, rationale: "Pending backlog keyword" },
+    { keywords: ["sla"], tool: "mission", confidence: 0.82, rationale: "SLA monitoring keyword" },
+    { keywords: ["backlog"], tool: "mission", confidence: 0.82, rationale: "Backlog keyword" },
+    { keywords: ["risk"], tool: "mission", confidence: 0.8, rationale: "Risk prioritization keyword" },
+    { keywords: ["previous", "decision"], tool: "version-control", confidence: 0.85, rationale: "Decision history keyword" },
+    { keywords: ["compare", "decision"], tool: "version-control", confidence: 0.85, rationale: "Decision comparison keyword" },
     { keywords: ["fleet"], tool: "fleet", confidence: 0.85, rationale: "Program fleet keyword" },
     { keywords: ["program"], tool: "fleet", confidence: 0.8, rationale: "Program portfolio keyword" },
     { keywords: ["mission"], tool: "mission", confidence: 0.85, rationale: "Mission control keyword" },

@@ -23,6 +23,7 @@ interface UseProtocolEditorResult {
 export function useProtocolEditor(
     protocolId?: string,
     service?: ProtocolEditorService,
+    refreshKey?: number,
 ): UseProtocolEditorResult {
     // Stable per-mount service instance for the mock (keeps in-memory state).
     const svc = React.useMemo(
@@ -58,7 +59,7 @@ export function useProtocolEditor(
         return () => {
             active = false
         }
-    }, [svc])
+    }, [svc, refreshKey])
 
     const runAction = React.useCallback(
         async (op: () => Promise<ProtocolEditorSnapshot>) => {

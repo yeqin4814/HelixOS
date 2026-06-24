@@ -35,8 +35,10 @@ import {
 } from "@/components/features/protocol-engine/fleet/active-protocol-header"
 import { MissionControl } from "@/components/features/protocol-engine/mission/mission-control"
 import { ProtocolEditor } from "@/components/features/protocol-engine/editor/protocol-editor"
+import { createMockProtocolEditorService } from "@/components/features/protocol-engine/editor/mock-editor-service"
 import { EvidenceIntake } from "@/components/features/protocol-engine/evidence/evidence-intake"
 import { VersionControl } from "@/components/features/protocol-engine/version-control/version-control"
+import { applyApprovalActionToGate } from "@/components/features/protocol-engine/approval/approval-action-handler"
 
 type ToolId = "fleet" | "mission" | "editor" | "evidence" | "version-control"
 
@@ -73,7 +75,7 @@ const TOOLS: ReadonlyArray<LauncherTool<ToolId>> = [
     },
 ]
 
-function ProtocolLauncher() {
+export function ProtocolLauncher() {
     const routing = useLauncherRouting<ToolId>(TOOLS.map((t) => t.id))
     const router = useRouter()
     const pathname = usePathname()
@@ -86,6 +88,14 @@ function ProtocolLauncher() {
     const activeContext = resolveActiveProtocol(PORTFOLIO, activeProtocolId)
     const focusState = useFocus()
     const { snapshot: quickStart } = useQuickStart(focusState.focus)
+    const [editorRefreshKey, setEditorRefreshKey] = React.useState(0)
+    const [approvalActionError, setApprovalActionError] = React.useState<string | null>(null)
+
+    const activeProtocolForEditor = activeContext?.protocol.id
+    const editorService = React.useMemo(() => {
+        if (!activeProtocolForEditor) return null
+        return createMockProtocolEditorService(activeProtocolForEditor)
+    }, [activeProtocolForEditor])
 
     // Drill into a protocol: set the active protocol + open the given tool
     // (Mission Control by default). `?protocol=` survives launcher `navigate` as
@@ -214,7 +224,36 @@ function ProtocolLauncher() {
                         ),
                 },
             ]}
-            renderAgentPanel={() => <ProtocolAgentPanel initialQuery={draft} />}
+            renderAgentPanel={() => (
+                <ProtocolAgentPanel
+                    initialQuery={draft}
+                    onApprovalAction={async (event) => {
+                        if (!editorService) return
+
+                        try {
+                            const snapshot = await editorService.load()
+                            const applied = await applyApprovalActionToGate({
+                                event,
+                                openGateId: snapshot.openGate?.id,
+                                decideGate: (decision) => editorService.decideGate(decision),
+                            })
+
+                            if (applied) {
+                                setApprovalActionError(null)
+                                setEditorRefreshKey((k) => k + 1)
+                            } else {
+                                setApprovalActionError(
+                                    "This action is not wired to deterministic gate operations yet.",
+                                )
+                            }
+                        } catch {
+                            setApprovalActionError(
+                                "Approval action failed. Please retry.",
+                            )
+                        }
+                    }}
+                />
+            )}
             quickCards={quickCards}
             launcherAccessory={
                 <FocusChip
@@ -240,7 +279,13 @@ function ProtocolLauncher() {
                 let body: React.ReactNode
                 switch (tool.id) {
                     case "editor":
-                        body = <ProtocolEditor protocolId={protocolId} />
+                        body = (
+                            <ProtocolEditor
+                                protocolId={protocolId}
+                                service={editorService ?? undefined}
+                                refreshKey={editorRefreshKey}
+                            />
+                        )
                         break
                     case "evidence":
                         body = <EvidenceIntake protocolId={protocolId} />
@@ -255,6 +300,14 @@ function ProtocolLauncher() {
                 }
                 return (
                     <div className="flex flex-col gap-3">
+                        {approvalActionError && (
+                            <div
+                                role="alert"
+                                className="rounded-md border border-rose-500/30 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:bg-rose-500/10 dark:text-rose-300"
+                            >
+                                {approvalActionError}
+                            </div>
+                        )}
                         <ActiveProtocolHeader
                             context={activeContext}
                             onBack={backToFleet}

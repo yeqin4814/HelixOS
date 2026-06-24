@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, ChevronRight } from "lucide-react"
 import type { StrategyNeed, StrategyToolState, StrategyBand, SuccessArtifact } from "../types"
 import { InlineWorkflowRail } from "../inline-workflow-rail"
 import { getCoverageBoardAction } from "@/lib/actions/ta-coverage-actions"
-import { buildDemandHeatmap, PHARM_FUNCTIONS, type PharmFunction, type DemandHeatmap } from "@/lib/domain/partnerships/demand-heatmap"
+import { buildDemandHeatmap, PHARM_FUNCTIONS, NOVARTIS_THERAPEUTIC_AREAS, type PharmFunction, type DemandHeatmap, type NovartisTherapeuticArea } from "@/lib/domain/partnerships/demand-heatmap"
 import type { CoverageBoard } from "@/lib/domain/partnerships/coverage-board"
 import type { PortfolioTier, UnmetNeedBand } from "@/lib/domain/partnerships/unmet-need-index"
 
@@ -28,15 +28,33 @@ function mapBandToStrategyBand(band: UnmetNeedBand): StrategyBand {
   return bandMap[band]
 }
 
+const TA_ACRONYMS: Record<NovartisTherapeuticArea, string> = {
+  cardiovascular: "CVRM",
+  immunology: "IMM",
+  neuroscience: "NEURO",
+  oncology: "ONC",
+  ophthalmology: "OPH",
+}
+
 interface SensePhaseProps {
   state: StrategyToolState
   onNeedSelected: (need: StrategyNeed) => void
   onActionExecuted?: (artifact: SuccessArtifact) => void
 }
 
+interface DisplayGap {
+  ta: string
+  useCase: string
+  tier: PortfolioTier
+  ffpRaw: number
+  demandScore: number
+  band: UnmetNeedBand
+}
+
 /**
  * SENSE Phase: Discovery and ranking of unmet needs
- * - Heatmap grid (left sidebar, collapsible)
+ * - Heatmap grid (left sidebar, collapsible): Functions (rows) × TAs (columns)
+ * - Brand drill-down (expandable): Shows individual products when TA is clicked
  * - Ranked gaps list (main area, filtered by selected TA)
  * - Inline workflow rail (right sidebar) - NEW in Phase 3
  */
@@ -47,6 +65,7 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
   const [heatmapCollapsed, setHeatmapCollapsed] = useState(false)
   const [selectedTa, setSelectedTa] = useState<string | null>(state.selectedNeed?.ta ?? null)
   const [selectedPharmFunction, setSelectedPharmFunction] = useState<PharmFunction | null>(null)
+  const [expandedBrandTa, setExpandedBrandTa] = useState<NovartisTherapeuticArea | null>(null)
 
   useEffect(() => {
     const load = async () => {
@@ -65,6 +84,15 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
     load()
   }, [])
 
+  const normalizeTa = (ta: string): string => ta.trim().toLowerCase()
+
+  const coverageToBand = (covered: number): UnmetNeedBand => {
+    if (covered < 0.25) return "CRITICAL GAP"
+    if (covered < 0.5) return "TEMPORAL GAP"
+    if (covered < 0.75) return "OPTIMIZE"
+    return "WATCHLIST"
+  }
+
   // Extract unique TAs from heatmap for sidebar
   const tas = heatmap ? Array.from(new Set(heatmap.cells.flat().map((c) => c.ta))).sort() : []
 
@@ -72,12 +100,51 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
   const filteredGaps = board
     ? board.gaps.filter((g) => {
         // Filter by TA if selected
-        if (selectedTa && g.ta !== selectedTa) return false
+        if (selectedTa && normalizeTa(g.ta) !== normalizeTa(selectedTa)) return false
         // For now, PharmFunction filtering is for UI state tracking only
         // (actual filtering would need mapping between gap.useCase and cell.needs)
         return true
       })
     : []
+
+  const normalizedSelectedTa = selectedTa ? normalizeTa(selectedTa) : null
+  const fallbackNeeds =
+    heatmap && normalizedSelectedTa
+      ? heatmap.cells
+          .flat()
+          .filter(
+            (cell) =>
+              normalizeTa(String(cell.ta)) === normalizedSelectedTa &&
+              (!selectedPharmFunction || cell.pharmFunction === selectedPharmFunction)
+          )
+          .flatMap((cell) => cell.needs)
+      : []
+
+  const fallbackGapMap = new Map<string, DisplayGap>()
+  for (const need of fallbackNeeds) {
+    const key = `${need.ta}:${need.label}`
+    if (fallbackGapMap.has(key)) continue
+    fallbackGapMap.set(key, {
+      ta: String(need.ta),
+      useCase: need.label,
+      tier: need.priority === 1 ? "T1" : need.priority === 2 ? "T2" : "T3",
+      ffpRaw: need.covered,
+      demandScore: 1 - need.covered,
+      band: coverageToBand(need.covered),
+    })
+  }
+
+  const boardDisplayGaps: DisplayGap[] = filteredGaps.map((g) => ({
+    ta: g.ta,
+    useCase: g.useCase,
+    tier: g.tier,
+    ffpRaw: g.ffpRaw,
+    demandScore: g.demandScore,
+    band: g.band,
+  }))
+
+  const displayGaps: DisplayGap[] =
+    boardDisplayGaps.length > 0 ? boardDisplayGaps : [...fallbackGapMap.values()]
 
   // Coverage score styling helper
   const getCellColorClass = (score: number): string => {
@@ -104,14 +171,15 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
 
   return (
     <div className="flex flex-1 flex-col lg:flex-row gap-2 lg:gap-3 p-3 lg:p-4" data-testid="sense-phase">
-      {/* Left sidebar: Heatmap (collapsible, stacks on mobile) */}
+        {/* Left sidebar: Heatmap (collapsible, scrollable on desktop per UI/UX rules) */}
       <div
-        className={`transition-all duration-200 lg:border-r border-border/50 lg:pr-3 ${
-          heatmapCollapsed ? "w-full lg:w-16" : "w-full lg:w-80"
+          className={`transition-all duration-200 lg:border-r border-border/50 lg:pr-3 flex flex-col min-h-0 ${
+            heatmapCollapsed ? "w-full lg:w-16" : "w-full lg:max-w-96"
         }`}
         data-testid="heatmap-sidebar"
       >
-        <div className="flex items-center justify-between mb-2">
+          {/* Header: Always visible, flex-shrink-0 prevents collapse */}
+          <div className="flex items-center justify-between mb-2 flex-shrink-0">
           <h3 className={`text-sm font-semibold text-muted-foreground ${
             heatmapCollapsed ? "hidden lg:inline" : ""
           }`}>
@@ -119,7 +187,7 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
           </h3>
           <button
             onClick={() => setHeatmapCollapsed(!heatmapCollapsed)}
-            className="p-1 hover:bg-muted rounded lg:block"
+              className="p-1 hover:bg-muted rounded lg:block transition-colors flex-shrink-0"
             title={heatmapCollapsed ? "Expand" : "Collapse"}
           >
             <ChevronDown
@@ -130,60 +198,127 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
           </button>
         </div>
 
-        {!heatmapCollapsed && (
-          <div className="space-y-2">
+          {/* Content: Scrollable container with contained overflow */}
+          {!heatmapCollapsed && (
+            <div className="space-y-3 flex-1 min-h-0 overflow-y-auto overscroll-contain pr-2">
             {loading ? (
               <div className="text-xs text-muted-foreground">Loading...</div>
             ) : !heatmap || heatmap.cells.length === 0 ? (
               <div className="text-xs text-muted-foreground">No heatmap data</div>
             ) : (
               <>
-                {/* Column headers (PharmFunctions) */}
-                <div className="grid gap-1" style={{ gridTemplateColumns: `60px repeat(${PHARM_FUNCTIONS.length}, 1fr)` }}>
-                  <div></div>
-                  {PHARM_FUNCTIONS.map((pf) => (
-                    <div key={pf.id} className="text-xs font-semibold text-center truncate text-muted-foreground px-1" title={pf.label}>
-                      {pf.label.split(" ")[0]}
-                    </div>
-                  ))}
-
-                  {/* Row headers (TAs) + cells */}
-                  {heatmap.cells.map((row, taIdx) => (
-                    <React.Fragment key={taIdx}>
-                      <div className="text-xs font-semibold text-right truncate text-muted-foreground pr-2" title={row[0]?.ta || ""}>
-                        {row[0]?.ta.substring(0, 3).toUpperCase()}
+                {/* ═══ Heatmap Grid: PharmFunctions (rows) × TAs (columns) ═══ */}
+                  <div className="border border-border/30 rounded-lg overflow-x-auto bg-card/50">
+                  {/* Header row: TA column names */}
+                    <div className="grid gap-0 min-w-min" style={{ gridTemplateColumns: `120px repeat(${NOVARTIS_THERAPEUTIC_AREAS.length}, minmax(60px, 1fr))` }}>
+                    <div className="bg-muted/40 border-b border-r border-border/20 p-2"></div>
+                    {NOVARTIS_THERAPEUTIC_AREAS.map((ta) => (
+                        <div
+                          key={`header-${ta}`}
+                          className="bg-muted/40 border-b border-r border-border/20 p-1.5 text-center"
+                          title={ta.replace(/-/g, " ")}
+                        >
+                        <div className="text-xs font-semibold text-foreground">
+                          {TA_ACRONYMS[ta]}
+                        </div>
                       </div>
-                      {row.map((cell) => {
-                        const cellId = `${cell.ta}:${cell.pharmFunction}`
-                        const isSelected = selectedTa === cell.ta && selectedPharmFunction === cell.pharmFunction
-                        return (
-                          <button
-                            key={cellId}
-                            onClick={() => {
-                              setSelectedTa(selectedTa === cell.ta ? null : cell.ta)
-                              setSelectedPharmFunction(isSelected ? null : cell.pharmFunction)
-                            }}
-                            className={`relative h-12 rounded border-2 transition-all ${
-                              isSelected
-                                ? "border-primary ring-2 ring-primary ring-offset-1"
-                                : "border-border/20 hover:border-border/50"
-                            }`}
-                            data-testid={`heatmap-cell-${cellId}`}
-                            title={`${cell.ta} × ${cell.pharmFunction}\n${(cell.coverageScore * 100).toFixed(0)}% covered\n${cell.needs.length} needs`}
-                          >
-                            <div className={`absolute inset-1 rounded ${getCellColorClass(cell.coverageScore)}`} />
-                            <div className={`relative flex items-center justify-center h-full font-bold text-xs ${getCellTextColor(cell.coverageScore)}`}>
-                              {(cell.coverageScore * 100).toFixed(0)}%
+                    ))}
+
+                    {/* Data rows: Functions (row headers) + cells */}
+                    {heatmap.cells.map((row, fnIdx) => {
+                      const fn = PHARM_FUNCTIONS[fnIdx]
+                      return (
+                        <React.Fragment key={`row-${fn.id}`}>
+                            {/* Row header: PharmFunction label, truncate on mobile */}
+                            <div className="bg-muted/40 border-b border-r border-border/20 p-1.5 flex items-center">
+                              <div className="text-xs font-semibold text-foreground truncate" title={fn.label}>
+                              {fn.label}
                             </div>
-                          </button>
-                        )
-                      })}
-                    </React.Fragment>
-                  ))}
+                          </div>
+
+                          {/* Cells for this function × each TA */}
+                          {row.map((cell) => {
+                            const cellId = `${cell.pharmFunction}:${cell.ta}`
+                            const isSelected = selectedTa === cell.ta && selectedPharmFunction === cell.pharmFunction
+                            return (
+                              <button
+                                key={cellId}
+                                onClick={() => {
+                                  // Toggle by exact tile identity (TA + function) to avoid TA-only flip-flop behavior.
+                                  if (isSelected) {
+                                    setSelectedTa(null)
+                                    setSelectedPharmFunction(null)
+                                    setExpandedBrandTa(null)
+                                    return
+                                  }
+
+                                  setSelectedTa(cell.ta as NovartisTherapeuticArea)
+                                  setSelectedPharmFunction(cell.pharmFunction)
+                                  setExpandedBrandTa(cell.ta as NovartisTherapeuticArea)
+                                }}
+                                  className={`relative border-b border-r border-border/20 transition-all cursor-pointer h-10 min-w-[60px] ${
+                                  isSelected
+                                    ? "ring-2 ring-primary ring-inset"
+                                    : "hover:bg-muted/20"
+                                }`}
+                                data-testid={`heatmap-cell-${cellId}`}
+                                title={`${fn.label} × ${cell.ta.replace(/-/g, " ")}\n${(cell.coverageScore * 100).toFixed(0)}% covered\n${cell.needs.length} needs\nClick to show brands`}
+                              >
+                                <div className={`absolute inset-0 ${getCellColorClass(cell.coverageScore)}`} />
+                                  <div className={`relative flex items-center justify-center h-full font-bold text-xs ${getCellTextColor(cell.coverageScore)}`}>
+                                  {(cell.coverageScore * 100).toFixed(0)}%
+                                </div>
+                              </button>
+                            )
+                          })}
+                        </React.Fragment>
+                      )
+                    })}
+                  </div>
                 </div>
 
+                {/* ═══ Brand Drill-Down Panel ═══ */}
+                {expandedBrandTa && (
+                  <div className="bg-card border border-border/30 rounded-lg p-3 mt-auto pt-2 max-h-48 overflow-y-auto overscroll-contain" data-testid="brand-panel">
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-xs font-semibold text-foreground capitalize">
+                        {expandedBrandTa.replace(/-/g, " ")} Brands
+                      </h4>
+                      <button
+                        onClick={() => setExpandedBrandTa(null)}
+                        className="p-1 hover:bg-muted rounded flex-shrink-0 transition-colors"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    <div className="space-y-1.5 text-xs">
+                      {heatmap.cells.flatMap((row) =>
+                        row
+                          .filter((cell) => cell.ta === expandedBrandTa)
+                          .flatMap((cell) => cell.brands || [])
+                      ).map((brand, idx) => (
+                        <div
+                          key={`${brand.name}-${idx}`}
+                          className="flex items-center justify-between rounded-md bg-white/50 dark:bg-slate-800/50 p-2 text-xs"
+                        >
+                          <div>
+                            <div className="font-medium text-foreground">{brand.name}</div>
+                            <div className="text-muted-foreground">
+                              {brand.needs.length} needs across functions
+                            </div>
+                          </div>
+                          <div className={`px-2 py-1 rounded font-semibold ${getCellColorClass(brand.avgCoverage)} ${getCellTextColor(brand.avgCoverage)}`}>
+                            {(brand.avgCoverage * 100).toFixed(0)}%
+                            </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* Legend */}
-                <div className="mt-3 pt-2 border-t border-border/20 space-y-1 text-xs">
+                <div className="space-y-1 text-xs">
+                  <div className="font-semibold text-foreground mb-2">Coverage Legend</div>
                   <div className="flex items-center gap-2">
                     <div className="w-3 h-3 rounded bg-emerald-500" />
                     <span className="text-muted-foreground">75%+ Covered</span>
@@ -200,6 +335,9 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
                     <div className="w-3 h-3 rounded bg-rose-500" />
                     <span className="text-muted-foreground">&lt;25%</span>
                   </div>
+                  <div className="text-muted-foreground pt-1 mt-1 border-t border-border/20">
+                    Click cell to show brands
+                  </div>
                 </div>
               </>
             )}
@@ -208,27 +346,27 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
       </div>
 
       {/* Main: Ranked gaps list (flex-1 on mobile, can scroll) */}
-      <div className="flex-1 min-w-0" data-testid="gaps-list-section">
+      <div className="flex-1 min-w-0 flex flex-col min-h-0" data-testid="gaps-list-section">
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-sm font-semibold text-muted-foreground">
             Ranked Unmet Needs
             {selectedTa && ` — ${selectedTa.charAt(0).toUpperCase() + selectedTa.slice(1)}`}
             {selectedPharmFunction && ` (${PHARM_FUNCTIONS.find((pf) => pf.id === selectedPharmFunction)?.label})`}
           </h3>
-          {board && (
+          {(board || displayGaps.length > 0) && (
             <span className="text-xs text-muted-foreground">
-              {filteredGaps.length} gaps
+              {displayGaps.length} gaps
             </span>
           )}
         </div>
 
-        <div className="space-y-1.5 max-h-96 overflow-y-auto pr-2" data-testid="gaps-list">
+        <div className="space-y-1.5 flex-1 min-h-0 overflow-y-auto overscroll-contain pr-2" data-testid="gaps-list">
           {loading ? (
             <div className="text-xs text-muted-foreground">Loading gaps...</div>
-          ) : filteredGaps.length === 0 ? (
+          ) : displayGaps.length === 0 ? (
             <div className="text-xs text-muted-foreground">No gaps for selected TA</div>
           ) : (
-            filteredGaps.map((gap) => {
+            displayGaps.map((gap) => {
               const needKey = `${gap.ta}:${gap.useCase}`
               const isSelected = state.selectedNeed && 
                 state.selectedNeed.ta === gap.ta && 
@@ -318,21 +456,21 @@ export function SensePhase({ state, onNeedSelected, onActionExecuted }: SensePha
               <div>
                 <div className="text-xs text-muted-foreground">Matching Gaps</div>
                 <div className="text-lg font-bold text-foreground mt-0.5">
-                  {filteredGaps.length}
+                  {displayGaps.length}
                 </div>
               </div>
-              {filteredGaps.length > 0 && (
+              {displayGaps.length > 0 && (
                 <div className="pt-1.5 border-t border-border/15">
                   <div className="text-xs text-muted-foreground mb-1">Top Gaps</div>
                   <div className="space-y-0.5 max-h-40 overflow-y-auto">
-                    {filteredGaps.slice(0, 5).map((gap) => (
+                    {displayGaps.slice(0, 5).map((gap) => (
                       <div key={`${gap.ta}:${gap.useCase}`} className="text-xs text-foreground/70 truncate">
                         {gap.useCase.replace(/-/g, " ")}
                       </div>
                     ))}
-                    {filteredGaps.length > 5 && (
+                    {displayGaps.length > 5 && (
                       <div className="text-xs text-muted-foreground italic">
-                        +{filteredGaps.length - 5} more
+                        +{displayGaps.length - 5} more
                       </div>
                     )}
                   </div>

@@ -393,12 +393,14 @@ function HitlGatePanel({
 export function ProtocolEditor({
     protocolId,
     service,
+    refreshKey,
 }: {
     protocolId?: string
     service?: ProtocolEditorService
+    refreshKey?: number
 }) {
     const { snapshot, isLoading, isBusy, overrideBlock, decideGate } =
-        useProtocolEditor(protocolId, service)
+        useProtocolEditor(protocolId, service, refreshKey)
 
     if (isLoading || !snapshot) {
         return (

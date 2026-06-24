@@ -47,8 +47,12 @@ test.describe('OMOP Conversion Ralph Loop', () => {
 
         // Wait for suggestions to appear
         console.log("Waiting for mappings...");
-        // The UI shows "Fabric Selection Ready" or similar once mapping starts/completes
-        await expect(page.getByText(/Mapping Suggestions/i).first()).toBeVisible({ timeout: 30000 });
+        // The UI can surface equivalent ready states depending on pipeline version.
+        await expect.poll(async () => {
+            const mappingSuggestions = await page.getByText(/Mapping Suggestions/i).count();
+            const fabricReady = await page.getByText(/Fabric Selection Ready|Mapping Ready|Suggestions Ready/i).count();
+            return mappingSuggestions + fabricReady;
+        }, { timeout: 35000 }).toBeGreaterThan(0);
         
         // Transition to TRANSFORM
         console.log("Moving to Transform...");

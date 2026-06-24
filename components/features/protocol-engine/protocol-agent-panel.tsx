@@ -3,17 +3,66 @@
 import * as React from "react"
 import { useProtocolStream, type ProtocolStreamRequest } from "@/lib/hooks/use-protocol-stream"
 import type { ProtocolProcessOutput } from "@/lib/agents/protocol/protocol-types"
+import { LIFECYCLE_LABELS, type LifecycleState } from "@helix/protocol"
 import {
-  applyManualTransition,
-  canTransition,
-  LIFECYCLE_LABELS,
-  type LifecycleState,
-} from "@helix/protocol"
+  buildApprovalTurn,
+  isApprovalIntent,
+  type ApprovalActionType,
+  type ApprovalCard,
+} from "./approval/approval-turn"
 
 type Phase = { step: number; label: string }
 type ToolCall = { name: string; detail: string }
 
-export function ProtocolAgentPanel({ initialQuery = "" }: { initialQuery?: string }) {
+function ApprovalCardView({
+  card,
+  onAction,
+}: {
+  card: ApprovalCard
+  onAction?: (actionType: ApprovalActionType) => void
+}) {
+  return (
+    <div className="rounded-md border border-indigo-200/70 bg-indigo-50/60 p-3 dark:border-indigo-500/30 dark:bg-indigo-500/10">
+      <div className="text-xs font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
+        {card.title}
+      </div>
+      <ul className="mt-2 space-y-1 text-xs text-slate-700 dark:text-slate-200">
+        {card.lines.map((line) => (
+          <li key={line}>• {line}</li>
+        ))}
+      </ul>
+      {card.disclaimer && (
+        <p className="mt-2 text-[11px] text-indigo-700/80 dark:text-indigo-300/90">
+          {card.disclaimer}
+        </p>
+      )}
+      {card.actions && card.actions.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {card.actions.map((action) => (
+            <button
+              key={action.type}
+              type="button"
+              disabled={action.disabled}
+              onClick={() => onAction?.(action.type)}
+              className="inline-flex min-h-[36px] items-center rounded-md border border-indigo-300/70 px-2.5 py-1 text-[11px] font-medium text-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 dark:border-indigo-400/30 dark:text-indigo-200"
+              title="Action wiring arrives in Slice 2"
+            >
+              {action.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function ProtocolAgentPanel({
+  initialQuery = "",
+  onApprovalAction,
+}: {
+  initialQuery?: string
+  onApprovalAction?: (event: { type: ApprovalActionType; query: string }) => void
+}) {
   const [query, setQuery] = React.useState(initialQuery)
   const [pending, setPending] = React.useState<ProtocolStreamRequest | null>(null)
   const [phases, setPhases] = React.useState<Phase[]>([])
@@ -62,6 +111,17 @@ export function ProtocolAgentPanel({ initialQuery = "" }: { initialQuery?: strin
     }
   }, [initialQuery, run])
 
+  const approvalIntentActive = isApprovalIntent(query)
+  const approvalTurn = approvalIntentActive
+    ? buildApprovalTurn({
+        query,
+        running,
+        lifecycle,
+        phaseCount: phases.length,
+        toolCount: tools.length,
+      })
+    : null
+
   return (
     <div className="flex flex-col gap-4" data-testid="protocol-agent-panel">
       <div className="flex items-start gap-2">
@@ -108,6 +168,24 @@ export function ProtocolAgentPanel({ initialQuery = "" }: { initialQuery?: strin
         </ul>
       )}
 
+      {approvalTurn && (
+        <section className="space-y-2" data-testid="protocol-approval-cards">
+          <div className="rounded-md border border-indigo-200 bg-white p-3 dark:border-indigo-500/30 dark:bg-slate-900">
+            <div className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+              Approval Workflow (Scaffold)
+            </div>
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{approvalTurn.summary}</p>
+          </div>
+          {approvalTurn.cards.map((card) => (
+            <ApprovalCardView
+              key={card.id}
+              card={card}
+              onAction={(type) => onApprovalAction?.({ type, query: query.trim() })}
+            />
+          ))}
+        </section>
+      )}
+
       {trace && !result && (
         <pre className="whitespace-pre-wrap rounded-md bg-slate-100 p-3 text-xs text-slate-700 dark:bg-slate-900 dark:text-slate-300">{trace}</pre>
       )}
@@ -134,24 +212,6 @@ export function ProtocolAgentPanel({ initialQuery = "" }: { initialQuery?: strin
               >
                 {LIFECYCLE_LABELS[lifecycle]}
               </span>
-              {canTransition(lifecycle, "approved") && (
-                <button
-                  type="button"
-                  className="inline-flex min-h-[44px] items-center rounded-md border border-emerald-300 px-2.5 py-2 text-xs font-medium text-emerald-700 hover:bg-emerald-50 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-emerald-500/40 dark:text-emerald-300 dark:hover:bg-emerald-500/10"
-                  onClick={() => setLifecycle((s) => (s ? applyManualTransition(s, "approved") : s))}
-                >
-                  Approve
-                </button>
-              )}
-              {canTransition(lifecycle, "archived") && (
-                <button
-                  type="button"
-                  className="inline-flex min-h-[44px] items-center rounded-md border border-slate-300 px-2.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-slate-500/40 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800"
-                  onClick={() => setLifecycle((s) => (s ? applyManualTransition(s, "archived") : s))}
-                >
-                  Archive
-                </button>
-              )}
             </div>
           )}
           <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">{result.picoSummary}</p>

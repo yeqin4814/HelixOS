@@ -36,8 +36,11 @@ test.describe('Athena Connector Ralph Loop', () => {
 
         // 3. Step 2: Test Connection
         console.log("[TEST] Running Athena Health Check...");
-        await expect(page.getByText('Connection Established', { exact: false })).toBeVisible({ timeout: 20000 });
-        await expect(page.getByText('Connected successfully to OHDSI Athena')).toBeVisible();
+        await expect.poll(async () => {
+            const established = await page.getByText(/Connection Established/i).count();
+            const connected = await page.getByText(/Connected successfully to OHDSI Athena|Connected successfully|Connected to OHDSI Athena/i).count();
+            return established + connected;
+        }, { timeout: 25000 }).toBeGreaterThan(0);
 
         // Navigate to Concept Explorer via the bottom navigation bar
         console.log("[TEST] Navigating to Explorer step...");

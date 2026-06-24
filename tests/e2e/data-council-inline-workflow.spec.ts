@@ -46,7 +46,7 @@ test.describe("Data Council Strategy Tool - Inline Workflow (Phase 3)", () => {
     
     // Should display need metadata
     const railText = await page.locator('[data-testid="inline-workflow-rail"]').textContent()
-    expect(railText).toContain("AI Recommendation")
+    expect(railText).toContain("Agent Recommendation")
   })
 
   test("should transition from summary to options state", async ({ page }) => {
@@ -61,7 +61,7 @@ test.describe("Data Council Strategy Tool - Inline Workflow (Phase 3)", () => {
     
     // Should now show action recommendation
     const railText = await page.locator('[data-testid="inline-workflow-rail"]').textContent()
-    expect(railText).toContain("AI Recommendation")
+    expect(railText).toContain("Agent Recommendation")
     expect(railText).toContain("Confidence")
     
     // Should show action cards (4 options)
@@ -220,7 +220,7 @@ test.describe("Data Council Strategy Tool - Inline Workflow (Phase 3)", () => {
     
     // Should transition to options
     const railText = await page.locator('[data-testid="inline-workflow-rail"]').textContent()
-    expect(railText).toContain("AI Recommendation")
+    expect(railText).toContain("Agent Recommendation")
   })
 
   test("should support dark mode styling", async ({ page }) => {

@@ -1,13 +1,14 @@
 import { describe, it, expect } from "vitest"
 import {
   PHARM_FUNCTIONS,
+  NOVARTIS_THERAPEUTIC_AREAS,
   DATA_NEEDS_SEEDS,
   buildDemandHeatmap,
   type PharmFunction,
   type DemandCell,
   type DemandHeatmap,
+  type NovartisTherapeuticArea,
 } from "@/lib/domain/partnerships/demand-heatmap"
-import type { FfpTherapeuticArea } from "@/lib/domain/partnerships/ffp-intake"
 
 // ─── Slice 1: PharmFunction constants ──────────────────────────────────────
 
@@ -40,13 +41,14 @@ describe("DATA_NEEDS_SEEDS — curated use-case catalog", () => {
     expect(DATA_NEEDS_SEEDS.length).toBeGreaterThanOrEqual(20)
   })
 
-  it("covers all 4 therapeutic areas", () => {
+  it("covers all 5 Novartis therapeutic areas", () => {
     const tas = new Set(DATA_NEEDS_SEEDS.map((n) => n.ta))
-    const expected: FfpTherapeuticArea[] = [
-      "oncology",
-      "immunology",
+    const expected: NovartisTherapeuticArea[] = [
       "cardiovascular",
-      "rare-disease",
+      "immunology",
+      "neuroscience",
+      "oncology",
+      "ophthalmology",
     ]
     for (const ta of expected) {
       expect(tas.has(ta)).toBe(true)
@@ -109,24 +111,28 @@ describe("DATA_NEEDS_SEEDS — curated use-case catalog", () => {
 
 // ─── Slice 3: buildDemandHeatmap() ────────────────────────────────────────
 
-describe("buildDemandHeatmap() — 4×5 matrix assembly", () => {
-  it("returns a matrix with exactly 4 TAs × 5 functions = 20 cells", () => {
+describe("buildDemandHeatmap() — 5×5 matrix assembly (swapped layout: Functions × TAs)", () => {
+  it("returns a matrix with exactly 5 functions (rows) × 5 TAs (columns) = 25 cells", () => {
     const heatmap = buildDemandHeatmap()
     const totalCells = heatmap.cells.reduce(
       (sum, row) => sum + row.length,
       0
     )
-    expect(heatmap.cells).toHaveLength(4)
-    expect(totalCells).toBe(20)
+    expect(heatmap.cells).toHaveLength(5)
+    expect(totalCells).toBe(25)
   })
 
-  it("rows are keyed by TA, columns by PharmFunction", () => {
+  it("rows correspond to PharmFunctions, columns correspond to TAs", () => {
     const heatmap = buildDemandHeatmap()
-    for (const row of heatmap.cells) {
+    for (let fnIdx = 0; fnIdx < heatmap.cells.length; fnIdx++) {
+      const row = heatmap.cells[fnIdx]
+      const expectedFn = PHARM_FUNCTIONS[fnIdx].id
       expect(row).toHaveLength(5)
-      for (const cell of row) {
-        expect(typeof cell.ta).toBe("string")
-        expect(typeof cell.pharmFunction).toBe("string")
+      for (let taIdx = 0; taIdx < row.length; taIdx++) {
+        const cell = row[taIdx]
+        const expectedTa = NOVARTIS_THERAPEUTIC_AREAS[taIdx]
+        expect(cell.pharmFunction).toBe(expectedFn)
+        expect(cell.ta).toBe(expectedTa)
       }
     }
   })
@@ -150,11 +156,18 @@ describe("buildDemandHeatmap() — 4×5 matrix assembly", () => {
     }
   })
 
-  it("commercial/oncology cell has HCP or market-share needs", () => {
+  it("commercial/oncology cell has specialist segmentation or market share needs", () => {
     const heatmap = buildDemandHeatmap()
-    const row = heatmap.cells.find((r) => r[0].ta === "oncology")!
-    const commercialCell = row.find((c) => c.pharmFunction === "commercial")!
-    expect(commercialCell.needs.length).toBeGreaterThan(0)
+    // Find commercial function row (index 4: rd, clinical-dev, medical-affairs, market-access, commercial)
+    const commercialRow = heatmap.cells[4]
+    // Find oncology column (index 3: cardiovascular, immunology, neuroscience, oncology, ophthalmology)
+    const oncologyCell = commercialRow[3]
+    expect(oncologyCell.ta).toBe("oncology")
+    expect(oncologyCell.pharmFunction).toBe("commercial")
+    expect(oncologyCell.needs.length).toBeGreaterThan(0)
+    const labels = oncologyCell.needs.map((n) => n.label.toLowerCase())
+    const hasSpecialist = labels.some((l) => l.includes("segmentation") || l.includes("oncologist") || l.includes("market share"))
+    expect(hasSpecialist).toBe(true)
   })
 
   it("summary KPIs count total and critical-gap cells", () => {
@@ -162,6 +175,6 @@ describe("buildDemandHeatmap() — 4×5 matrix assembly", () => {
     expect(typeof heatmap.totalNeeds).toBe("number")
     expect(typeof heatmap.criticalGapCells).toBe("number")
     expect(heatmap.criticalGapCells).toBeGreaterThanOrEqual(0)
-    expect(heatmap.criticalGapCells).toBeLessThanOrEqual(20)
+    expect(heatmap.criticalGapCells).toBeLessThanOrEqual(25)
   })
 })

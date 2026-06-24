@@ -229,7 +229,7 @@ function SummaryStep({
 
       {/* Recommendation preview */}
       <div className="bg-slate-50 dark:bg-slate-900/40 p-2.5 rounded border border-slate-200 dark:border-slate-700/50">
-        <div className="text-xs font-semibold text-foreground">AI Recommendation</div>
+        <div className="text-xs font-semibold text-foreground">Agent Recommendation</div>
         <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
           {recommendation.rationale}
         </div>
@@ -275,7 +275,7 @@ function OptionsStep({
       {/* Recommended action banner */}
       <div className="bg-blue-50 dark:bg-blue-900/15 border border-blue-200 dark:border-blue-800/40 p-2.5 rounded">
         <div className="text-xs font-semibold text-blue-900 dark:text-blue-100">
-          ✨ AI Recommendation
+          ✨ Agent Recommendation
         </div>
         <div className="text-sm font-medium text-blue-900 dark:text-blue-100 mt-0.5">
           {getActionConfig(recommendation.action).label}
