@@ -2,15 +2,20 @@
 ---
 project_name: "Research Notebook Expansion & Hardening"
 status: "Active"
-current_milestone: "Milestone 5: Cohort Library Agentic Workflow Expansion"
-current_phase: "15"
-current_plan: 1
-total_plans: 3
+current_milestone: "Milestone 6: Data Contract-Driven Architecture"
+current_phase: "19"
+current_plan: 0
+total_plans: 0
 completed_plans: 0
-completion_percentage: 80
+completion_percentage: 0
 active_blockers: 0
 pending_todos: 0
 history:
+  - "2026-06-27: Milestone 6 (Data Contract-Driven Architecture) kicked off in autonomous gated loop (Phases 19→22). M5 (Phases 16–18) PARKED mid-milestone by explicit user decision. Loop runs phase-by-phase with the three-part exit gate (UX + SOLID + Ralph) before each advance. NOTE: gsd-sdk roadmap.analyze is drift-broken (reports 'Unknown Milestone', re-lists shipped phases as not_started) — loop is driven manually off on-disk artifacts, NOT gsd-autonomous phase-discovery."
+  - "2026-06-25: Added Phase 15 route integration smoke coverage for protocol upload -> intents listing -> finalize transition; flow verified end-to-end in unit harness."
+  - "2026-06-25: Loop 2 started for Phase 15. Added deterministic unresolved-first mapping review ordering in Cohort Library and unit coverage for ordering behavior."
+  - "2026-06-25: Phase 15 loop execution checkpoint recorded. Cohort intent, code-list ingestion, and cohort workflow route surfaces are implemented and unit-verified (42/42 Phase-15-related tests passing)."
+  - "2026-06-25: Added Milestone 9 governed retrieval context-layer plan. Research Notebook is the first SAG-inspired pilot, followed by Dossier, Protocols, and Safety under the Enterprise Context Layer roadmap."
   - "2026-05-28: Added Phase 15 execution plan set (15-01, 15-02, 15-03) for cohort-intent contracts, code-list grounding, and Cohort Library workflow-shell integration."
   - "2026-05-28: Milestone 5 initiated for Cohort Library expansion. New scope targets protocol+code-list intake, transparent agentic cohort construction, feasibility pre-checks, and governed iteration loops inside Evidence Center."
   - "2026-05-10: Extracted Phase 12 learnings and codified the reusable Living Case Workflow pattern from the Elicit research and Safety workflow spec for reuse in future surfaces such as Insight Center."
@@ -39,14 +44,14 @@ history:
 **Milestone 5 kickoff active (2026-05-28)**
 
 **Current execution target:**
-- 🟡 **Phase 15:** Intake + semantic grounding for Cohort Library (protocol upload + code-list mapping foundation)
+- 🟢 **Phase 15:** Intake + semantic grounding for Cohort Library (implemented, in validation and release-hardening loop)
   - Normalize protocol extraction output into cohort-intent schema
   - Ground code lists into OMOP-standard concepts with confidence and provenance
   - Prepare deterministic control-plane hooks for downstream cohort generation
 
 **Phase Status:**
-- 🟡 **15:** Intake + semantic grounding (PLANNED)
-- 🟡 **16:** Agentic cohort builder + explainability (PLANNED)
+- ✅ **15:** Intake + semantic grounding (COMPLETE - 2026-06-26)
+- 🟢 **16:** Agentic cohort builder + explainability (PLANNED - ready for kickoff)
 - 🟡 **17:** Feasibility + iteration loop (PLANNED)
 - 🟡 **18:** Governance hardening + rollout (PLANNED)
 - ✅ **IC-01:** Shared substrate (COMPLETE)
@@ -115,3 +120,5 @@ history:
 
 ## Next Step
 Drive Phase 15 from discovery to executable plans: codify cohort-intent schema, define deterministic mapping pipeline contracts, and produce first implementation slices for upload-to-cohort transparency and feasibility prechecks.
+
+Parallel planning track: Milestone 9 now has a governed retrieval context-layer plan that starts with a Research Notebook pilot before expanding to Dossier, Protocols, and Safety.
