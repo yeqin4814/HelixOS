@@ -10,6 +10,7 @@ import {
   listNeedContracts,
   updateNeedContractStatus,
 } from '@/lib/services/contracts/need-contract-store';
+import { getActivePolicyProfile } from '@/lib/services/contracts/approval-policy-profile-store';
 import {
   buildPolicyPrecheckActionRecord,
   buildStatusTransitionActionRecord,
@@ -87,9 +88,20 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         : {}),
       id: randomUUID(),
     });
-    const policyProfile = maybePolicyProfile
+    // Precedence: explicit client-supplied profile wins; otherwise the
+    // governance-configured active profile; otherwise the store's canonical
+    // default. Resolving the active profile is best-effort — a read failure
+    // falls back to undefined so createNeedContract uses DEFAULT_POLICY_PROFILE.
+    let policyProfile = maybePolicyProfile
       ? approvalPolicyProfileSchema.parse(maybePolicyProfile)
       : undefined;
+    if (!policyProfile) {
+      try {
+        policyProfile = await getActivePolicyProfile();
+      } catch {
+        policyProfile = undefined;
+      }
+    }
 
     const created = await createNeedContract({ needContract, policyProfile });
 
