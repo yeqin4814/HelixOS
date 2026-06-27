@@ -35,3 +35,14 @@ CREATE TABLE IF NOT EXISTS agent_action_records (
 
 CREATE INDEX IF NOT EXISTS idx_agent_action_records_action_name ON agent_action_records(action_name);
 CREATE INDEX IF NOT EXISTS idx_agent_action_records_created_at ON agent_action_records(created_at);
+
+-- Singleton governance config: the active approval policy envelope used by the
+-- NeedContract policy precheck. Exactly one active row (id = 'active'); replaced
+-- via upsert rather than appended. Matches the runtime ensureTable definition in
+-- lib/services/contracts/approval-policy-profile-store.ts.
+CREATE TABLE IF NOT EXISTS approval_policy_profiles (
+    id TEXT PRIMARY KEY,
+    version TEXT NOT NULL,
+    profile_json TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
