@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertTriangle, Loader2, ShieldCheck, Send } from "lucide-react"
+import { AlertTriangle, Loader2, ShieldCheck, Send, Sparkles } from "lucide-react"
 
 import { Button } from "@/components/atomic/button"
 import { Input } from "@/components/atomic/input"
@@ -26,6 +26,24 @@ interface NeedContractIntakeFormProps {
   onSubmitted?: () => void
 }
 
+interface DraftFieldMeta {
+  key: keyof NeedContractFormState
+  confidence: number
+  provenance: string
+}
+
+type DraftState =
+  | { kind: "idle" }
+  | { kind: "drafting" }
+  | { kind: "ready"; overallConfidence: number; applied: DraftFieldMeta[] }
+  | { kind: "error"; message: string }
+
+function confidenceTone(confidence: number): string {
+  if (confidence >= 0.75) return "text-emerald-600 dark:text-emerald-400"
+  if (confidence >= 0.5) return "text-amber-600 dark:text-amber-400"
+  return "text-rose-600 dark:text-rose-400"
+}
+
 function FieldError({ message }: { message?: string }) {
   if (!message) return null
   return <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{message}</p>
@@ -35,11 +53,47 @@ export function NeedContractIntakeForm({ onSubmitted }: NeedContractIntakeFormPr
   const [form, setForm] = useState<NeedContractFormState>(emptyNeedContractForm)
   const [errors, setErrors] = useState<NeedContractFormErrors>({})
   const [submit, setSubmit] = useState<SubmitState>({ kind: "idle" })
+  const [brief, setBrief] = useState("")
+  const [draft, setDraft] = useState<DraftState>({ kind: "idle" })
 
   const policyWarnings = useMemo(() => computeFormPolicyWarnings(form), [form])
 
   function update<K extends keyof NeedContractFormState>(key: K, value: NeedContractFormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }))
+  }
+
+  async function handleDraft() {
+    if (!brief.trim()) return
+    setDraft({ kind: "drafting" })
+    try {
+      const res = await fetch("/api/contracts/draft", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ brief }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data?.draft) {
+        setDraft({ kind: "error", message: data?.error ?? "Drafting failed" })
+        return
+      }
+      const fields = data.draft.fields as Partial<NeedContractFormState>
+      const fieldConfidence = data.draft.fieldConfidence as Record<string, number>
+      const provenance = data.draft.provenance as Record<string, string>
+
+      // Apply the drafted values as suggestions the human can still edit.
+      setForm((prev) => ({ ...prev, ...fields }))
+
+      const applied: DraftFieldMeta[] = (Object.keys(fields) as Array<keyof NeedContractFormState>).map(
+        (key) => ({
+          key,
+          confidence: fieldConfidence[key as string] ?? 0,
+          provenance: provenance[key as string] ?? "",
+        })
+      )
+      setDraft({ kind: "ready", overallConfidence: data.draft.overallConfidence, applied })
+    } catch {
+      setDraft({ kind: "error", message: "Network error while drafting" })
+    }
   }
 
   function num(key: keyof NeedContractFormState) {
@@ -100,6 +154,67 @@ export function NeedContractIntakeForm({ onSubmitted }: NeedContractIntakeFormPr
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6" aria-label="NeedContract intake form">
+      {/* Agent-assisted drafting from a free-text brief */}
+      <section className="rounded-lg border border-indigo-200 bg-indigo-50/50 p-3 dark:border-indigo-800 dark:bg-indigo-900/15">
+        <div className="mb-2 flex items-center gap-2">
+          <Sparkles className="h-4 w-4 text-indigo-500" />
+          <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+            Draft from a brief
+          </h3>
+        </div>
+        <textarea
+          value={brief}
+          onChange={(e) => setBrief(e.target.value)}
+          rows={2}
+          placeholder="Describe the need in plain language — e.g. 'Assess adult diabetes patients in the EU using de-identified data, retain 365 days, budget $75,000.'"
+          className="w-full resize-y rounded-md border border-border bg-background p-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400/40"
+          aria-label="Decision brief"
+        />
+        <div className="mt-2 flex items-center gap-3">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleDraft}
+            disabled={draft.kind === "drafting" || !brief.trim()}
+          >
+            {draft.kind === "drafting" ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Sparkles className="h-4 w-4" />
+            )}
+            Draft fields
+          </Button>
+          {draft.kind === "ready" && (
+            <span className={cn("text-xs font-medium", confidenceTone(draft.overallConfidence))}>
+              {draft.applied.length} field{draft.applied.length === 1 ? "" : "s"} suggested ·{" "}
+              {Math.round(draft.overallConfidence * 100)}% confidence
+            </span>
+          )}
+          {draft.kind === "error" && (
+            <span className="text-xs font-medium text-rose-600 dark:text-rose-400">{draft.message}</span>
+          )}
+        </div>
+        {draft.kind === "ready" && draft.applied.length > 0 && (
+          <ul className="mt-3 space-y-1 border-t border-indigo-200/60 pt-2 dark:border-indigo-800/60">
+            {draft.applied.map((meta) => (
+              <li key={String(meta.key)} className="flex items-start gap-2 text-xs">
+                <span className={cn("font-mono font-semibold", confidenceTone(meta.confidence))}>
+                  {Math.round(meta.confidence * 100)}%
+                </span>
+                <span className="text-muted-foreground">
+                  <span className="font-medium text-foreground">{String(meta.key)}</span>
+                  {meta.provenance ? ` — ${meta.provenance}` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="mt-2 text-[11px] text-muted-foreground">
+          Suggestions are pre-filled below for your review — nothing is submitted until you confirm.
+        </p>
+      </section>
+
       {/* Inline policy precheck banner */}
       <div
         className={cn(

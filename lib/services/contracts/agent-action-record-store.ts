@@ -171,3 +171,41 @@ export function buildStatusTransitionActionRecord(params: {
     created_at: params.createdAt,
   });
 }
+
+/**
+ * Maps an agent-assisted NeedContract drafting outcome into an AgentActionRecord.
+ * The agent's overall confidence is recorded verbatim; the list of drafted field
+ * keys is captured as tool metadata so the audit trail shows exactly what the
+ * agent proposed (a human still reviews and submits the contract). A low-confidence
+ * draft (< 0.5) is flagged via a failed guardrail rather than blocked.
+ */
+export function buildDraftActionRecord(params: {
+  id: string;
+  confidence: number;
+  draftedFields: string[];
+  createdAt: string;
+}): AgentActionRecord {
+  const lowConfidence = params.confidence < 0.5;
+  return agentActionRecordSchema.parse({
+    id: params.id,
+    action_name: 'need_contract.draft',
+    actor: 'agent',
+    confidence: params.confidence,
+    guardrail_checks: [
+      {
+        name: 'draft_confidence',
+        passed: !lowConfidence,
+        ...(lowConfidence ? { detail: 'Low-confidence draft — review carefully.' } : {}),
+      },
+    ],
+    tool_calls: [
+      {
+        tool: 'draftNeedContractFromBrief',
+        status: 'success',
+        metadata: { drafted_fields: params.draftedFields },
+      },
+    ],
+    result: 'success',
+    created_at: params.createdAt,
+  });
+}
