@@ -1,7 +1,8 @@
 import Link from "next/link"
-import { ShieldCheck, SlidersHorizontal, ClipboardList, ArrowUpRight } from "lucide-react"
+import { ShieldCheck, SlidersHorizontal, ClipboardList, ArrowUpRight, ScrollText } from "lucide-react"
 
 import { PageHeader } from "@/components/atomic/page-header"
+import { ApprovalPolicyEditor } from "@/components/features/settings/approval-policy-editor"
 
 interface SettingsLink {
   href: string
@@ -36,6 +37,16 @@ export default function SettingsPage() {
         icon={SlidersHorizontal}
         size="compact"
       />
+
+      <section className="rounded-xl border border-border/60 bg-card/40 p-6">
+        <div className="mb-4 flex items-center gap-2">
+          <ScrollText className="h-4 w-4 text-indigo-500" />
+          <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+            Approval Policy
+          </h2>
+        </div>
+        <ApprovalPolicyEditor />
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SETTINGS_LINKS.map((item) => {
