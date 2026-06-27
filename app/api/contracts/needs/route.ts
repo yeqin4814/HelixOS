@@ -14,6 +14,12 @@ import {
   buildPolicyPrecheckActionRecord,
   recordAgentAction,
 } from '@/lib/services/contracts/agent-action-record-store';
+import {
+  emitNeedContractLifecycleEvent,
+  getDataNeedsEventBus,
+  type NeedContractLifecycleAction,
+} from '@/lib/services/contracts/data-needs-events';
+import type { NeedContract } from '@/packages/domains/contracts/src/schemas';
 import { randomUUID } from 'crypto';
 
 // Best-effort, append-only audit of the policy-precheck decision. Never blocks
@@ -37,6 +43,15 @@ async function logPolicyPrecheck(params: {
   } catch {
     // intentionally swallowed — audit logging is best-effort
   }
+}
+
+// Best-effort Data Needs -> Data Strategy lifecycle event. Failures are
+// swallowed inside emitNeedContractLifecycleEvent; never blocks the request.
+async function publishLifecycle(
+  action: NeedContractLifecycleAction,
+  needContract: NeedContract
+): Promise<void> {
+  await emitNeedContractLifecycleEvent(getDataNeedsEventBus(), action, needContract);
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
@@ -69,6 +84,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         { status: 422 }
       );
     }
+
+    await publishLifecycle('created', created.needContract);
 
     return NextResponse.json(
       {
@@ -136,6 +153,13 @@ export async function PATCH(request: NextRequest): Promise<NextResponse> {
       approvedAt: approvedAt || undefined,
       closedReason: closedReason || undefined,
     });
+
+    if (updated.status === 'approved') {
+      await publishLifecycle('approved', updated);
+    } else if (updated.status === 'active') {
+      await publishLifecycle('activated', updated);
+    }
+
     return NextResponse.json({ success: true, needContract: updated }, { status: 200 });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to update NeedContract status';

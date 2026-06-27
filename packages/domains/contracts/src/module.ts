@@ -22,5 +22,12 @@ export const manifest: ModuleManifest = {
   requires: ['@helix/ui', '@helix/db'],
   dependencies: {},
   personas: ['admin'],
-  events: { publishes: [], subscribes: [] },
+  events: {
+    publishes: [
+      'NeedContractCreated',
+      'NeedContractApproved',
+      'NeedContractActivated',
+    ],
+    subscribes: [],
+  },
 };
