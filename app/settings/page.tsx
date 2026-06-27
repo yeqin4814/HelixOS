@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link"
 import { ShieldCheck, SlidersHorizontal, ClipboardList, ArrowUpRight, ScrollText } from "lucide-react"
 
