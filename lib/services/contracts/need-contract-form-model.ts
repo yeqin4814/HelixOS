@@ -1,5 +1,5 @@
 import {
-  approvalPolicyProfileSchema,
+  DEFAULT_POLICY_PROFILE,
   evaluateNeedContractPolicyPrecheck,
   needContractSchema,
   type ApprovalPolicyProfile,
@@ -42,19 +42,12 @@ export type NeedContractFormErrors = Partial<
 >;
 
 /**
- * Client-side mirror of the server DEFAULT_POLICY_PROFILE so the form can give
- * inline pre-approval feedback before the request is sent. The server remains
- * the source of truth and re-checks on POST.
+ * Client-side default policy profile. Re-exports the canonical, pure
+ * DEFAULT_POLICY_PROFILE from @helix/contracts so the form's inline pre-check
+ * can never drift from the server's. The server remains the source of truth
+ * and re-checks on POST.
  */
-export const DEFAULT_CLIENT_POLICY_PROFILE: ApprovalPolicyProfile =
-  approvalPolicyProfileSchema.parse({
-    version: '1.0.0',
-    allows_identified_pii: false,
-    allowed_jurisdictions: ['US'],
-    max_retention_days: 365,
-    low_risk_max_cost_usd: 50000,
-    require_human_if_policy_exception: true,
-  });
+export const DEFAULT_CLIENT_POLICY_PROFILE: ApprovalPolicyProfile = DEFAULT_POLICY_PROFILE;
 
 export function emptyNeedContractForm(): NeedContractFormState {
   return {

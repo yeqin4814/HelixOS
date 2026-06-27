@@ -12,6 +12,7 @@ import {
 } from '@/lib/services/contracts/need-contract-store';
 import {
   buildPolicyPrecheckActionRecord,
+  buildStatusTransitionActionRecord,
   recordAgentAction,
 } from '@/lib/services/contracts/agent-action-record-store';
 import {
@@ -54,13 +55,38 @@ async function publishLifecycle(
   await emitNeedContractLifecycleEvent(getDataNeedsEventBus(), action, needContract);
 }
 
+// Best-effort audit record for a status transition (approve/activate).
+async function logStatusTransition(needContract: NeedContract): Promise<void> {
+  try {
+    await recordAgentAction(
+      buildStatusTransitionActionRecord({
+        id: randomUUID(),
+        needContractId: needContract.id,
+        toStatus: needContract.status,
+        actorRef: needContract.approved_by,
+        createdAt: new Date().toISOString(),
+      })
+    );
+  } catch {
+    // intentionally swallowed — audit logging is best-effort
+  }
+}
+
 export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
     const payload = await request.json();
     const maybeNeedContract = payload?.needContract ?? payload;
     const maybePolicyProfile = payload?.policyProfile;
 
-    const needContract = needContractSchema.parse(maybeNeedContract);
+    // Create endpoint owns identity: ignore any client-supplied id and assign a
+    // server-generated UUID so a POST can never overwrite an existing contract
+    // via the store's upsert path.
+    const needContract = needContractSchema.parse({
+      ...(typeof maybeNeedContract === 'object' && maybeNeedContract !== null
+        ? maybeNeedContract
+        : {}),
+      id: randomUUID(),
+    });
     const policyProfile = maybePolicyProfile
       ? approvalPolicyProfileSchema.parse(maybePolicyProfile)
       : undefined;
@@ -155,8 +181,10 @@ export async function PATCH(request: NextRequest): Promise<NextResponse> {
     });
 
     if (updated.status === 'approved') {
+      await logStatusTransition(updated);
       await publishLifecycle('approved', updated);
     } else if (updated.status === 'active') {
+      await logStatusTransition(updated);
       await publishLifecycle('activated', updated);
     }
 

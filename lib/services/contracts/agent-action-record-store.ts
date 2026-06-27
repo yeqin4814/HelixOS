@@ -137,3 +137,37 @@ export function buildPolicyPrecheckActionRecord(params: {
     created_at: params.createdAt,
   });
 }
+
+/**
+ * Maps a NeedContract status transition (approve/activate/etc.) into a
+ * human-actor AgentActionRecord so governance transitions are captured in the
+ * append-only audit trail, not just the initial policy precheck.
+ */
+export function buildStatusTransitionActionRecord(params: {
+  id: string;
+  needContractId: string;
+  toStatus: string;
+  actorRef?: string;
+  createdAt: string;
+}): AgentActionRecord {
+  return agentActionRecordSchema.parse({
+    id: params.id,
+    action_name: 'need_contract.status_transition',
+    actor: 'human',
+    confidence: 1,
+    guardrail_checks: [{ name: 'status_transition_allowed', passed: true }],
+    tool_calls: [
+      {
+        tool: 'updateNeedContractStatus',
+        status: 'success',
+        metadata: {
+          need_contract_id: params.needContractId,
+          to_status: params.toStatus,
+          ...(params.actorRef ? { actor_ref: params.actorRef } : {}),
+        },
+      },
+    ],
+    result: 'success',
+    created_at: params.createdAt,
+  });
+}
