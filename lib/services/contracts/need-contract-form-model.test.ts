@@ -121,4 +121,55 @@ describe('need-contract-form-model', () => {
     );
     expect(warnings.join(' ')).toMatch(/jurisdiction/i);
   });
+
+  // Partial-fallback branch: an INCOMPLETE form cannot assemble into a valid
+  // NeedContract, so computeFormPolicyWarnings must still surface policy issues
+  // via its field-level fallback (the exact path where client/server drift hides).
+  describe('partial-fallback branch (incomplete form)', () => {
+    const incomplete = { ...emptyNeedContractForm(), jurisdiction: 'US' };
+
+    it('returns no warnings for a low-risk incomplete form', () => {
+      // emptyNeedContractForm is deidentified/US/180d/$0 -> low risk
+      expect(computeFormPolicyWarnings(incomplete, DEFAULT_CLIENT_POLICY_PROFILE)).toHaveLength(0);
+    });
+
+    it('warns on identified PII even when the form is incomplete', () => {
+      const warnings = computeFormPolicyWarnings(
+        { ...incomplete, pii_handling: 'identified' },
+        DEFAULT_CLIENT_POLICY_PROFILE
+      );
+      expect(warnings.join(' ')).toMatch(/identified PII/i);
+    });
+
+    it('warns on disallowed jurisdiction even when the form is incomplete', () => {
+      const warnings = computeFormPolicyWarnings(
+        { ...incomplete, jurisdiction: 'CN' },
+        DEFAULT_CLIENT_POLICY_PROFILE
+      );
+      expect(warnings.join(' ')).toMatch(/jurisdiction/i);
+    });
+
+    it('warns on over-threshold cost and retention even when the form is incomplete', () => {
+      const warnings = computeFormPolicyWarnings(
+        { ...incomplete, cost_ceiling_usd: 90000, retention_days: 9999 },
+        DEFAULT_CLIENT_POLICY_PROFILE
+      );
+      expect(warnings.join(' ')).toMatch(/low-risk policy threshold/i);
+      expect(warnings.join(' ')).toMatch(/retention days/i);
+    });
+
+    it('partial fallback agrees with the full check on the same policy fields', () => {
+      // Same policy-relevant values, once incomplete (fallback) and once complete (full).
+      const fields = { jurisdiction: 'CN', cost_ceiling_usd: 90000 };
+      const partial = computeFormPolicyWarnings(
+        { ...incomplete, ...fields },
+        DEFAULT_CLIENT_POLICY_PROFILE
+      );
+      const full = computeFormPolicyWarnings(
+        { ...validForm, ...fields },
+        DEFAULT_CLIENT_POLICY_PROFILE
+      );
+      expect(new Set(partial)).toEqual(new Set(full));
+    });
+  });
 });
