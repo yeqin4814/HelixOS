@@ -1,6 +1,7 @@
 "use server"
 
 import { semanticPlatformOrchestrator } from "@/packages/core/agents/src/semantic/semantic-orchestrator";
+import { toPlainAgentState } from "@/lib/actions/utils/plain-response";
 
 /**
  * Server Action for Marketplace Semantic Concierge
@@ -19,7 +20,7 @@ export async function semanticMarketplaceAction(query: string) {
         return {
             success: true,
             text: result.text,
-            state: result.state
+            state: toPlainAgentState(result.state)
         };
     } catch (error) {
         console.error("Marketplace Semantic Action Error:", error);

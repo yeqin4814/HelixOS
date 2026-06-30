@@ -3,6 +3,7 @@
 import { AgentModelAuditorAdapter } from "@/lib/adapters/repositories/agent-model-auditor-adapter"
 import { VerifyModelComplianceUseCase } from "@/lib/use-cases/verify-model-compliance"
 import { GenerateTrustReportUseCase } from "@/lib/use-cases/generate-trust-report"
+import { safeJsonClone } from "./utils/plain-response"
 import type { ComplianceAuditResult } from "@/lib/domain/ports/model-auditor-port"
 import type { AIModelProps } from "@/lib/domain/entities/ai-model"
 
@@ -19,7 +20,7 @@ export async function verifyModelComplianceAction(modelMetadata: AIModelProps): 
     const auditor = new AgentModelAuditorAdapter()
     const useCase = new VerifyModelComplianceUseCase(auditor)
 
-    return useCase.execute(modelMetadata)
+    return safeJsonClone(await useCase.execute(modelMetadata))
 }
 
 /**
@@ -32,5 +33,5 @@ export async function generateTrustReportAction(models: AIModelProps[]) {
     const auditor = new AgentModelAuditorAdapter()
     const useCase = new GenerateTrustReportUseCase(auditor)
 
-    return useCase.execute(models)
+    return safeJsonClone(await useCase.execute(models))
 }

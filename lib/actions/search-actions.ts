@@ -1,6 +1,7 @@
 "use server"
 
 import { searchPlatformOrchestrator } from "@/packages/core/agents/src/search/search-orchestrator";
+import { toPlainAgentState } from "@/lib/actions/utils/plain-response";
 
 /**
  * Server Action for Global Search
@@ -18,7 +19,7 @@ export async function searchGlobalAction(query: string) {
         return {
             success: true,
             text: result.text,
-            state: result.state
+            state: toPlainAgentState(result.state)
         };
     } catch (error) {
         console.error("Search Action Error:", error);

@@ -59,6 +59,8 @@ interface Asset {
     }
 }
 
+const createConciergeThreadId = () => `market-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+
 const MOCK_ASSETS: Asset[] = [
     {
         id: "1",
@@ -157,19 +159,38 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
     const [semanticState, setSemanticState] = useState<any>(null)
     const [isLoading, setIsLoading] = useState(false)
     const [reasoning, setReasoning] = useState<any[]>([])
+    const conciergeThreadIdRef = useRef(createConciergeThreadId())
+    const sessionVersionRef = useRef(0)
+    const activeRequestIdRef = useRef(0)
     const modalRef = useRef<HTMLDivElement>(null)
     const timersRef = useRef<ReturnType<typeof setTimeout>[]>([])
+
+    const resetSession = useCallback(() => {
+        timersRef.current.forEach(clearTimeout)
+        timersRef.current = []
+        sessionVersionRef.current += 1
+        activeRequestIdRef.current += 1
+        conciergeThreadIdRef.current = createConciergeThreadId()
+    }, [])
 
     // Handle external asset triggering (Deep Linking)
     useEffect(() => {
         if (isOpen && asset) {
+            resetSession()
+
             const contextualIntent = `Contextual Handoff: ${asset.title || asset.name || 'Selected Asset'}`
 
-            // Use a functional update or check to avoid redundant sets if already in this state
-            setIntent(prevIntent => prevIntent === contextualIntent ? prevIntent : contextualIntent)
+            setIntent(contextualIntent)
             setStep("ANALYSIS")
             setView("results")
             setAgentState("IDLE")
+            setRequirements([])
+            setNewRequirement("")
+            setSelectedAsset(null)
+            setAiResponse("")
+            setSemanticState(null)
+            setIsLoading(false)
+            setReasoning([])
 
             setMappedResults([
                 {
@@ -192,13 +213,23 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                 }
             ])
         } else if (isOpen && !asset) {
-            // Reset for fresh intent
+            // Reset for a genuinely fresh session instead of reusing prior constraints/thread state.
+            resetSession()
+
             setStep("INTENT")
+            setView("results")
             setIntent("")
+            setRequirements([])
+            setNewRequirement("")
+            setSelectedAsset(null)
             setMappedResults([])
+            setAiResponse("")
+            setSemanticState(null)
+            setIsLoading(false)
+            setReasoning([])
             setAgentState("IDLE")
         }
-    }, [isOpen, asset])
+    }, [asset, isOpen, resetSession])
 
     // Accessibility: Focus Trapping
     useEffect(() => {
@@ -216,6 +247,17 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
         // Clear any pending timers from previous calls
         timersRef.current.forEach(clearTimeout)
         timersRef.current = []
+
+        const requestId = activeRequestIdRef.current + 1
+        activeRequestIdRef.current = requestId
+        const sessionVersion = sessionVersionRef.current
+        const threadId = conciergeThreadIdRef.current
+
+        const isStaleRequest = () => (
+            activeRequestIdRef.current !== requestId ||
+            sessionVersionRef.current !== sessionVersion ||
+            conciergeThreadIdRef.current !== threadId
+        )
 
         setIsLoading(true)
         setAgentState("CURATING")
@@ -237,7 +279,9 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
         setAgentState("EVALUATING")
 
         // Run orchestration in the background — populate AI synthesis when done
-        marketplaceConciergeAction(query).then((result: any) => {
+        marketplaceConciergeAction(query, threadId).then((result: any) => {
+            if (isStaleRequest()) return
+
             if (result.success) {
                 setAiResponse(result.text || "")
                 setSemanticState(result.state)
@@ -271,9 +315,13 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
                 setAiResponse("The concierge encountered a brief interruption. Results shown are from the local catalog.")
             }
         }).catch((err: any) => {
+            if (isStaleRequest()) return
+
             console.warn("[CONCIERGE] Orchestrator call failed:", err)
             setAiResponse("The concierge encountered a brief interruption. Results shown are from the local catalog.")
         }).finally(() => {
+            if (isStaleRequest()) return
+
             // Clear remaining timers to ensure IDLE is the final state
             timersRef.current.forEach(clearTimeout)
             timersRef.current = []
