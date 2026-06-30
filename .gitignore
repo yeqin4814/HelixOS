@@ -54,12 +54,22 @@ symphony/
 # Helix specific
 /data/
 /tmp/
+/.tmp/
 /dist/
 /.agent/
 /.vscode/
 .env.local
 node_modules/
 .next/
+
+# Local verification artifacts (generated)
+/artifacts/command-gates/
+/artifacts/deploy-prep/
+/artifacts/playwright-gates/
+/artifacts/vitest-gates/
+/artifacts/run-command-artifact.js
+/artifacts/run-vitest-artifact.js
+/artifacts-blackwell-lint.exit
 
 # Non-essential artifacts (planning, pitches, slides)
 slides/
