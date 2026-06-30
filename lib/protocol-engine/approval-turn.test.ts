@@ -11,7 +11,7 @@ describe("approval-turn", () => {
     const vm = buildApprovalTurn({
       query: "approve pending protocol gates",
       running: false,
-      lifecycle: "in_review",
+      lifecycle: "in-review",
       phaseCount: 2,
       toolCount: 3,
     })

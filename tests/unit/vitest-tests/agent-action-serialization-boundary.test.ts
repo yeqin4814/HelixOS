@@ -86,9 +86,18 @@ describe("Agent action serialization boundaries", () => {
             },
         })
 
-        const result = await semanticMarketplaceAction("Map vendor risk")
+        const result = await semanticMarketplaceAction("Map vendor risk") as {
+            success: boolean
+            state?: {
+                plan?: unknown
+                results?: {
+                    delegate?: unknown
+                }
+            }
+        }
 
         expect(result.success).toBe(true)
+        expect(result.state).toBeDefined()
         expect(result.state.plan).toEqual({
             tasks: [{ agentIntent: "modeling", objective: "Define schema" }],
         })
