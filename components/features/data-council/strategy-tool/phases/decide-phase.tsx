@@ -1,6 +1,6 @@
 import React, { useMemo } from "react"
 import { AlertCircle, CheckCircle, Clock, TrendingUp, Users } from "lucide-react"
-import type { StrategyToolState, DispositionRecommendation, PortfolioAuditResult } from "../types"
+import type { StrategyToolState } from "../types"
 import {
   computeRecommendation,
   computeAuditContext,
@@ -23,7 +23,26 @@ interface DecidePhaseProps {
 
 
 export function DecidePhase({ state, onDecisionMade }: DecidePhaseProps) {
-  if (!state.selectedNeed) {
+  const selectedNeed = state.selectedNeed
+
+  // Hooks must execute in a stable order for every render.
+  const recommendation = useMemo(
+    () =>
+      selectedNeed
+        ? computeRecommendation(selectedNeed.ffpRaw, selectedNeed.demandScore)
+        : null,
+    [selectedNeed]
+  )
+
+  const auditContext = useMemo(
+    () =>
+      selectedNeed
+        ? computeAuditContext(selectedNeed.ta, selectedNeed.demandScore)
+        : null,
+    [selectedNeed]
+  )
+
+  if (!selectedNeed || !recommendation || !auditContext) {
     return (
       <div className="flex flex-1 items-center justify-center">
         <div className="text-center">
@@ -34,17 +53,6 @@ export function DecidePhase({ state, onDecisionMade }: DecidePhaseProps) {
       </div>
     )
   }
-
-  // Compute recommendation and audit context
-  const recommendation = useMemo(
-    () => computeRecommendation(state.selectedNeed!.ffpRaw, state.selectedNeed!.demandScore),
-    [state.selectedNeed]
-  )
-
-  const auditContext = useMemo(
-    () => computeAuditContext(state.selectedNeed!.ta, state.selectedNeed!.demandScore),
-    [state.selectedNeed]
-  )
 
   // Map action to display label and color
   const actionConfig = getActionConfig(recommendation.action)
