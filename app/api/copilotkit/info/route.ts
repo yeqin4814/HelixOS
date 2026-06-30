@@ -1,4 +1,4 @@
-import { type NextRequest } from "next/server"
+import { type NextRequest, NextResponse } from "next/server"
 
 import { requireAuthenticated } from "@/lib/api/route-security"
 import { buildAgents } from "../runtime"
@@ -32,7 +32,7 @@ export async function GET(req: NextRequest): Promise<Response> {
     }),
   )
 
-  return Response.json({
+  return NextResponse.json({
     version: "local-dev",
     agents: Object.fromEntries(agentEntries),
     audioFileTranscriptionEnabled: false,

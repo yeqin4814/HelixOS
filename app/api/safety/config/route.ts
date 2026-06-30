@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { requireRole, validateJson } from '@/lib/api/route-security';
+import { withApiHandler } from '@/lib/api/response-helpers';
 import { safetyConfigService } from '@/lib/services/safety/config-service';
 import { safetyAuditService } from '@/lib/services/safety/audit-service';
 
@@ -31,24 +32,21 @@ const configSchema = z.discriminatedUnion('kind', [
 ]);
 
 export async function GET(request: Request) {
-  const authResult = await requireRole(request, ['pv_admin', 'pv_reviewer', 'pv_read_only']);
-  if ('response' in authResult) return authResult.response;
+  return withApiHandler(async (req: Request): Promise<NextResponse> => {
+    const authResult = await requireRole(req, ['pv_admin', 'pv_reviewer', 'pv_read_only']);
+    if ('response' in authResult) return authResult.response;
 
-  try {
     const config = await safetyConfigService.getConfigOverview();
     return NextResponse.json(config);
-  } catch (error) {
-    console.error('Failed to load Safety config:', error);
-    return NextResponse.json({ error: 'Failed to load config' }, { status: 500 });
-  }
+  })(request);
 }
 
 export async function POST(request: Request) {
-  const authResult = await requireRole(request, ['pv_admin']);
-  if ('response' in authResult) return authResult.response;
+  return withApiHandler(async (req: Request): Promise<NextResponse> => {
+    const authResult = await requireRole(req, ['pv_admin']);
+    if ('response' in authResult) return authResult.response;
 
-  try {
-    const payload = validateJson(configSchema, await request.json());
+    const payload = validateJson(configSchema, await req.json());
     if ('response' in payload) return payload.response;
 
     const data = payload.data;
@@ -84,8 +82,5 @@ export async function POST(request: Request) {
       detail: `Cadence ${rule.cadence}`,
     });
     return NextResponse.json({ rule }, { status: 201 });
-  } catch (error) {
-    console.error('Failed to update Safety config:', error);
-    return NextResponse.json({ error: 'Failed to update config' }, { status: 500 });
-  }
+  })(request);
 }

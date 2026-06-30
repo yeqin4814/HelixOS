@@ -50,6 +50,25 @@ describe("response-helpers", () => {
     });
   });
 
+  it("jsonError supports envelope fields", async () => {
+    const res = jsonError("Timed out", 504, {
+      code: "UPSTREAM_TIMEOUT",
+      retryable: true,
+      correlationId: "corr-1",
+      tenantId: "tenant-a",
+    });
+    expect(res.status).toBe(504);
+    const body = await res.json();
+    expect(body).toEqual({
+      success: false,
+      error: "Timed out",
+      code: "UPSTREAM_TIMEOUT",
+      retryable: true,
+      correlationId: "corr-1",
+      tenantId: "tenant-a",
+    });
+  });
+
   // ---------- shorthand helpers ----------
   it("jsonCreated returns 201", async () => {
     const res = jsonCreated({ id: 42 });
@@ -83,21 +102,30 @@ describe("response-helpers", () => {
     const res = jsonBadRequest();
     expect(res.status).toBe(400);
     const body = await res.json();
-    expect(body).toEqual({ success: false, error: "Bad request" });
+    expect(body).toEqual({
+      success: false,
+      error: "Bad request",
+    });
   });
 
   it("jsonUnauthorized returns 401", async () => {
     const res = jsonUnauthorized();
     expect(res.status).toBe(401);
     const body = await res.json();
-    expect(body).toEqual({ success: false, error: "Unauthorized" });
+    expect(body).toEqual({
+      success: false,
+      error: "Unauthorized",
+    });
   });
 
   it("jsonForbidden returns 403", async () => {
     const res = jsonForbidden();
     expect(res.status).toBe(403);
     const body = await res.json();
-    expect(body).toEqual({ success: false, error: "Forbidden" });
+    expect(body).toEqual({
+      success: false,
+      error: "Forbidden",
+    });
   });
 
   // ---------- jsonServerError ----------
@@ -119,6 +147,48 @@ describe("response-helpers", () => {
     const body = await res.json();
     expect(body.success).toBe(false);
     expect(body.error).toBeDefined();
+  });
+
+  it("withApiHandler injects correlationId and response header", async () => {
+    const handler = withApiHandler(async () => {
+      throw new Error("boom");
+    });
+    const req = new NextRequest("http://localhost/api/test", {
+      headers: {
+        "X-Request-ID": "req-abc",
+        "X-Tenant-ID": "tenant-1",
+      },
+    });
+
+    const res = await handler(req);
+    expect(res.status).toBe(500);
+    expect(res.headers.get("X-Request-ID")).toBe("req-abc");
+
+    const body = await res.json();
+    expect(body).toEqual(
+      expect.objectContaining({
+        success: false,
+        error: expect.any(String),
+        code: "INTERNAL_SERVER_ERROR",
+        retryable: false,
+        correlationId: "req-abc",
+        tenantId: "tenant-1",
+      })
+    );
+  });
+
+  it("withApiHandler generates correlationId when request header is missing", async () => {
+    const handler = withApiHandler(async () => {
+      throw new Error("boom");
+    });
+    const req = new NextRequest("http://localhost/api/test");
+
+    const res = await handler(req);
+    const responseCorrelation = res.headers.get("X-Request-ID");
+
+    expect(responseCorrelation).toBeTruthy();
+    const body = await res.json();
+    expect(body.correlationId).toBe(responseCorrelation);
   });
 
   it("withApiHandler passes through successful responses", async () => {

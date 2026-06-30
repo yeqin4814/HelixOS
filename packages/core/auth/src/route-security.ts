@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { authService as defaultAuthService } from "../../api/src/auth-service";
+import { jsonBadRequest, jsonForbidden, jsonUnauthorized } from "../../api/src/response-helpers";
 import { AppRole, IAuthService, SessionUser } from "../../api/src/types";
 
 // Bypass auth for demo environments
@@ -40,10 +41,10 @@ export async function requireAuthenticated(
     if (user) return { user };
 
     return {
-        response: NextResponse.json(
-            { error: "Authentication required" },
-            { status: 401 },
-        ),
+        response: jsonUnauthorized("Authentication required", {
+            code: "UNAUTHORIZED",
+            retryable: false,
+        }),
     };
 }
 
@@ -58,10 +59,10 @@ export async function requireRole(
     if (role && roles.includes(role)) return authResult;
 
     return {
-        response: NextResponse.json(
-            { error: "Forbidden" },
-            { status: 403 },
-        ),
+        response: jsonForbidden("Forbidden", {
+            code: "FORBIDDEN",
+            retryable: false,
+        }),
     };
 }
 
@@ -73,9 +74,10 @@ export function validateJson<T>(
     if (parsed.success) return { data: parsed.data };
 
     return {
-        response: NextResponse.json(
-            { error: "Invalid request payload", details: parsed.error.flatten() },
-            { status: 400 },
-        ),
+        response: jsonBadRequest("Invalid request payload", {
+            code: "INVALID_REQUEST_PAYLOAD",
+            retryable: false,
+                details: parsed.error.flatten(),
+        }),
     };
 }

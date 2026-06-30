@@ -98,11 +98,15 @@ describe("Agent action serialization boundaries", () => {
 
         expect(result.success).toBe(true)
         expect(result.state).toBeDefined()
-        expect(result.state.plan).toEqual({
+        const state = result.state
+        if (!state) {
+            throw new Error("Expected semanticMarketplaceAction to return state")
+        }
+        expect(state.plan).toEqual({
             tasks: [{ agentIntent: "modeling", objective: "Define schema" }],
         })
-        expect(result.state.results.delegate).toEqual({ content: "delegate payload" })
-        expect(result.state.results.delegate).not.toBeInstanceOf(FakeSerializableMessage)
+        expect(state.results?.delegate).toEqual({ content: "delegate payload" })
+        expect(state.results?.delegate).not.toBeInstanceOf(FakeSerializableMessage)
     })
 
     it("clones verifyModelComplianceAction results into plain objects", async () => {

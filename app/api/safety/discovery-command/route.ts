@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { requireRole, validateJson } from '@/lib/api/route-security'
+import { withApiHandler } from '@/lib/api/response-helpers'
 import { safetyConfigService } from '@/lib/services/safety/config-service'
 import {
   buildDrugResearchResult,
@@ -24,13 +25,13 @@ const OPENFDA_LABEL_BASE = 'https://api.fda.gov/drug/label.json'
 const PUBMED_ESEARCH = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi'
 
 export async function POST(request: Request) {
-  const authResult = await requireRole(request, ['pv_admin', 'pv_reviewer', 'pv_read_only'])
-  if ('response' in authResult) return authResult.response
+  return withApiHandler(async (req: Request): Promise<NextResponse> => {
+    const authResult = await requireRole(req, ['pv_admin', 'pv_reviewer', 'pv_read_only'])
+    if ('response' in authResult) return authResult.response
 
-  const payload = validateJson(commandSchema, await request.json())
-  if ('response' in payload) return payload.response
+    const payload = validateJson(commandSchema, await req.json())
+    if ('response' in payload) return payload.response
 
-  try {
     const config = await safetyConfigService.getConfigOverview()
     const command = classifyDiscoveryCommand(payload.data.query)
 
@@ -85,10 +86,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       result: buildWorkflowPlanResult(payload.data.query, config.products),
     })
-  } catch (error) {
-    console.error('Failed to execute Safety discovery command:', error)
-    return NextResponse.json({ error: 'Failed to execute discovery command' }, { status: 500 })
-  }
+  })(request)
 }
 
 async function findDrugCandidate(query: string) {

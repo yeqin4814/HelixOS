@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { requireAuthenticated } from '@/lib/api/route-security';
 import { requireRole, validateJson } from '@/lib/api/route-security';
+import { withApiHandler } from '@/lib/api/response-helpers';
 import { safetyImportService } from '@/lib/services/safety/import-service';
 import { safetyAuditService } from '@/lib/services/safety/audit-service';
 
@@ -60,10 +61,10 @@ const assignmentSchema = z.object({
 });
 
 export async function GET(request: Request, context: { params: Promise<{ signalId: string }> }) {
-  const authResult = await requireAuthenticated(request);
-  if ('response' in authResult) return authResult.response;
+  return withApiHandler(async (req: Request): Promise<NextResponse> => {
+    const authResult = await requireAuthenticated(req);
+    if ('response' in authResult) return authResult.response;
 
-  try {
     const { signalId } = await context.params;
     const detail = await safetyImportService.getSignalDetail(signalId);
     if (!detail) {
@@ -71,69 +72,70 @@ export async function GET(request: Request, context: { params: Promise<{ signalI
     }
 
     return NextResponse.json(detail);
-  } catch (error) {
-    console.error('Failed to load Safety signal detail:', error);
-    return NextResponse.json({ error: 'Failed to load signal detail' }, { status: 500 });
-  }
+  })(request);
 }
 
 export async function PATCH(request: Request, context: { params: Promise<{ signalId: string }> }) {
-  const authResult = await requireRole(request, ['pv_admin', 'pv_reviewer']);
-  if ('response' in authResult) return authResult.response;
+  return withApiHandler(async (req: Request): Promise<NextResponse> => {
+    const authResult = await requireRole(req, ['pv_admin', 'pv_reviewer']);
+    if ('response' in authResult) return authResult.response;
 
-  try {
-    const payload = validateJson(assignmentSchema, await request.json());
+    const payload = validateJson(assignmentSchema, await req.json());
     if ('response' in payload) return payload.response;
 
-    const { signalId } = await context.params;
-    const detail = await safetyImportService.getSignalDetail(signalId);
-    if (!detail) {
-      return NextResponse.json({ error: 'Signal not found' }, { status: 404 });
-    }
+    try {
+      const { signalId } = await context.params;
+      const detail = await safetyImportService.getSignalDetail(signalId);
+      if (!detail) {
+        return NextResponse.json({ error: 'Signal not found' }, { status: 404 });
+      }
 
-    if (payload.data.acceptedAssessment) {
-      const signal = await safetyImportService.acceptAssessment(signalId, payload.data.acceptedAssessment);
-      const auditEvent = await safetyAuditService.recordAssessmentAcceptanceAction({
+      if (payload.data.acceptedAssessment) {
+        const signal = await safetyImportService.acceptAssessment(signalId, payload.data.acceptedAssessment);
+        const auditEvent = await safetyAuditService.recordAssessmentAcceptanceAction({
+          actor: authResult.user.id,
+          actorRole: authResult.user.role as 'pv_admin' | 'pv_reviewer',
+          signalId,
+          assessmentText: payload.data.acceptedAssessment.text,
+        });
+
+        return NextResponse.json({ signal, auditEvent });
+      }
+
+      if (payload.data.branchArtifact) {
+        const signal = await safetyImportService.saveBranchArtifact(signalId, payload.data.branchArtifact);
+        const auditEvent = await safetyAuditService.recordBranchArtifactAction({
+          actor: authResult.user.id,
+          actorRole: authResult.user.role as 'pv_admin' | 'pv_reviewer',
+          signalId,
+          artifactLabel: payload.data.branchArtifact.label,
+        });
+
+        return NextResponse.json({ signal, auditEvent });
+      }
+
+      const signal = await safetyImportService.assignSignal({
+        signalId,
+        assignedToUser: payload.data.assignedToUser ?? null,
+      });
+
+      const auditEvent = await safetyAuditService.recordAssignmentAction({
         actor: authResult.user.id,
         actorRole: authResult.user.role as 'pv_admin' | 'pv_reviewer',
         signalId,
-        assessmentText: payload.data.acceptedAssessment.text,
+        previousAssignee: detail.signal.assignedToUser ?? null,
+        assignedToUser: signal.assignedToUser ?? null,
+        rationale: payload.data.rationale,
       });
 
       return NextResponse.json({ signal, auditEvent });
+    } catch (error) {
+      console.error('Failed to assign Safety signal:', error);
+      const message = error instanceof Error ? error.message : 'Failed to assign signal';
+      if (message.includes('not found')) {
+        return NextResponse.json({ error: message }, { status: 404 });
+      }
+      throw error;
     }
-
-    if (payload.data.branchArtifact) {
-      const signal = await safetyImportService.saveBranchArtifact(signalId, payload.data.branchArtifact);
-      const auditEvent = await safetyAuditService.recordBranchArtifactAction({
-        actor: authResult.user.id,
-        actorRole: authResult.user.role as 'pv_admin' | 'pv_reviewer',
-        signalId,
-        artifactLabel: payload.data.branchArtifact.label,
-      });
-
-      return NextResponse.json({ signal, auditEvent });
-    }
-
-    const signal = await safetyImportService.assignSignal({
-      signalId,
-      assignedToUser: payload.data.assignedToUser ?? null,
-    });
-
-    const auditEvent = await safetyAuditService.recordAssignmentAction({
-      actor: authResult.user.id,
-      actorRole: authResult.user.role as 'pv_admin' | 'pv_reviewer',
-      signalId,
-      previousAssignee: detail.signal.assignedToUser ?? null,
-      assignedToUser: signal.assignedToUser ?? null,
-      rationale: payload.data.rationale,
-    });
-
-    return NextResponse.json({ signal, auditEvent });
-  } catch (error) {
-    console.error('Failed to assign Safety signal:', error);
-    const message = error instanceof Error ? error.message : 'Failed to assign signal';
-    const status = message.includes('not found') ? 404 : 500;
-    return NextResponse.json({ error: message }, { status });
-  }
+  })(request);
 }
