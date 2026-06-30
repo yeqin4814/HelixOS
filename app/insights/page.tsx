@@ -15,6 +15,7 @@ import { ExecutiveBriefing } from "@/components/features/insights/executive-brie
 import { useRouter } from "next/navigation";
 import { InsightSignal } from "@/lib/insights/signals";
 import { useAuth } from "@/components/auth-context";
+import { RouteResilienceBoundary } from "@/components/layout/route-resilience-boundary";
 
 const ZONES: { name: FunctionalZone; icon: React.ElementType; color: string; description: string }[] = [
     {
@@ -138,7 +139,12 @@ export default function InsightsPage() {
         );
     }
 
-    return (
+        return (
+            <RouteResilienceBoundary
+                routeKey="insights"
+                routeFallbackTitle="Insights"
+                routeFallbackDescription="The Insights workspace hit an isolated child failure. The route shell remains available while the failing panel is contained."
+            >
         <div className="flex h-full bg-background overflow-hidden">
             {/* Main Canvas Area */}
             <div className="flex-1 overflow-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10">
@@ -195,6 +201,7 @@ export default function InsightsPage() {
                 onClose={() => selectSignal(null)}
                 onVerifyRigor={handleVerifyRigor}
             />
-        </div>
+                </div>
+            </RouteResilienceBoundary>
     );
 }

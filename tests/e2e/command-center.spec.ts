@@ -5,23 +5,20 @@ test('Command Center Loads with Key Elements', async ({ page }) => {
     await page.goto('/command-center');
     await expect(page).toHaveURL(/.*\/command-center/);
 
-    // Check Page Title
-    await expect(page.getByRole('heading', { name: 'Governance Command Center' })).toBeVisible();
-
-    // Check KPI Cards (current naming)
-    await expect(page.getByText('Quality Score')).toBeVisible();
-    await expect(page.getByText('Risk Assets')).toBeVisible();
+    // Check launcher shell in the current command-center experience
+    await expect(page.getByRole('region', { name: 'Command Center launcher' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Where should we begin today?' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Launch Governance Agent' })).toBeVisible();
 
     // Check Risk Heatmap
     await expect(page.getByText('Risk Distribution Topology')).toBeVisible();
     await expect(page.getByText('North America')).toBeVisible();
 
-    // Check Layout Shell — sidebar uses uppercase
-    await expect(page.getByText('HELIX OS', { exact: true })).toBeVisible();
+    // Check top-level navigation label
+    await expect(page.getByRole('link', { name: 'Governance' })).toBeVisible();
 
-    // Verify mission-control link is visible in the tab navigation
-    const missionControlLink = page.getByRole('link', { name: /Mission Control/ });
-    await expect(missionControlLink).toBeVisible();
+    // Verify module menu affordance is visible for tool navigation
+    await expect(page.getByRole('button', { name: 'Open module menu' })).toBeVisible();
 });
 
 test('Mission Control is accessible via navigation', async ({ page }) => {

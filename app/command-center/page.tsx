@@ -36,8 +36,40 @@ import { useIntentSuggestion } from "@/lib/hooks/use-intent-suggestion"
 import { buildSuggestionChipLabel } from "@/lib/launcher/suggestion-label"
 import { useRotatingPrompts } from "@/lib/launcher/use-rotating-prompts"
 import { buildCommandCenterPrompts } from "@/lib/launcher/prompt-builders"
+import { RouteResilienceBoundary } from "@/components/layout/route-resilience-boundary"
 
-const RiskHeatmap = dynamic(() => import("@/components/features/risk-heatmap").then(mod => mod.RiskHeatmap), { ssr: false });
+const RiskHeatmap = dynamic(() => import("@/components/features/risk-heatmap").then(mod => mod.RiskHeatmap), {
+    ssr: false,
+    loading: () => (
+        <div className="h-full w-full rounded-xl bg-slate-100/70 animate-pulse" aria-label="Loading risk heatmap" />
+    ),
+});
+
+class CommandCenterWidgetErrorBoundary extends React.Component<
+    { children: React.ReactNode; fallback: React.ReactNode },
+    { hasError: boolean }
+> {
+    constructor(props: { children: React.ReactNode; fallback: React.ReactNode }) {
+        super(props)
+        this.state = { hasError: false }
+    }
+
+    static getDerivedStateFromError() {
+        return { hasError: true }
+    }
+
+    componentDidCatch(error: Error) {
+        console.error("[CommandCenterWidgetErrorBoundary]", error)
+    }
+
+    render() {
+        if (this.state.hasError) {
+            return this.props.fallback
+        }
+
+        return this.props.children
+    }
+}
 
 type ToolId = "overview" | "mission-control" | "requests" | "issues" | "scorecard"
 
@@ -242,7 +274,15 @@ function OverviewDashboardPreview() {
                         </div>
                     </div>
                     <div className="h-full pb-10">
-                        <RiskHeatmap />
+                        <CommandCenterWidgetErrorBoundary
+                            fallback={
+                                <div className="flex h-full w-full items-center justify-center rounded-xl border border-red-200 bg-red-50/70 px-4 text-center text-xs font-semibold text-red-700">
+                                    Risk heatmap unavailable. Continue using policy and value cards while this module recovers.
+                                </div>
+                            }
+                        >
+                            <RiskHeatmap />
+                        </CommandCenterWidgetErrorBoundary>
                     </div>
                 </AnimatedSection>
 
@@ -1025,9 +1065,15 @@ function CommandCenterLauncher() {
 
 export default function CommandCenterPage() {
     return (
-        <React.Suspense fallback={null}>
-            <CommandCenterLauncher />
-        </React.Suspense>
+        <RouteResilienceBoundary
+            routeKey="command-center"
+            routeFallbackTitle="Command Center"
+            routeFallbackDescription="The Command Center shell caught a child failure and kept the launcher route available. Reload once the failing widget is resolved."
+        >
+            <React.Suspense fallback={null}>
+                <CommandCenterLauncher />
+            </React.Suspense>
+        </RouteResilienceBoundary>
     )
 }
 

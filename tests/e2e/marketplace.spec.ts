@@ -11,8 +11,8 @@ test('Marketplace Home Loads ZS Library Elements', async ({ page }) => {
     // Check Hero Search
     await expect(page.getByPlaceholder(/Search the Enterprise Data Catalog/)).toBeVisible();
 
-    // Check Categories (Browse by Topic)
-    await expect(page.getByText('Library Topics')).toBeVisible();
+    // Check Marketplace overview section
+    await expect(page.getByRole('heading', { name: 'Marketplace Overview' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Vendors' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Products' })).toBeVisible();
 

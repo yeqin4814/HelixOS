@@ -52,7 +52,25 @@ Status: ✅ **COMPLETE** (2026-05-08)
 - **Milestone 7:** 🟡 0% (Foresight planning)
 - **Milestone 9:** 🟡 0% (Enterprise Context Layer hardening — Atlan parity; planned)
 - **Milestone 10:** 🟡 0% (Access Agent hardening — agentic parity; planned)
-- **Total Completion:** 63% (4 of 7 active milestones complete)
+- **Milestone 11:** 🟡 0% (Architecture Drift Hardening — modularity, performance, tenancy seams)
+- **Total Completion:** Recalibrating after Milestone 11 intake (4 milestones complete; 7 active planned milestones)
+
+---
+
+## Milestone 11: Architecture Drift Hardening
+Goal: Close architecture drift against enterprise standards by enforcing tenancy/auth seams, standardizing observability and error contracts, reducing shallow module coupling, and adding CI conformance guardrails.
+
+Primary execution artifact:
+- [M11-ARCHITECTURE-DRIFT-HARDENING-SLICES.md](./milestones/M11-ARCHITECTURE-DRIFT-HARDENING-SLICES.md)
+
+| Phase | Description | Status |
+|-------|-------------|--------|
+| **M11-1** | Tenant and auth seam enforcement | ⚪ Deferred |
+| **M11-2** | Error + observability contract unification | 🟡 Current Priority |
+| **M11-3** | Performance and dynamic-loading hardening | 🟡 Planned |
+| **M11-4** | Marketplace and module seam cleanup | 🟡 Planned |
+| **M11-5** | State ownership deepening and legacy-store retirement | 🟡 Planned |
+| **M11-6** | Route resilience + scalability guardrails | 🟡 Planned |
 
 ---
 

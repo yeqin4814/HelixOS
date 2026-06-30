@@ -1,22 +1,50 @@
 "use client"
 
 import { useState, useEffect, useMemo, useCallback } from 'react';
+import dynamic from 'next/dynamic';
 import { ResearchWorkspace } from '@/components/features/research-notebook/layout/ResearchWorkspace';
 import { listNativeNotebooks, createNativeNotebook } from '@/lib/actions/research/native-notebook-actions';
 import { listScreeningState } from '@/lib/actions/research/screening-actions';
+import { generateSynthesis } from '@/lib/actions/research/synthesis-agent-actions';
+import { updateWikiSection, deleteWikiSection } from '@/lib/actions/research/wiki-actions';
+import { sendNotebookChatMessage } from '@/lib/actions/research/chat-agent-actions';
 import { ResearchNotebook, WikiSection } from '@helix/core-domain';
 import { NewNotebookDialog } from '@/components/features/research-notebook/NewNotebookDialog';
 import { useFeedback } from '@/lib/hooks/use-feedback';
 import { InlineStatus } from '@/components/atomic/inline-status';
 import { ResearchLayoutProvider, useResearchLayout } from '@/components/features/research-notebook/context/ResearchLayoutContext';
+import { ErrorBoundary } from '@/components/features/research-notebook/ErrorBoundary';
 import { normalizeScreeningDecisionForStore, useScreeningStore } from '@/lib/stores/screening-store';
 import { useAuth } from "@helix/auth";
 import { useRouter } from 'next/navigation';
 
-// Import tabs
-import { DiscoverTab } from '@/components/features/research-notebook/tabs/DiscoverTab';
-import { ReviewTab } from '@/components/features/research-notebook/tabs/ReviewTab';
-import { SynthesizeTab } from '@/components/features/research-notebook/tabs/SynthesizeTab';
+const tabLoadingFallback = (
+  <div className="h-full w-full rounded-xl bg-muted/30 animate-pulse" aria-label="Loading notebook tab" />
+);
+
+const DiscoverTab = dynamic(
+  () => import('@/components/features/research-notebook/tabs/DiscoverTab').then((mod) => mod.DiscoverTab),
+  {
+    ssr: false,
+    loading: () => tabLoadingFallback,
+  },
+);
+
+const ReviewTab = dynamic(
+  () => import('@/components/features/research-notebook/tabs/ReviewTab').then((mod) => mod.ReviewTab),
+  {
+    ssr: false,
+    loading: () => tabLoadingFallback,
+  },
+);
+
+const SynthesizeTab = dynamic(
+  () => import('@/components/features/research-notebook/tabs/SynthesizeTab').then((mod) => mod.SynthesizeTab),
+  {
+    ssr: false,
+    loading: () => tabLoadingFallback,
+  },
+);
 
 function ResearchNotebookContent() {
   const { isScientist, isLoading: isAuthLoading } = useAuth();
@@ -142,7 +170,6 @@ function ResearchNotebookContent() {
     if (!activeNotebookId) return;
     setIsThinking(true);
     try {
-      const { generateSynthesis } = await import('@/lib/actions/research/synthesis-agent-actions');
       const result = await generateSynthesis(activeNotebookId);
       if (result.success) {
         feedback.setSuccess('Synthesis complete');
@@ -160,7 +187,6 @@ function ResearchNotebookContent() {
 
   const handleUpdateWikiSection = useCallback(async (notebookId: string, section: Partial<WikiSection>) => {
     try {
-      const { updateWikiSection } = await import('@/lib/actions/research/wiki-actions');
       await updateWikiSection({ ...section, notebookId } as any);
       await fetchNotebooks();
       feedback.setSuccess('Wiki updated');
@@ -172,7 +198,6 @@ function ResearchNotebookContent() {
 
   const handleDeleteWikiSection = useCallback(async (sectionId: string) => {
     try {
-      const { deleteWikiSection } = await import('@/lib/actions/research/wiki-actions');
       await deleteWikiSection(sectionId, activeNotebookId || undefined);
       await fetchNotebooks();
       feedback.setSuccess('Section removed');
@@ -189,7 +214,6 @@ function ResearchNotebookContent() {
     setMessages(prev => [...prev, userMsg]);
     
     try {
-      const { sendNotebookChatMessage } = await import('@/lib/actions/research/chat-agent-actions');
       const chatHistory = messages.map(m => ({ role: m.role, content: m.content }));
       
       const result = await sendNotebookChatMessage(activeNotebookId, [...chatHistory, { role: 'user', content }]);
@@ -278,7 +302,15 @@ function ResearchNotebookContent() {
           setIsNewNotebookDialogOpen(true);
         }}
       >
-        {tabContent}
+        <ErrorBoundary
+          fallback={
+            <div className="flex h-full items-center justify-center rounded-xl border border-red-200 bg-red-50/60 p-6 text-sm text-red-700">
+              Notebook panel failed to render. Use "Try again" to reload this section.
+            </div>
+          }
+        >
+          {tabContent}
+        </ErrorBoundary>
       </ResearchWorkspace>
 
       <NewNotebookDialog

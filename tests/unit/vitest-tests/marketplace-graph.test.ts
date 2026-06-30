@@ -1,16 +1,17 @@
 import { describe, it, expect, vi } from 'vitest';
 import { AIMessage } from '@langchain/core/messages';
 
+const { modelInvoke } = vi.hoisted(() => ({
+    modelInvoke: vi.fn(),
+}));
+
 // Mock getLangChainModel - Move BEFORE importing to avoid initialization issues
-vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {
+vi.mock('/Users/qin.ye/Documents/Projects/Helix/HelixOS/packages/core/agents/src/voltagent-config.ts', async (importOriginal) => {
     const actual = await importOriginal<any>();
     return {
         ...actual,
         getLangChainModel: vi.fn().mockReturnValue({
-            invoke: vi.fn().mockResolvedValue(new AIMessage({ content: 'Marketplace Concierge Synthesis' })),
-            withStructuredOutput: vi.fn().mockReturnValue({
-                invoke: vi.fn().mockResolvedValue({ intent: 'discovery' })
-            })
+            invoke: modelInvoke,
         }),
         logger: {
             info: vi.fn(),
@@ -20,6 +21,16 @@ vi.mock('../lib/agents/voltagent-config', async (importOriginal) => {
         }
     };
 });
+
+vi.mock('@/packages/core/agents/src/marketplace/marketplace-tools', () => ({
+    marketplaceTools: [
+        {
+            name: 'search_assets',
+            description: 'Search for raw data assets in the marketplace catalog.',
+            execute: vi.fn().mockResolvedValue([{ id: 'asset-1', title: 'Data Set A' }]),
+        },
+    ],
+}));
 
 vi.mock('../lib/services/marketplace-service', () => ({
     marketplaceService: {
@@ -41,10 +52,15 @@ describe('MarketplaceGraph (Hardened v3)', () => {
     });
 
     it('should complete the marketplace workflow for a request', async () => {
+        modelInvoke
+            .mockResolvedValueOnce(new AIMessage({ content: 'search_assets' }))
+            .mockResolvedValueOnce(new AIMessage({ content: 'NONE' }));
+
         const result = await runMarketplaceGraph("find oncology datasets", "test-thread-market");
         
-        expect(result.intent).toBe('discovery');
-        expect(result.assets.length).toBeGreaterThan(0);
-        expect(result.finalResponse).toBeDefined();
+        expect(result.intent).toBe('direct_answer');
+        expect(result.toolResults.length).toBeGreaterThan(0);
+        expect(result.finalResponse).toContain('Marketplace concierge completed');
+        expect(modelInvoke).toHaveBeenCalledTimes(2);
     }, 30000);
 });

@@ -6,7 +6,7 @@ import { FacetedFilter } from "@/components/features/faceted-filter"
 import { Search, Sparkles, Loader2 } from "lucide-react"
 import { Button } from "@/components/atomic/button"
 
-import { fetchMarketplaceProducts } from "@/lib/services/marketplace-om"
+import { fetchMarketplaceProducts } from "@/lib/services/marketplace/product-service"
 import { DataProduct, AccessRequest } from "@helix/core-domain"
 import { useMarketplace } from "@/components/features/marketplace/marketplace-context"
 import { useAuth } from "@/components/auth-context"

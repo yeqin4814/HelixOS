@@ -16,7 +16,7 @@ import { DataEconomicsDashboard } from "@/components/features/marketplace/data-e
 import { SyntheticTwinPlayground } from "@/components/features/marketplace/synthetic-twin-playground"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/atomic/tabs"
 import { notFound, useParams } from "next/navigation"
-import { fetchAssetDetails } from "@/lib/services/marketplace-om"
+import { fetchAssetDetails } from "@/lib/services/marketplace/catalog-service"
 import { AssetDetails } from "@/lib/domain/asset-types"
 
 const AccessRequestWizard = dynamic(() => import("@/components/features/access-request/access-request-wizard").then(mod => mod.AccessRequestWizard), {

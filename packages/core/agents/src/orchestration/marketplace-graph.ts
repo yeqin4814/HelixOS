@@ -118,23 +118,31 @@ async function toolNode(state: MarketplaceGraphType) {
 }
 
 /**
- * fulfillerNode: Synthesizes the final response after tool execution.
+ * fulfillerNode: Produces a deterministic final response after tool execution.
+ *
+ * The concierge UI already shows the live catalog matches immediately.
+ * Keeping this step deterministic avoids a second model round trip on the
+ * critical path and keeps the flow responsive under load.
  */
 async function fulfillerNode(state: MarketplaceGraphType) {
-    const model = getLangChainModel('reasoning');
-    if (!model) throw new Error("Model initialization failed");
+    const toolCount = state.toolResults.length;
+    const assetCount = state.assets.length;
+    const intentLabel = state.intent === 'direct_answer' ? 'request' : state.intent.replace(/_/g, ' ');
 
-    const messages = [
-        new SystemMessage("You are the Helix Marketplace Concierge. Based on the user request and the data retrieved/actions taken, provide a final concise summary. If a product was created, confirm its details."),
-        new HumanMessage(state.request),
-        ...state.messages
+    const summaryParts = [
+        `Marketplace concierge completed the ${intentLabel}`,
+        assetCount > 0 ? `with ${assetCount} matched asset${assetCount === 1 ? '' : 's'}` : 'with local catalog results',
     ];
 
-    const response = await model.invoke(messages);
+    if (toolCount > 0) {
+        summaryParts.push(`after ${toolCount} tool call${toolCount === 1 ? '' : 's'}`);
+    }
+
+    const finalResponse = `${summaryParts.join(' ')}.`;
 
     return {
-        finalResponse: String(response.content),
-        messages: [response]
+        finalResponse,
+        messages: [new HumanMessage(state.request)]
     };
 }
 

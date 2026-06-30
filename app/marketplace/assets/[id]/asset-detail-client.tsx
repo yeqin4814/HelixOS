@@ -9,7 +9,7 @@ import { ArrowLeft, Share2, Printer, ShieldCheck, ExternalLink, AlertCircle } fr
 import Link from "next/link"
 import { useFeedback } from "@/lib/hooks/use-feedback"
 import { InlineStatus } from "@/components/atomic/inline-status"
-import { fetchAssetDetails } from "@/lib/services/marketplace-om"
+import { fetchAssetDetails } from "@/lib/services/marketplace/catalog-service"
 import { AssetDetails } from "@/lib/domain/asset-types"
 
 interface AssetDetailClientProps {

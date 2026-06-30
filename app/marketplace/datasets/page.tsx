@@ -13,7 +13,7 @@ import { useMarketplace } from "@/components/features/marketplace/marketplace-co
 import { useAuth } from "@/components/auth-context"
 import { PageHeader } from "@/components/atomic/page-header"
 import { Database, Loader2 } from "lucide-react"
-import { fetchMarketplaceAssets } from "@/lib/services/marketplace-om"
+import { fetchMarketplaceAssets } from "@/lib/services/marketplace/catalog-service"
 import { AssetDetails } from "@/lib/domain/asset-types"
 import { Domain } from "@/lib/domain/marketplace/domain"
 import { useDomainStats } from "@/lib/hooks/use-domain-stats"

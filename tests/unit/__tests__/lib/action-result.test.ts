@@ -13,7 +13,41 @@ describe('withActionHandler', () => {
       throw new Error('fail')
     })
 
-    expect(result).toEqual({ success: false, error: 'fail' })
+    expect(result).toEqual(expect.objectContaining({ success: false, error: 'fail' }))
+  })
+
+  it('adds default error envelope fields for failures', async () => {
+    const result = await withActionHandler(() => {
+      throw new Error('fail')
+    })
+
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.code).toBe('ACTION_ERROR')
+      expect(result.retryable).toBe(false)
+      expect(result.correlationId).toBeDefined()
+      expect(typeof result.correlationId).toBe('string')
+    }
+  })
+
+  it('allows custom envelope fields via options', async () => {
+    const result = await withActionHandler(
+      () => {
+        throw new Error('transient timeout')
+      },
+      {
+        code: 'UPSTREAM_TIMEOUT',
+        retryable: true,
+        correlationId: 'corr-123',
+      }
+    )
+
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.code).toBe('UPSTREAM_TIMEOUT')
+      expect(result.retryable).toBe(true)
+      expect(result.correlationId).toBe('corr-123')
+    }
   })
 
   it('uses custom error message when provided', async () => {
@@ -22,7 +56,7 @@ describe('withActionHandler', () => {
       { errorMessage: 'custom' }
     )
 
-    expect(result).toEqual({ success: false, error: 'custom' })
+    expect(result).toEqual(expect.objectContaining({ success: false, error: 'custom' }))
   })
 
   it('preserves original error in development', async () => {
@@ -47,7 +81,7 @@ describe('withActionHandler', () => {
       throw 'oops'
     })
 
-    expect(result).toEqual({ success: false, error: 'oops' })
+    expect(result).toEqual(expect.objectContaining({ success: false, error: 'oops' }))
   })
 
   it('handles async actions', async () => {
@@ -77,6 +111,29 @@ describe('withActionHandler', () => {
     )
 
     expect(spy).not.toHaveBeenCalled()
+    spy.mockRestore()
+  })
+
+  it('logs structured payload with code and correlationId', async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    await withActionHandler(
+      () => {
+        throw new Error('boom')
+      },
+      {
+        code: 'ACTION_TEST',
+        correlationId: 'corr-structured',
+      }
+    )
+
+    expect(spy).toHaveBeenCalledWith(
+      '[ActionError]',
+      expect.objectContaining({
+        code: 'ACTION_TEST',
+        correlationId: 'corr-structured',
+      })
+    )
     spy.mockRestore()
   })
 

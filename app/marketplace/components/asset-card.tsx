@@ -71,24 +71,25 @@ export function AssetCard({ asset, index, agentState, selectedAsset, onAnalystHa
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
-            className="group relative flex flex-col rounded-lg p-6 border border-border hover:border-primary/30 bg-muted/5 hover:bg-background transition-[border-color,background-color,box-shadow,transform] duration-300 shadow-sm hover:shadow-xl overflow-hidden"
+            className="group relative flex flex-col rounded-xl p-6 border border-border hover:border-primary/30 bg-muted/5 hover:bg-background transition-[border-color,background-color,box-shadow,transform] duration-300 shadow-sm hover:shadow-xl overflow-hidden"
         >
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary/0 via-primary/60 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity pointer-events-none">
                 <Target className="h-24 w-24" />
             </div>
 
             <div className="flex items-start justify-between mb-6 relative z-10">
                 <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-lg bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-[background-color,color] duration-500">
+                    <div className="h-10 w-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary border border-primary/10 group-hover:bg-primary group-hover:text-white transition-[background-color,color] duration-500 shadow-sm">
                         <Search className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
-                        <h4 className="text-sm font-bold text-foreground tracking-tight">{asset.name}</h4>
-                        <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{asset.type} • {asset.region}</p>
+                        <h4 className="text-sm font-bold text-foreground tracking-tight leading-tight">{asset.name}</h4>
+                        <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-[0.18em] mt-1">{asset.type} • {asset.region}</p>
                     </div>
                 </div>
-                <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600 border border-emerald-500/20 font-black text-xs tabular-nums">
-                    {asset.fit}%
+                <div className="min-w-[4rem] h-10 rounded-full bg-emerald-500/10 flex items-center justify-center px-3 text-emerald-700 border border-emerald-500/20 font-black text-xs tabular-nums shadow-sm">
+                    FIT {asset.fit}%
                 </div>
             </div>
 
@@ -104,7 +105,7 @@ export function AssetCard({ asset, index, agentState, selectedAsset, onAnalystHa
                     onClick={() => onAnalystHandoff(asset.name)}
                     disabled={agentState !== "IDLE"}
                     className={cn(
-                        "flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50 h-8 px-3 text-xs gap-1.5 bg-primary text-white shadow-sm hover:scale-[1.03] active:scale-95 pointer-events-auto",
+                        "flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50 h-11 px-3 text-xs gap-1.5 bg-primary text-white shadow-sm hover:scale-[1.03] active:scale-95 pointer-events-auto",
                         agentState !== "IDLE" && "cursor-wait"
                     )}
                 >
@@ -130,7 +131,7 @@ export function AssetCard({ asset, index, agentState, selectedAsset, onAnalystHa
                     onClick={() => onBrokerHandoff(asset.name)}
                     disabled={agentState !== "IDLE"}
                     className={cn(
-                        "flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50 h-8 px-3 text-xs gap-1.5 transition-all duration-300 pointer-events-auto",
+                        "flex-1 inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50 h-11 px-3 text-xs gap-1.5 transition-all duration-300 pointer-events-auto",
                         agentState !== "IDLE" && "cursor-wait",
                         asset.hasAccess
                             ? "bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200"

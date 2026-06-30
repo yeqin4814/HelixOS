@@ -278,6 +278,13 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
         // Show evaluating very briefly for UX pop
         setAgentState("EVALUATING")
 
+        const releaseLoadingTimer = window.setTimeout(() => {
+            if (isStaleRequest()) return
+
+            setIsLoading(false)
+            setAgentState("IDLE")
+        }, 1200)
+
         // Run orchestration in the background — populate AI synthesis when done
         marketplaceConciergeAction(query, threadId).then((result: any) => {
             if (isStaleRequest()) return
@@ -321,6 +328,8 @@ export function AgenticConciergeModal({ isOpen, onClose, asset }: AgenticConcier
             setAiResponse("The concierge encountered a brief interruption. Results shown are from the local catalog.")
         }).finally(() => {
             if (isStaleRequest()) return
+
+            clearTimeout(releaseLoadingTimer)
 
             // Clear remaining timers to ensure IDLE is the final state
             timersRef.current.forEach(clearTimeout)

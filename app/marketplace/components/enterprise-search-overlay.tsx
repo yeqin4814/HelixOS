@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Loader2, Database, Sparkles, ExternalLink, X } from "lucide-react"
-import { searchEnterpriseCatalog, searchDataProducts } from "@/lib/services/marketplace-om"
+import { searchEnterpriseCatalog, searchDataProducts } from "@/lib/services/marketplace/search-service"
 import { useRouter } from "next/navigation"
 
 export function EnterpriseSearchOverlay({ 
@@ -58,14 +58,14 @@ export function EnterpriseSearchOverlay({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    className="absolute top-full left-0 right-0 mt-2 z-50 overflow-hidden rounded-lg border border-border glass-heavy shadow-2xl backdrop-blur-xl"
+                    className="absolute top-full left-0 right-0 mt-2 z-50 overflow-hidden rounded-xl border border-border glass-heavy shadow-2xl backdrop-blur-xl"
                     style={{ maxHeight: '450px' }}
                 >
-                    <div className="p-2 border-b border-border/40 flex items-center justify-between bg-muted/20">
+                    <div className="p-2.5 border-b border-border/40 flex items-center justify-between bg-muted/20">
                         <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 px-3">
-                            {isSearching ? 'Scanning Catalog...' : `Found ${results.length} Matches`}
+                            {isSearching ? 'Searching Catalog' : `Found ${results.length} Matches`}
                         </span>
-                        <button onClick={onClose} className="p-1.5 hover:bg-muted rounded-lg transition-colors">
+                        <button onClick={onClose} className="p-1.5 hover:bg-muted rounded-lg transition-colors" aria-label="Close search results">
                             <X className="h-3 w-3" />
                         </button>
                     </div>
@@ -73,15 +73,15 @@ export function EnterpriseSearchOverlay({
                     <div className="overflow-y-auto" style={{ maxHeight: '400px' }}>
                         {isSearching && results.length === 0 && (
                             <div className="p-12 flex flex-col items-center justify-center gap-4">
-                                <Loader2 className="h-6 w-6 animate-spin text-primary opacity-50" />
-                                <p className="text-xs font-medium text-muted-foreground">Indexing OpenMetadata for "{query}"...</p>
+                                <Loader2 className="h-7 w-7 animate-spin text-primary opacity-50" />
+                                <p className="text-xs font-medium text-muted-foreground">Finding catalog matches for “{query}”...</p>
                             </div>
                         )}
 
                         {!isSearching && results.length === 0 && (
                             <div className="p-12 text-center">
-                                <p className="text-sm font-medium text-muted-foreground">No matches found in enterprise catalog.</p>
-                                <p className="text-[10px] uppercase tracking-wider text-muted-foreground/40 mt-1">Try keywords like 'Hospital', 'Sales', or 'Patient'</p>
+                                <p className="text-sm font-medium text-muted-foreground">No matches yet.</p>
+                                <p className="text-[10px] uppercase tracking-wider text-muted-foreground/40 mt-1">Try a vendor, dataset, use case, or region</p>
                             </div>
                         )}
 
@@ -93,9 +93,17 @@ export function EnterpriseSearchOverlay({
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ delay: index * 0.03 }}
                                     onClick={() => handleSelect(item)}
-                                    className="flex items-center gap-4 p-3 rounded-lg hover:bg-primary/5 cursor-pointer group transition-all"
+                                    className="flex items-center gap-4 p-3 rounded-xl hover:bg-primary/5 cursor-pointer group transition-all border border-transparent hover:border-primary/10"
+                                    role="button"
+                                    tabIndex={0}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter" || e.key === " ") {
+                                            e.preventDefault()
+                                            handleSelect(item)
+                                        }
+                                    }}
                                 >
-                                    <div className={`h-10 w-10 rounded-lg flex items-center justify-center transition-all border border-transparent 
+                                    <div className={`h-10 w-10 rounded-xl flex items-center justify-center transition-all border border-transparent shadow-sm
                                         ${item.type === 'Data Product' 
                                             ? 'bg-amber-500/10 text-amber-600 group-hover:bg-amber-500 group-hover:text-white' 
                                             : 'bg-blue-500/10 text-blue-600 group-hover:bg-blue-500 group-hover:text-white'}`}>
@@ -114,7 +122,8 @@ export function EnterpriseSearchOverlay({
                                         </div>
                                         <p className="text-xs text-muted-foreground truncate opacity-70 mt-0.5">{item.description}</p>
                                     </div>
-                                    <div className="opacity-0 group-hover:opacity-100 transition-opacity pr-2">
+                                    <div className="opacity-0 group-hover:opacity-100 transition-opacity pr-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+                                        <span>Open</span>
                                         <ExternalLink className="h-4 w-4 text-primary" />
                                     </div>
                                 </motion.div>

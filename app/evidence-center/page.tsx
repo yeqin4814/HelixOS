@@ -25,6 +25,7 @@ import { MedicalIntelligenceModal } from "@/components/features/evidence-center/
 import { StudyTemplatesModal } from "@/components/features/evidence-center/StudyTemplatesModal"
 import { WorkbenchHeader } from "@/components/features/evidence-center/WorkbenchHeader"
 import { WORKBENCH_TABS } from "@/components/features/evidence-center/constants"
+import { RouteResilienceBoundary } from "@/components/layout/route-resilience-boundary"
 
 // Refactored Hooks & Libs
 import { useEvidenceFocus, useEvidenceAnalytics, calculateTTest } from "@helix/evidence-center"
@@ -215,6 +216,11 @@ export default function EvidenceCenterPage() {
     // ─── Landing Page (elevated, no sidebar) ───────────────────────────
     if (!launchMode) {
         return (
+            <RouteResilienceBoundary
+                routeKey="evidence-center"
+                routeFallbackTitle="Evidence Center"
+                routeFallbackDescription="The Evidence Center shell caught a child failure and kept the route available. Re-open the workspace once the failing panel is resolved."
+            >
             <div className="h-full w-full px-4 pb-5 pt-0 md:px-5">
                 <motion.div
                     key="landing"
@@ -272,11 +278,17 @@ export default function EvidenceCenterPage() {
                     onSelectTrack={handleInitiateStudy}
                 />
             </div>
+            </RouteResilienceBoundary>
         )
     }
 
     // ─── Workbench Mode (sidebar + content panels) ─────────────────────
     return (
+        <RouteResilienceBoundary
+            routeKey="evidence-center"
+            routeFallbackTitle="Evidence Center"
+            routeFallbackDescription="The Evidence Center workbench caught a child failure and preserved the route shell. Re-open the workspace once the failing panel is resolved."
+        >
         <div className="flex flex-row h-full overflow-hidden bg-background text-foreground font-sans selection:bg-primary/20">
             <Dialog open={isFocusModalOpen} onOpenChange={setIsFocusModalOpen}>
                 <DialogContent className="w-[96vw] max-w-6xl max-h-[90vh] border-border bg-background/95 backdrop-blur-3xl p-0 overflow-hidden shadow-2xl flex flex-col">
@@ -443,5 +455,6 @@ export default function EvidenceCenterPage() {
                 onSelectTrack={handleInitiateStudy}
             />
         </div>
+        </RouteResilienceBoundary>
     )
 }
